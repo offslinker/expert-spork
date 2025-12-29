@@ -13,7 +13,7 @@
 [x] Create Great People system with text file storage for historical figures
 [x] Implement progressive image system for Great People (silhouette → detailed)
 [x] Build foreign empire AI that expands from outside visible map
-[ ] Create cultural suppression mechanics for Stage 2
+[x] Create cultural suppression mechanics for Stage 2
 [ ] Implement resistance movement procedural generation
 [x] Build event-driven narrative choice system with consequences
 [x] Create resource management system (food, morale, education)

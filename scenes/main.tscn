@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=12 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/empire_ai.gd" id="8_vwx234"]
 [ext_resource type="Script" path="res://scripts/resource_manager.gd" id="9_yza567"]
 [ext_resource type="Script" path="res://scripts/event_system.gd" id="10_bcd890"]
+[ext_resource type="Script" path="res://scripts/suppression_system.gd" id="11_efg123"]
 
 [node name="Main" type="Node"]
 
@@ -42,3 +43,6 @@ script = ExtResource("9_yza567")
 
 [node name="EventSystem" type="Node" parent="."]
 script = ExtResource("10_bcd890")
+
+[node name="SuppressionSystem" type="Node" parent="."]
+script = ExtResource("11_efg123")
