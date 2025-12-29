@@ -7,8 +7,8 @@
 [x] Create basic map generation with village territories and limited visibility
 [x] Implement "fog of colonization" visibility mechanics
 [x] Build cultural traits and spiritual practices system for Stage 1
-[ ] Create internal development mechanics (minor technologies, cultural bonuses)
-[ ] Implement foundational bonuses system (ancestral wisdom, artisan skills)
+[x] Create internal development mechanics (minor technologies, cultural bonuses)
+[x] Implement foundational bonuses system (ancestral wisdom, artisan skills)
 [ ] Design text-based data storage system (YAML/JSON) for all descriptions and events
 [ ] Create Great People system with text file storage for historical figures
 [ ] Implement progressive image system for Great People (silhouette → detailed)
