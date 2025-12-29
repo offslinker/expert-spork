@@ -2,10 +2,10 @@
 
 ## Features to Implement
 
-[ ] Set up basic Godot project structure with turn-based game framework
-[ ] Implement game state system for three distinct stages (Genesis, Colonial, Liberation)
-[ ] Create basic map generation with village territories and limited visibility
-[ ] Implement "fog of colonization" visibility mechanics
+[x] Set up basic Godot project structure with turn-based game framework
+[x] Implement game state system for three distinct stages (Genesis, Colonial, Liberation)
+[x] Create basic map generation with village territories and limited visibility
+[x] Implement "fog of colonization" visibility mechanics
 [ ] Build cultural traits and spiritual practices system for Stage 1
 [ ] Create internal development mechanics (minor technologies, cultural bonuses)
 [ ] Implement foundational bonuses system (ancestral wisdom, artisan skills)
