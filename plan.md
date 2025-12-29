@@ -14,16 +14,16 @@
 [x] Implement progressive image system for Great People (silhouette → detailed)
 [x] Build foreign empire AI that expands from outside visible map
 [x] Create cultural suppression mechanics for Stage 2
-[ ] Implement resistance movement procedural generation
+[x] Implement resistance movement procedural generation
 [x] Build event-driven narrative choice system with consequences
 [x] Create resource management system (food, morale, education)
 [x] Implement hidden map with empire borders and inter-empire relations/wars
-[ ] Design Stage 3 choice system (armed resistance vs cultural renaissance)
-[ ] Build victory condition system (dignified survival, cultural rebirth, global recognition)
-[ ] Create procedural cultural asset generation for high replayability
+[x] Design Stage 3 choice system (armed resistance vs cultural renaissance)
+[x] Build victory condition system (dignified survival, cultural rebirth, global recognition)
+[x] Create procedural cultural asset generation for high replayability
 [ ] Implement simple stylized art pipeline for initial assets
-[ ] Build cultural flourishing mechanics with extermination risk triggers
-[ ] Implement dependency system for military liberation with long-term consequences
+[x] Build cultural flourishing mechanics with extermination risk triggers
+[x] Implement dependency system for military liberation with long-term consequences
 [ ] Create multi-language support system with external text file storage
 [ ] Build language switching functionality in settings menu
 [ ] Design modding system with UUID-based item identification
