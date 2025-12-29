@@ -29,8 +29,8 @@ func test_load_all_data():
 
 func test_get_trait_by_id():
 	data_loader.load_culture_data()
-	var trait = data_loader.get_trait_by_id("ancestral_wisdom")
-	assert_eq(trait.get("name", ""), "Ancestral Wisdom", "Should find trait by ID")
+	var cultural_trait = data_loader.get_trait_by_id("ancestral_wisdom")
+	assert_eq(cultural_trait.get("name", ""), "Ancestral Wisdom", "Should find trait by ID")
 
 func test_get_technology_by_id():
 	data_loader.load_technology_data()
@@ -51,10 +51,10 @@ func test_trait_has_required_fields():
 	data_loader.load_culture_data()
 	var traits = data_loader.get_cultural_traits()
 	if traits.size() > 0:
-		var trait = traits[0]
-		assert_true(trait.has("id"), "Trait should have id field")
-		assert_true(trait.has("name"), "Trait should have name field")
-		assert_true(trait.has("description"), "Trait should have description field")
+		var cultural_trait = traits[0]
+		assert_true(cultural_trait.has("id"), "Trait should have id field")
+		assert_true(cultural_trait.has("name"), "Trait should have name field")
+		assert_true(cultural_trait.has("description"), "Trait should have description field")
 
 func test_technology_has_required_fields():
 	data_loader.load_technology_data()

@@ -107,9 +107,9 @@ func get_technology_by_id(tech_id: String) -> Dictionary:
 	return {}
 
 func get_trait_by_id(trait_id: String) -> Dictionary:
-	for trait in get_cultural_traits():
-		if trait.get("id", "") == trait_id:
-			return trait
+	for cultural_trait in get_cultural_traits():
+		if cultural_trait.get("id", "") == trait_id:
+			return cultural_trait
 	return {}
 
 func get_practice_by_id(practice_id: String) -> Dictionary:

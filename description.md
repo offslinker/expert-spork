@@ -50,3 +50,16 @@ All pictures start with very simple styles. All description stored in some text 
 * No traditional “explore, expand, exploit, exterminate”—instead: observe, endure, resist, transform
 * There are many options, but each game will have only some small subset of them. So the replayability is high.
 * the great people system is there, but the great people are poets, philosophers, revolutionaries, etc. They based on real historical figures, the information about them is stored in some text files for easy editing. The images of the great people start with very simple styles. Initially, the image is just a silhouette with the name of the person. Later, when the player progresses, more details are added to the image.
+
+
+## Multi-language support
+
+The game supports multiple languages. All text content is stored in external files for easy localization.
+It is possible to add new languages by providing translations in the specified format.
+The game supports switching languages in the settings menu.
+
+## Modding Support
+
+The game is designed to be easily moddable. Players can create and share custom scenarios, cultural traits, and events.
+Each skill/ability/great person/event is defined in external files, allowing for easy addition and modification. Each item is specified by a unique ID (UUID) to avoid conflicts.
+There is a script that allows generating summary of all available items in the game, including those added by mods. This summary can be exported to a text file or markdown for easy reference.

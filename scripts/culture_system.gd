@@ -105,11 +105,11 @@ func _initialize_default_content():
 		0
 	))
 
-func register_trait(trait: CulturalTrait):
-	available_traits[trait.id] = trait
+func register_trait(p_trait: CulturalTrait):
+	available_traits[p_trait.id] = p_trait
 
-func register_practice(practice: SpiritualPractice):
-	available_practices[practice.id] = practice
+func register_practice(p_practice: SpiritualPractice):
+	available_practices[p_practice.id] = p_practice
 
 func acquire_trait(trait_id: String) -> bool:
 	if not available_traits.has(trait_id):
@@ -144,9 +144,9 @@ func get_total_bonus(bonus_type: String) -> float:
 	
 	# Add bonuses from traits
 	for trait_id in acquired_traits:
-		var trait = available_traits[trait_id]
-		if trait.bonus_type == bonus_type:
-			total += trait.bonus_value
+		var cultural_trait = available_traits[trait_id]
+		if cultural_trait.bonus_type == bonus_type:
+			total += cultural_trait.bonus_value
 	
 	# Add bonuses from practices
 	for practice_id in adopted_practices:
@@ -165,9 +165,9 @@ func get_adopted_practices() -> Array:
 func get_available_traits_for_stage(stage: int) -> Array:
 	var traits = []
 	for trait_id in available_traits:
-		var trait = available_traits[trait_id]
-		if trait.stage_available == stage and trait_id not in acquired_traits:
-			traits.append(trait)
+		var cultural_trait = available_traits[trait_id]
+		if cultural_trait.stage_available == stage and trait_id not in acquired_traits:
+			traits.append(cultural_trait)
 	return traits
 
 func get_available_practices_for_stage(stage: int) -> Array:
