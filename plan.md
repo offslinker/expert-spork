@@ -22,3 +22,15 @@
 [ ] Build victory condition system (dignified survival, cultural rebirth, global recognition)
 [ ] Create procedural cultural asset generation for high replayability
 [ ] Implement simple stylized art pipeline for initial assets
+[ ] Build cultural flourishing mechanics with extermination risk triggers
+[ ] Implement dependency system for military liberation with long-term consequences
+[ ] Create multi-language support system with external text file storage
+[ ] Build language switching functionality in settings menu
+[ ] Design modding system with UUID-based item identification
+[ ] Implement mod loader for custom scenarios, cultural traits, and events
+[ ] Create mod summary generator script (export to text/markdown)
+[ ] Build localization file format specification and parser
+[ ] Implement Stage 1 exploration mechanics (symbolic, player is "discovered")
+[ ] Create Great People emergence system (poets, philosophers, revolutionaries)
+[ ] Build cultural identity maintenance mechanics during occupation
+[ ] Implement balanced replayability system (subset selection from large option pool)
