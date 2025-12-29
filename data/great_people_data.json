@@ -1,0 +1,90 @@
+{
+  "great_people": [
+    {
+      "id": "poet_resistance",
+      "name": "Taras Shevchenko",
+      "title": "Poet of Resistance",
+      "description": "A voice that could not be silenced, whose words became weapons against oppression",
+      "type": "poet",
+      "stage_available": 1,
+      "effects": {
+        "resistance": 0.2,
+        "morale": 0.15,
+        "education": 0.1
+      },
+      "unlock_condition": {
+        "min_turn": 5,
+        "min_resistance": 0.3
+      },
+      "quotes": [
+        "When I am dead, bury me in my beloved Ukraine",
+        "Learn, read, and learn from others",
+        "Fight, and you will prevail"
+      ]
+    },
+    {
+      "id": "philosopher_wisdom",
+      "name": "Hryhorii Skovoroda",
+      "title": "Wandering Philosopher",
+      "description": "A seeker of truth who rejected material wealth for spiritual enlightenment",
+      "type": "philosopher",
+      "stage_available": 0,
+      "effects": {
+        "education": 0.2,
+        "morale": 0.1
+      },
+      "unlock_condition": {
+        "min_turn": 8,
+        "min_education": 15
+      },
+      "quotes": [
+        "The world tried to catch me, but did not succeed",
+        "Know thyself",
+        "Happiness consists in finding one's true calling"
+      ]
+    },
+    {
+      "id": "revolutionary_leader",
+      "name": "Lesya Ukrainka",
+      "title": "Revolutionary Spirit",
+      "description": "Despite illness and adversity, her spirit remained unbroken and inspiring",
+      "type": "revolutionary",
+      "stage_available": 1,
+      "effects": {
+        "resistance": 0.25,
+        "morale": 0.2
+      },
+      "unlock_condition": {
+        "min_turn": 10,
+        "stage": 1
+      },
+      "quotes": [
+        "I want to sing, and I must sing",
+        "Against hope I believed in hope",
+        "To be or not to be—that is not the question"
+      ]
+    },
+    {
+      "id": "educator_enlightener",
+      "name": "Ivan Franko",
+      "title": "People's Educator",
+      "description": "A polymath who dedicated his life to enlightening and empowering the people",
+      "type": "educator",
+      "stage_available": 1,
+      "effects": {
+        "education": 0.25,
+        "resistance": 0.15,
+        "morale": 0.1
+      },
+      "unlock_condition": {
+        "min_turn": 12,
+        "min_education": 25
+      },
+      "quotes": [
+        "Moses led his people through the desert for forty years to teach them freedom",
+        "Each nation has a right to be free",
+        "Do not rest until you have done good for your people"
+      ]
+    }
+  ]
+}

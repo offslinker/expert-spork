@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=8 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/culture_system.gd" id="4_jkl012"]
 [ext_resource type="Script" path="res://scripts/development_system.gd" id="5_mno345"]
 [ext_resource type="Script" path="res://scripts/data_loader.gd" id="6_pqr678"]
+[ext_resource type="Script" path="res://scripts/great_people_system.gd" id="7_stu901"]
 
 [node name="Main" type="Node"]
 
@@ -26,3 +27,6 @@ script = ExtResource("5_mno345")
 
 [node name="DataLoader" type="Node" parent="."]
 script = ExtResource("6_pqr678")
+
+[node name="GreatPeopleSystem" type="Node" parent="."]
+script = ExtResource("7_stu901")

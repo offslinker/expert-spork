@@ -10,8 +10,8 @@
 [x] Create internal development mechanics (minor technologies, cultural bonuses)
 [x] Implement foundational bonuses system (ancestral wisdom, artisan skills)
 [x] Design text-based data storage system (YAML/JSON) for all descriptions and events
-[ ] Create Great People system with text file storage for historical figures
-[ ] Implement progressive image system for Great People (silhouette → detailed)
+[x] Create Great People system with text file storage for historical figures
+[x] Implement progressive image system for Great People (silhouette → detailed)
 [ ] Build foreign empire AI that expands from outside visible map
 [ ] Create cultural suppression mechanics for Stage 2
 [ ] Implement resistance movement procedural generation
