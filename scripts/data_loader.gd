@@ -1,0 +1,105 @@
+extends Node
+
+signal data_loaded
+
+var culture_data: Dictionary = {}
+var technology_data: Dictionary = {}
+var events_data: Dictionary = {}
+
+func _ready():
+	print("Data Loader initialized")
+
+func load_all_data():
+	load_culture_data()
+	load_technology_data()
+	load_events_data()
+	data_loaded.emit()
+	print("All data loaded successfully")
+
+func load_culture_data() -> bool:
+	var path = "res://data/culture_data.json"
+	culture_data = _load_json_file(path)
+	if culture_data.is_empty():
+		print("Failed to load culture data")
+		return false
+	print("Loaded %d cultural traits and %d spiritual practices" % [
+		culture_data.get("cultural_traits", []).size(),
+		culture_data.get("spiritual_practices", []).size()
+	])
+	return true
+
+func load_technology_data() -> bool:
+	var path = "res://data/technology_data.json"
+	technology_data = _load_json_file(path)
+	if technology_data.is_empty():
+		print("Failed to load technology data")
+		return false
+	print("Loaded %d technologies" % technology_data.get("technologies", []).size())
+	return true
+
+func load_events_data() -> bool:
+	var path = "res://data/events_data.json"
+	events_data = _load_json_file(path)
+	if events_data.is_empty():
+		print("Failed to load events data")
+		return false
+	print("Loaded %d events" % events_data.get("events", []).size())
+	return true
+
+func _load_json_file(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		print("File not found: ", path)
+		return {}
+	
+	var file = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		print("Could not open file: ", path)
+		return {}
+	
+	var content = file.get_as_text()
+	file.close()
+	
+	var json = JSON.new()
+	var error = json.parse(content)
+	
+	if error != OK:
+		print("JSON parse error in %s at line %d: %s" % [path, json.get_error_line(), json.get_error_message()])
+		return {}
+	
+	return json.data
+
+func get_cultural_traits() -> Array:
+	return culture_data.get("cultural_traits", [])
+
+func get_spiritual_practices() -> Array:
+	return culture_data.get("spiritual_practices", [])
+
+func get_technologies() -> Array:
+	return technology_data.get("technologies", [])
+
+func get_events() -> Array:
+	return events_data.get("events", [])
+
+func get_event_by_id(event_id: String) -> Dictionary:
+	for event in get_events():
+		if event.get("id", "") == event_id:
+			return event
+	return {}
+
+func get_technology_by_id(tech_id: String) -> Dictionary:
+	for tech in get_technologies():
+		if tech.get("id", "") == tech_id:
+			return tech
+	return {}
+
+func get_trait_by_id(trait_id: String) -> Dictionary:
+	for trait in get_cultural_traits():
+		if trait.get("id", "") == trait_id:
+			return trait
+	return {}
+
+func get_practice_by_id(practice_id: String) -> Dictionary:
+	for practice in get_spiritual_practices():
+		if practice.get("id", "") == practice_id:
+			return practice
+	return {}

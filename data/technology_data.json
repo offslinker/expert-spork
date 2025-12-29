@@ -1,0 +1,22 @@
+{
+  "technologies": [
+    {
+      "id": "irrigation",
+      "name": "Basic Irrigation",
+      "description": "Simple water management for crops, bringing life to the fields",
+      "cost": 10,
+      "bonuses": {"food": 0.15},
+      "prerequisites": [],
+      "stage_available": 0
+    },
+    {
+      "id": "pottery",
+      "name": "Pottery Making",
+      "description": "Clay vessels for storage and trade, each piece a work of art",
+      "cost": 8,
+      "bonuses": {"morale": 0.1},
+      "prerequisites": [],
+      "stage_available": 0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "cultural_traits": [
+    {
+      "id": "ancestral_wisdom",
+      "name": "Ancestral Wisdom",
+      "description": "Deep knowledge passed through generations, preserved in oral traditions and sacred rituals",
+      "bonus_type": "education",
+      "bonus_value": 0.15,
+      "stage_available": 0
+    },
+    {
+      "id": "artisan_tradition",
+      "name": "Artisan Tradition",
+      "description": "Skilled craftsmanship in traditional arts, creating beauty that transcends utility",
+      "bonus_type": "morale",
+      "bonus_value": 0.1,
+      "stage_available": 0
+    }
+  ],
+  "spiritual_practices": [
+    {
+      "id": "harvest_rituals",
+      "name": "Harvest Rituals",
+      "description": "Sacred ceremonies celebrating the land's bounty and giving thanks",
+      "effects": {
+        "food": 0.1,
+        "morale": 0.05
+      },
+      "stage_available": 0
+    }
+  ]
+}

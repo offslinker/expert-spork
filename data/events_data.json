@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "id": "first_harvest",
+      "title": "The First Harvest",
+      "description": "The fields yield their bounty. The community gathers to celebrate.",
+      "stage": 0,
+      "choices": [
+        {
+          "text": "Hold a grand feast",
+          "effects": {"morale": 0.1, "food": -5}
+        },
+        {
+          "text": "Store extra food",
+          "effects": {"food": 10}
+        }
+      ]
+    }
+  ]
+}
