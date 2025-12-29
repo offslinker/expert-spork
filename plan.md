@@ -33,4 +33,4 @@
 [ ] Implement Stage 1 exploration mechanics (symbolic, player is "discovered")
 [ ] Create Great People emergence system (poets, philosophers, revolutionaries)
 [ ] Build cultural identity maintenance mechanics during occupation
-[ ] Implement balanced replayability system (subset selection from large option pool)
+[x] Implement balanced replayability system (subset selection from large option pool)
