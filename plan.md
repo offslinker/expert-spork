@@ -69,7 +69,7 @@
 [x] Implement Great People theft/protection system with strategic consequences
 [x] Build population loyalty system showing cultural alignment shifts
 [x] Create diplomatic peace treaty mechanics for armed resistance victory path
-[ ] Implement multiple ending variations based on player choices and paths
+[x] Implement multiple ending variations based on player choices and paths
 [ ] Build resource scarcity and allocation decision mechanics
 [ ] Create morale breakdown triggers with cascading effects on population
 [ ] Implement cultural output generation with quality and influence metrics
