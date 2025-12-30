@@ -95,6 +95,21 @@ const DEFEAT_CONDITIONS = {
 		"name": "Total Assimilation",
 		"check_func": "check_total_assimilation",
 		"description": "Your people were completely absorbed into the colonial culture"
+	},
+	"morale_collapse": {
+		"name": "Complete Morale Collapse",
+		"check_func": "check_morale_collapse",
+		"description": "Your people lost all hope and the will to continue"
+	},
+	"resource_depletion": {
+		"name": "Critical Resource Depletion",
+		"check_func": "check_resource_depletion",
+		"description": "Your society collapsed from lack of basic necessities"
+	},
+	"territorial_loss": {
+		"name": "Complete Territorial Loss",
+		"check_func": "check_territorial_loss",
+		"description": "All territories were lost to colonial forces"
 	}
 }
 
@@ -293,6 +308,34 @@ func check_total_assimilation(game_state: Dictionary) -> bool:
 	return (cultural_preservation < 5 and 
 			language_preservation < 5 and 
 			identity_strength < 10)
+
+func check_morale_collapse(game_state: Dictionary) -> bool:
+	var morale = game_state.get("morale", 100)
+	return morale < 5
+
+func check_resource_depletion(game_state: Dictionary) -> bool:
+	var food = game_state.get("food", 100)
+	var morale = game_state.get("morale", 100)
+	var education_level = game_state.get("education_level", 100)
+	
+	# Defeat if multiple critical resources are depleted
+	var critical_count = 0
+	if food < 10:
+		critical_count += 1
+	if morale < 10:
+		critical_count += 1
+	if education_level < 10:
+		critical_count += 1
+	
+	return critical_count >= 2
+
+func check_territorial_loss(game_state: Dictionary) -> bool:
+	var territorial_integrity = game_state.get("territorial_integrity", 100)
+	var current_stage = game_state.get("current_stage", 0)
+	
+	# Only applies in Liberation stage (stage 2)
+	# Complete territorial loss means defeat
+	return current_stage >= 2 and territorial_integrity < 10
 
 # Private helper functions
 func _calculate_penalties(game_state: Dictionary) -> Dictionary:

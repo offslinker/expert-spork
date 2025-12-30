@@ -198,6 +198,14 @@ func _get_defeat_narrative(reason: String) -> String:
 			return "The weight of oppression proved too great. Your culture faded into memory, its traditions lost to time."
 		"population_collapse":
 			return "The toll of occupation was devastating. Too few remained to carry forward the heritage of your ancestors."
+		"total_assimilation":
+			return "Your people were absorbed into the colonial culture. The old ways became distant memories, then forgotten entirely."
+		"morale_collapse":
+			return "Hope abandoned your people. Without the will to continue, even survival became impossible."
+		"resource_depletion":
+			return "Basic necessities ran out. Starvation and despair brought your society to its knees."
+		"territorial_loss":
+			return "Every last village fell to colonial control. With no land to call your own, the fight could not continue."
 		"failed_resistance":
 			return "The resistance crumbled under the empire's might. The dream of liberation died with the last fighters."
 		_:
