@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=17 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
 [ext_resource type="Script" uid="uid://bfhdrq1iaxf2g" path="res://scripts/map.gd" id="3_ghi789"]
+[ext_resource type="Script" path="res://scripts/tile_renderer.gd" id="3_renderer"]
 [ext_resource type="Script" uid="uid://ch5icbhh6yg7m" path="res://scripts/culture_system.gd" id="4_jkl012"]
 [ext_resource type="Script" uid="uid://cyj13yx6pphq4" path="res://scripts/development_system.gd" id="5_mno345"]
 [ext_resource type="Script" uid="uid://15imjt7w7gs5" path="res://scripts/data_loader.gd" id="6_pqr678"]
@@ -26,6 +27,9 @@ script = ExtResource("2_def456")
 
 [node name="Map" type="Node2D" parent="."]
 script = ExtResource("3_ghi789")
+
+[node name="TileRenderer" type="Node2D" parent="Map"]
+script = ExtResource("3_renderer")
 
 [node name="CultureSystem" type="Node" parent="."]
 script = ExtResource("4_jkl012")
