@@ -74,7 +74,7 @@
 [x] Build procedural event generation based on current game state
 [x] Implement dynamic cultural trait emergence during gameplay
 [x] Create subset randomization system for high replayability
-[ ] Create hidden empire map with border visualization and relations tracking
+[x] Create hidden empire map with border visualization and relations tracking
 [ ] Build multiple victory conditions system integration
 [ ] Implement survival victory condition mechanics
 [ ] Create diplomatic autonomy victory condition with sovereignty mechanics
