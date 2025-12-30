@@ -1,0 +1,415 @@
+extends Node
+
+# Comprehensive Balance Iteration System
+# Tracks gameplay metrics and suggests balance adjustments
+
+var metrics = {
+	"stage1": {
+		"average_duration": 0,
+		"food_shortage_frequency": 0,
+		"morale_drops": 0,
+		"development_choices_made": {},
+		"cultural_traits_selected": {}
+	},
+	"stage2": {
+		"average_duration": 0,
+		"suppression_severity": 0,
+		"resistance_success_rate": 0,
+		"great_people_lost": 0,
+		"great_people_protected": 0,
+		"population_loyalty_average": 0,
+		"extermination_events": 0
+	},
+	"stage3": {
+		"path_selection": {"armed": 0, "cultural": 0},
+		"armed_victories": 0,
+		"cultural_victories": 0,
+		"armed_defeats": 0,
+		"cultural_defeats": 0,
+		"average_turns_to_victory": 0
+	},
+	"overall": {
+		"total_games_played": 0,
+		"total_victories": 0,
+		"total_defeats": 0,
+		"average_playtime_minutes": 0,
+		"player_satisfaction_events": {}
+	}
+}
+
+var balance_issues = []
+var suggestions = []
+
+signal balance_issue_detected(issue: Dictionary)
+signal balance_metrics_updated()
+
+func _ready():
+	print("Balance Iteration System Initialized")
+
+# Track Stage 1 metrics
+func record_stage1_completion(data: Dictionary):
+	metrics.stage1.average_duration = (metrics.stage1.average_duration * metrics.overall.total_games_played + data.duration) / (metrics.overall.total_games_played + 1)
+	metrics.stage1.food_shortage_frequency += data.get("food_shortages", 0)
+	metrics.stage1.morale_drops += data.get("morale_drops", 0)
+	
+	# Handle development choices - expect array
+	if data.has("development_choices"):
+		var choices = data.development_choices
+		if choices is Array:
+			for choice in choices:
+				if metrics.stage1.development_choices_made.has(choice):
+					metrics.stage1.development_choices_made[choice] += 1
+				else:
+					metrics.stage1.development_choices_made[choice] = 1
+	
+	# Handle cultural traits - expect array
+	if data.has("cultural_traits"):
+		var traits = data.cultural_traits
+		if traits is Array:
+			for trait in traits:
+				if metrics.stage1.cultural_traits_selected.has(trait):
+					metrics.stage1.cultural_traits_selected[trait] += 1
+				else:
+					metrics.stage1.cultural_traits_selected[trait] = 1
+	
+	analyze_stage1_balance()
+
+# Track Stage 2 metrics
+func record_stage2_completion(data: Dictionary):
+	metrics.stage2.average_duration = (metrics.stage2.average_duration * metrics.overall.total_games_played + data.duration) / (metrics.overall.total_games_played + 1)
+	metrics.stage2.suppression_severity += data.get("suppression_level", 0)
+	metrics.stage2.resistance_success_rate = (metrics.stage2.resistance_success_rate * metrics.overall.total_games_played + data.get("resistance_success", 0)) / (metrics.overall.total_games_played + 1)
+	metrics.stage2.great_people_lost += data.get("great_people_lost", 0)
+	metrics.stage2.great_people_protected += data.get("great_people_protected", 0)
+	metrics.stage2.population_loyalty_average = (metrics.stage2.population_loyalty_average * metrics.overall.total_games_played + data.get("loyalty", 50)) / (metrics.overall.total_games_played + 1)
+	metrics.stage2.extermination_events += data.get("extermination_events", 0)
+	
+	analyze_stage2_balance()
+
+# Track Stage 3 metrics
+func record_stage3_completion(data: Dictionary):
+	var path = data.get("path", "armed")
+	metrics.stage3.path_selection[path] += 1
+	
+	var victory = data.get("victory", false)
+	
+	if path == "armed":
+		if victory:
+			metrics.stage3.armed_victories += 1
+		else:
+			metrics.stage3.armed_defeats += 1
+	else:
+		if victory:
+			metrics.stage3.cultural_victories += 1
+		else:
+			metrics.stage3.cultural_defeats += 1
+	
+	if victory:
+		metrics.overall.total_victories += 1
+		var turns = data.get("turns_to_victory", 0)
+		metrics.stage3.average_turns_to_victory = (metrics.stage3.average_turns_to_victory * metrics.overall.total_victories + turns) / (metrics.overall.total_victories + 1)
+	else:
+		metrics.overall.total_defeats += 1
+	
+	analyze_stage3_balance()
+
+# Record overall game completion
+func record_game_completion(total_playtime: float):
+	metrics.overall.total_games_played += 1
+	metrics.overall.average_playtime_minutes = (metrics.overall.average_playtime_minutes * (metrics.overall.total_games_played - 1) + total_playtime) / metrics.overall.total_games_played
+	
+	analyze_overall_balance()
+	balance_metrics_updated.emit()
+
+# Analyze Stage 1 balance
+func analyze_stage1_balance():
+	balance_issues.clear()
+	suggestions.clear()
+	
+	# Check for excessive food shortages
+	var avg_food_shortages = float(metrics.stage1.food_shortage_frequency) / max(metrics.overall.total_games_played, 1)
+	if avg_food_shortages > 3:
+		var issue = {
+			"stage": "Stage 1",
+			"type": "Resource Balance",
+			"severity": "HIGH",
+			"description": "Players experiencing too many food shortages (avg %.1f per game)" % avg_food_shortages,
+			"suggestion": "Increase base food generation or reduce food consumption rates"
+		}
+		balance_issues.append(issue)
+		suggestions.append(issue.suggestion)
+		balance_issue_detected.emit(issue)
+	
+	# Check for morale problems
+	var avg_morale_drops = float(metrics.stage1.morale_drops) / max(metrics.overall.total_games_played, 1)
+	if avg_morale_drops > 5:
+		var issue = {
+			"stage": "Stage 1",
+			"type": "Morale Balance",
+			"severity": "MEDIUM",
+			"description": "Morale drops too frequently (avg %.1f per game)" % avg_morale_drops,
+			"suggestion": "Adjust morale impact of events or add more positive morale events"
+		}
+		balance_issues.append(issue)
+		suggestions.append(issue.suggestion)
+		balance_issue_detected.emit(issue)
+	
+	# Check for dominant strategies (cultural traits)
+	check_dominant_choices(metrics.stage1.cultural_traits_selected, "Cultural Trait", "Stage 1")
+
+# Analyze Stage 2 balance
+func analyze_stage2_balance():
+	# Check Great People protection rate
+	var total_great_people = metrics.stage2.great_people_lost + metrics.stage2.great_people_protected
+	if total_great_people > 0:
+		var protection_rate = float(metrics.stage2.great_people_protected) / total_great_people
+		
+		if protection_rate < 0.3:
+			var issue = {
+				"stage": "Stage 2",
+				"type": "Great People Balance",
+				"severity": "HIGH",
+				"description": "Great People protection rate too low (%.1f%%)" % (protection_rate * 100),
+				"suggestion": "Make protection mechanics more accessible or reduce theft frequency"
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+	
+	# Check population loyalty
+	if metrics.stage2.population_loyalty_average < 30:
+		var issue = {
+			"stage": "Stage 2",
+			"type": "Loyalty Balance",
+			"severity": "HIGH",
+			"description": "Population loyalty too low (avg %.1f)" % metrics.stage2.population_loyalty_average,
+			"suggestion": "Reduce cultural suppression impact or add more loyalty-building options"
+		}
+		balance_issues.append(issue)
+		suggestions.append(issue.suggestion)
+		balance_issue_detected.emit(issue)
+	
+	# Check extermination events
+	var avg_extermination = float(metrics.stage2.extermination_events) / max(metrics.overall.total_games_played, 1)
+	if avg_extermination > 0.5:
+		var issue = {
+			"stage": "Stage 2",
+			"type": "Extermination Risk",
+			"severity": "CRITICAL",
+			"description": "Extermination events too frequent (%.2f per game)" % avg_extermination,
+			"suggestion": "Adjust dangerous flourishing thresholds or add more warning/mitigation options"
+		}
+		balance_issues.append(issue)
+		suggestions.append(issue.suggestion)
+		balance_issue_detected.emit(issue)
+
+# Analyze Stage 3 balance
+func analyze_stage3_balance():
+	# Check path balance
+	var total_path_selections = metrics.stage3.path_selection.armed + metrics.stage3.path_selection.cultural
+	if total_path_selections > 10:  # Only analyze with sufficient data
+		var armed_ratio = float(metrics.stage3.path_selection.armed) / total_path_selections
+		
+		if armed_ratio < 0.3 or armed_ratio > 0.7:
+			var issue = {
+				"stage": "Stage 3",
+				"type": "Path Balance",
+				"severity": "MEDIUM",
+				"description": "Path selection imbalanced (Armed: %.1f%%, Cultural: %.1f%%)" % [armed_ratio * 100, (1 - armed_ratio) * 100],
+				"suggestion": "Review path incentives and balance rewards for less popular path"
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+	
+	# Check victory rates per path
+	if metrics.stage3.path_selection.armed > 5:
+		var armed_victory_rate = float(metrics.stage3.armed_victories) / metrics.stage3.path_selection.armed
+		if armed_victory_rate < 0.3:
+			var issue = {
+				"stage": "Stage 3",
+				"type": "Armed Path Difficulty",
+				"severity": "HIGH",
+				"description": "Armed path victory rate too low (%.1f%%)" % (armed_victory_rate * 100),
+				"suggestion": "Reduce armed path difficulty or provide more military resources"
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+	
+	if metrics.stage3.path_selection.cultural > 5:
+		var cultural_victory_rate = float(metrics.stage3.cultural_victories) / metrics.stage3.path_selection.cultural
+		if cultural_victory_rate < 0.3:
+			var issue = {
+				"stage": "Stage 3",
+				"type": "Cultural Path Difficulty",
+				"severity": "HIGH",
+				"description": "Cultural path victory rate too low (%.1f%%)" % (cultural_victory_rate * 100),
+				"suggestion": "Reduce cultural path difficulty or increase cultural output generation"
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+
+# Analyze overall balance
+func analyze_overall_balance():
+	# Check overall victory rate
+	if metrics.overall.total_games_played > 10:
+		var victory_rate = float(metrics.overall.total_victories) / metrics.overall.total_games_played
+		
+		if victory_rate < 0.4:
+			var issue = {
+				"stage": "Overall",
+				"type": "Overall Difficulty",
+				"severity": "CRITICAL",
+				"description": "Overall victory rate too low (%.1f%%)" % (victory_rate * 100),
+				"suggestion": "Game may be too difficult - consider reducing challenge across all stages"
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+		elif victory_rate > 0.8:
+			var issue = {
+				"stage": "Overall",
+				"type": "Overall Difficulty",
+				"severity": "MEDIUM",
+				"description": "Overall victory rate too high (%.1f%%)" % (victory_rate * 100),
+				"suggestion": "Game may be too easy - consider increasing challenge"
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+	
+	# Check playtime
+	if metrics.overall.average_playtime_minutes < 30:
+		var issue = {
+			"stage": "Overall",
+			"type": "Game Length",
+			"severity": "LOW",
+			"description": "Average playtime very short (%.1f minutes)" % metrics.overall.average_playtime_minutes,
+			"suggestion": "Consider adding more content or depth to extend engagement"
+		}
+		balance_issues.append(issue)
+		suggestions.append(issue.suggestion)
+		balance_issue_detected.emit(issue)
+	elif metrics.overall.average_playtime_minutes > 180:
+		var issue = {
+			"stage": "Overall",
+			"type": "Game Length",
+			"severity": "MEDIUM",
+			"description": "Average playtime very long (%.1f minutes)" % metrics.overall.average_playtime_minutes,
+			"suggestion": "Consider streamlining gameplay or adding difficulty options"
+		}
+		balance_issues.append(issue)
+		suggestions.append(issue.suggestion)
+		balance_issue_detected.emit(issue)
+
+# Check for dominant strategies
+func check_dominant_choices(choices: Dictionary, choice_type: String, stage: String):
+	if choices.is_empty():
+		return
+	
+	var total = 0
+	var max_count = 0
+	var max_choice = ""
+	
+	for choice in choices:
+		total += choices[choice]
+		if choices[choice] > max_count:
+			max_count = choices[choice]
+			max_choice = choice
+	
+	if total > 0:
+		var dominance_ratio = float(max_count) / total
+		if dominance_ratio > 0.6:  # One choice picked more than 60% of the time
+			var issue = {
+				"stage": stage,
+				"type": "Dominant Strategy",
+				"severity": "MEDIUM",
+				"description": "%s '%s' picked %.1f%% of the time" % [choice_type, max_choice, dominance_ratio * 100],
+				"suggestion": "Review balance of '%s' - may be overpowered or other options underpowered" % max_choice
+			}
+			balance_issues.append(issue)
+			suggestions.append(issue.suggestion)
+			balance_issue_detected.emit(issue)
+
+# Get current metrics
+func get_metrics() -> Dictionary:
+	return metrics.duplicate(true)
+
+# Get current balance issues
+func get_balance_issues() -> Array:
+	return balance_issues.duplicate()
+
+# Get balance suggestions
+func get_suggestions() -> Array:
+	return suggestions.duplicate()
+
+# Generate comprehensive balance report
+func generate_balance_report() -> String:
+	var report = "=== BALANCE ITERATION REPORT ===\n\n"
+	
+	report += "GAMES PLAYED: %d\n" % metrics.overall.total_games_played
+	report += "VICTORIES: %d (%.1f%%)\n" % [metrics.overall.total_victories, (float(metrics.overall.total_victories) / max(metrics.overall.total_games_played, 1)) * 100]
+	report += "DEFEATS: %d (%.1f%%)\n" % [metrics.overall.total_defeats, (float(metrics.overall.total_defeats) / max(metrics.overall.total_games_played, 1)) * 100]
+	report += "AVERAGE PLAYTIME: %.1f minutes\n\n" % metrics.overall.average_playtime_minutes
+	
+	report += "--- STAGE 3 PATH SELECTION ---\n"
+	var total_paths = metrics.stage3.path_selection.armed + metrics.stage3.path_selection.cultural
+	if total_paths > 0:
+		report += "Armed: %d (%.1f%%)\n" % [metrics.stage3.path_selection.armed, (float(metrics.stage3.path_selection.armed) / total_paths) * 100]
+		report += "Cultural: %d (%.1f%%)\n\n" % [metrics.stage3.path_selection.cultural, (float(metrics.stage3.path_selection.cultural) / total_paths) * 100]
+	
+	report += "--- VICTORY RATES ---\n"
+	if metrics.stage3.path_selection.armed > 0:
+		report += "Armed Path: %.1f%%\n" % ((float(metrics.stage3.armed_victories) / metrics.stage3.path_selection.armed) * 100)
+	if metrics.stage3.path_selection.cultural > 0:
+		report += "Cultural Path: %.1f%%\n\n" % ((float(metrics.stage3.cultural_victories) / metrics.stage3.path_selection.cultural) * 100)
+	
+	if not balance_issues.is_empty():
+		report += "--- BALANCE ISSUES DETECTED (%d) ---\n" % balance_issues.size()
+		for issue in balance_issues:
+			report += "\n[%s] %s - %s\n" % [issue.severity, issue.stage, issue.type]
+			report += "  Issue: %s\n" % issue.description
+			report += "  Suggestion: %s\n" % issue.suggestion
+	else:
+		report += "--- NO BALANCE ISSUES DETECTED ---\n"
+	
+	report += "\n================================\n"
+	
+	return report
+
+# Print balance report to console
+func print_balance_report():
+	print(generate_balance_report())
+
+# Save metrics to file
+func save_metrics(filepath: String = "user://balance_metrics.json"):
+	var file = FileAccess.open(filepath, FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(metrics, "\t"))
+		file.close()
+		print("Balance metrics saved to: " + filepath)
+	else:
+		push_error("Failed to save balance metrics")
+
+# Load metrics from file
+func load_metrics(filepath: String = "user://balance_metrics.json"):
+	if FileAccess.file_exists(filepath):
+		var file = FileAccess.open(filepath, FileAccess.READ)
+		if file:
+			var json_string = file.get_as_text()
+			file.close()
+			
+			var json = JSON.new()
+			var parse_result = json.parse(json_string)
+			
+			if parse_result == OK:
+				metrics = json.data
+				print("Balance metrics loaded from: " + filepath)
+			else:
+				push_error("Failed to parse balance metrics JSON")
+		else:
+			push_error("Failed to open balance metrics file")
+	else:
+		print("No saved balance metrics found")

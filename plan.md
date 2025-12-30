@@ -90,28 +90,33 @@
 [x] Implement symbolic "observe, endure, resist, transform" core loop
 [x] Build replayability through subset randomization of available options
 [x] Create historical figure advisor system with contextual guidance
+[ ] Add ability to lose
+[ ] Make sure the tutorial window can be closed with a button
+[ ] Make stages 10 turns long instead of 20
+[ ] Add custom events that pop up each 3 turns (with no effects for beginning)
+[ ] Support mouse tool-tips when navigating the UI
 [ ] Implement comprehensive playtesting and balance iteration process
 [ ] Build final MVP polish, optimization, and release preparation
 
 ## MVP Priority Features (Top 20)
 
-[ ] Core turn-based game loop with three-stage progression system (Genesis → Colonial → Liberation)
-[ ] Basic hexagonal/grid map system with territory control and limited visibility
-[ ] Text-based data storage system (YAML/JSON) for events, cultural traits, and descriptions
-[ ] Basic resource management system: food, morale, and education with cascading effects
-[ ] Stage 1: Village-based internal development with minor technologies and spiritual practices
-[ ] Stage 1: Cultural trait cultivation system with foundational bonuses carrying to later stages
-[ ] Fog of colonization visibility mechanics - symbolic exploration and being "discovered"
-[ ] Stage 2: Foreign empire AI expanding from outside visible map with hidden empire relations
-[ ] Stage 2: Cultural suppression mechanics and population loyalty system under occupation
-[ ] Stage 2: Colonizer cultural influence centers competing for population conversion
-[ ] Great People system with historical figures (poets, philosophers, revolutionaries) from text files
-[ ] Stage 2: Great People emergence and potential theft/protection mechanics
-[ ] Event-driven narrative system with procedural generation based on current game state
-[ ] Stage 3: Binary path choice - armed resistance vs cultural renaissance
-[ ] Stage 3: Military resistance mechanics with guerrilla tactics, fortifications, and supply lines
-[ ] Stage 3: Cultural renaissance mechanics with soft power projection and cultural reclamation
-[ ] Victory conditions: survival, cultural rebirth, global recognition, diplomatic autonomy
-[ ] Basic UI framework: main menu, game HUD, resource displays, action menus, event dialogs
-[ ] Save/load system for complete game state persistence across all three stages
-[ ] Multi-language support with external localization files and in-game language switching
+[ ] Add defeat/loss conditions across all three stages with appropriate narrative outcomes
+[ ] Implement guerrilla tactics and fortifications for armed resistance path defensive strategy
+[ ] Build hidden supply line disruption mechanics with civilian reprisal consequences
+[ ] Create foreign military assistance system with dependency tracking and sovereignty impacts
+[ ] Implement Stage 3 resource balancing (food, morale, education) with collapse prevention
+[ ] Build cascading resource effects on population stability and cultural output
+[ ] Create multiple victory condition validation and ending narratives
+[ ] Implement cultural influence center competition mechanics in player territory
+[ ] Build population conversion mechanics and cultural dominance tracking
+[ ] Create Great People theft and reclamation mechanics during occupation
+[ ] Implement Stage 2 cultural flourishing with extermination risk trigger system
+[ ] Build diplomatic peace treaty mechanics for armed resistance victory path
+[ ] Create global recognition and international support soft power system
+[ ] Implement procedural event generation engine based on game state and player choices
+[ ] Build modding support system with UUID-based content identification
+[ ] Create mod loader for seamless custom content integration
+[ ] Implement content summary generation script for all available game items
+[ ] Build localization file format specification and parser for multi-language support
+[ ] Create map visualization with cultural influence indicators and territorial dynamics
+[ ] Implement comprehensive UI with resource displays, action menus, and event presentation
