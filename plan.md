@@ -267,10 +267,8 @@
 [ ] Create comprehensive playtesting and balance documentation system
 [ ] Build final integration testing and bug fixing phase for MVP release
 
-## MVP Priority Features - Next Sprint (20 Features)
+## MVP Priority Features - Current Implementation (20 Features)
 
-[x] Implement event state tracking for improved procedural generation
-[x] Create cultural asset visualization system on game map
 [ ] Build dependency consequences visualization for military assistance choices
 [ ] Implement diplomatic interaction system with foreign powers in Stage 3
 [ ] Create narrative-driven historical figure advisor system
@@ -288,4 +286,6 @@
 [ ] Build Stage 1 symbolic exploration mechanics (being "discovered" rather than discovering)
 [ ] Create Stage 2 cultural flourishing risk mechanics with extermination triggers
 [ ] Implement Great People inspiration mechanics for internal movements
+[ ] Create comprehensive playtesting and balance documentation system
+[ ] Build performance optimization for procedural generation systems
 [ ] Build final integration testing and bug fixing phase for MVP release
