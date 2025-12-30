@@ -31,30 +31,7 @@
 [x] Implement dependency system for military liberation with long-term consequences
 [x] Create multi-language support system with external text file storage
 [x] Build language switching functionality in settings menu
-[ ] Design modding system with UUID-based item identification
-[ ] Implement mod loader for custom scenarios, cultural traits, and events
-[ ] Create mod summary generator script (export to text/markdown)
-[ ] Build localization file format specification and parser
-[ ] Implement Stage 1 exploration mechanics (symbolic, player is "discovered")
-[ ] Create Great People emergence system (poets, philosophers, revolutionaries)
+[ ] Create Great People emergence system (poets, philosophers, revolutionaries, artists)
 [ ] Build cultural identity maintenance mechanics during occupation
 [x] Implement balanced replayability system (subset selection from large option pool)
 [ ] Design and implement military resistance mechanics with unit types and supply lines
-[ ] Create fortification building system for defensive gameplay
-[ ] Implement guerrilla tactics mechanics for military resistance path
-[ ] Build foreign military alliance system with long-term consequences
-[ ] Design hidden supply line attack mechanics with civilian population risks
-[ ] Create cultural influence center competition system
-[ ] Implement population conversion mechanics by colonizers
-[ ] Build great people and cultural asset theft/reclamation system
-[ ] Design cultural renaissance path with soft power projection
-[ ] Create map visualization system with cultural influence indicators
-[ ] Implement comprehensive UI for resource displays and action menus
-[ ] Build event narrative presentation system
-[ ] Design clean and minimalistic UI focusing on clarity
-[ ] Implement peace treaty mechanics for military resistance path
-[ ] Create multiple victory condition evaluation system
-[ ] Build AI behavior for foreign empire expansion and warfare
-[ ] Implement hidden inter-empire relations and conflict simulation
-[ ] Design procedural event generation based on dynamic game state
-[ ] Create trait emergence system during gameplay
