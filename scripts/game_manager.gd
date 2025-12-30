@@ -27,6 +27,8 @@ var extermination_risk
 var flourishing_system
 var gameplay_balance
 var save_system
+var tutorial_system
+var tutorial_popup
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -60,6 +62,11 @@ func _ready():
 	flourishing_system = get_node_or_null("../FlourishingSystem")
 	gameplay_balance = get_node_or_null("../GameplayBalance")
 	save_system = get_node_or_null("../SaveSystem")
+	tutorial_system = get_node_or_null("../TutorialSystem")
+	tutorial_popup = get_node_or_null("../TutorialPopup")
+	
+	if tutorial_popup and tutorial_system:
+		tutorial_popup.set_tutorial_system(tutorial_system)
 	
 	if gameplay_balance and resource_manager and stage_manager:
 		gameplay_balance.setup(resource_manager, stage_manager)

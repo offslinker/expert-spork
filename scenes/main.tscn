@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=24 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -29,7 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://r5s6t7u8v9w0x" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="14_audio"]
 [ext_resource type="Script" uid="uid://0dd86ebd03c04f3c9d61816cc9904ffa" path="res://scripts/action_menu.gd" id="14_action"]
+[ext_resource type="Script" uid="uid://479e09fb84c04d8bb3f0a60d7d604a6b" path="res://scripts/tutorial_system.gd" id="14_tutorial"]
 [ext_resource type="PackedScene" uid="uid://y1z2a3b4c5d6e" path="res://scenes/settings_menu.tscn" id="15_settings"]
+[ext_resource type="PackedScene" uid="uid://tutorial_popup_scene" path="res://scenes/tutorial_popup.tscn" id="15_tutorial_popup"]
 
 [node name="Main" type="Node"]
 
@@ -118,5 +120,11 @@ script = ExtResource("14_audio")
 [node name="ActionMenu" type="Node" parent="."]
 script = ExtResource("14_action")
 
+[node name="TutorialSystem" type="Node" parent="."]
+script = ExtResource("14_tutorial")
+
 [node name="SettingsMenu" parent="." instance=ExtResource("15_settings")]
+process_mode = 3
+
+[node name="TutorialPopup" parent="." instance=ExtResource("15_tutorial_popup")]
 process_mode = 3

@@ -72,16 +72,40 @@ func start_game():
 		stage_manager.stage_changed.connect(_on_stage_changed)
 		_on_stage_changed(stage_manager.get_current_stage())
 	
+	# Set up tutorial system
+	var tutorial_system = game.get_node_or_null("TutorialSystem")
+	var tutorial_popup = game.get_node_or_null("TutorialPopup")
+	if tutorial_system and tutorial_popup:
+		tutorial_popup.set_tutorial_system(tutorial_system)
+		# Show initial tutorials after a brief delay
+		await get_tree().create_timer(0.5).timeout
+		tutorial_system.show_tutorial("game_start")
+	
 	current_state = GameState.PLAYING
 
 func _on_stage_changed(stage: int):
 	match stage:
 		0:
 			audio_manager.play_music(audio_manager.MusicTrack.GENESIS)
+			# Show Genesis tutorials
+			if game:
+				var tutorial_system = game.get_node_or_null("TutorialSystem")
+				if tutorial_system:
+					tutorial_system.show_stage_tutorials(0)
 		1:
 			audio_manager.play_music(audio_manager.MusicTrack.COLONIAL)
+			# Show Colonial tutorials
+			if game:
+				var tutorial_system = game.get_node_or_null("TutorialSystem")
+				if tutorial_system:
+					tutorial_system.show_stage_tutorials(1)
 		2:
 			audio_manager.play_music(audio_manager.MusicTrack.LIBERATION)
+			# Show Liberation tutorials
+			if game:
+				var tutorial_system = game.get_node_or_null("TutorialSystem")
+				if tutorial_system:
+					tutorial_system.show_stage_tutorials(2)
 
 func _on_start_game():
 	print("Starting new game...")
