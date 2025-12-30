@@ -37,18 +37,18 @@ func test_multiple_turns():
 
 func test_stage_transition_to_colonial():
 	game_manager.stage_manager = stage_manager
-	game_manager.current_turn = 29
+	game_manager.current_turn = 10
 	
 	assert_eq(stage_manager.get_current_stage(), 0, "Should start in Genesis")
 	
 	game_manager.end_turn()
 	await wait_seconds(0.1)
 	
-	assert_eq(stage_manager.get_current_stage(), 1, "Should transition to Colonial at turn 30")
+	assert_eq(stage_manager.get_current_stage(), 1, "Should transition to Colonial at turn 11")
 
 func test_stage_transition_to_liberation():
 	game_manager.stage_manager = stage_manager
-	game_manager.current_turn = 59
+	game_manager.current_turn = 20
 	stage_manager.change_stage(1) # Start in colonial
 	
 	assert_eq(stage_manager.get_current_stage(), 1, "Should start in Colonial")
@@ -56,7 +56,7 @@ func test_stage_transition_to_liberation():
 	game_manager.end_turn()
 	await wait_seconds(0.1)
 	
-	assert_eq(stage_manager.get_current_stage(), 2, "Should transition to Liberation at turn 60")
+	assert_eq(stage_manager.get_current_stage(), 2, "Should transition to Liberation at turn 21")
 
 func test_processing_turn_flag():
 	assert_false(game_manager.is_processing_turn, "Should not be processing initially")

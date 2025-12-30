@@ -53,8 +53,8 @@ var playthrough_content = {}
 var playthrough_seed = 0
 
 # Stage transition thresholds
-const COLONIAL_STAGE_TURN = 30
-const LIBERATION_STAGE_TURN = 60
+const COLONIAL_STAGE_TURN = 11
+const LIBERATION_STAGE_TURN = 21
 
 func _ready():
 	print("Game Manager initialized")
@@ -346,7 +346,7 @@ func _check_stage_transition():
 	
 	var current_stage = stage_manager.get_current_stage()
 	
-	# Transition to Colonial stage at turn 30
+	# Transition to Colonial stage at turn 11
 	if current_turn >= COLONIAL_STAGE_TURN and current_stage == 0:
 		print("Transitioning to Colonial Stage")
 		stage_manager.change_stage(1) # COLONIAL
@@ -355,7 +355,7 @@ func _check_stage_transition():
 		if hud:
 			hud.show_notification("The colonial powers have arrived!\nYour culture is now under threat.")
 	
-	# Transition to Liberation stage at turn 60
+	# Transition to Liberation stage at turn 21
 	elif current_turn >= LIBERATION_STAGE_TURN and current_stage == 1:
 		print("Transitioning to Liberation Stage")
 		stage_manager.change_stage(2) # LIBERATION
