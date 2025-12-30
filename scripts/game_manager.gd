@@ -25,6 +25,7 @@ var diplomatic_system
 var dependency_system
 var extermination_risk
 var flourishing_system
+var gameplay_balance
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -56,6 +57,10 @@ func _ready():
 	dependency_system = get_node_or_null("../DependencySystem")
 	extermination_risk = get_node_or_null("../ExterminationRisk")
 	flourishing_system = get_node_or_null("../FlourishingSystem")
+	gameplay_balance = get_node_or_null("../GameplayBalance")
+	
+	if gameplay_balance and resource_manager and stage_manager:
+		gameplay_balance.setup(resource_manager, stage_manager)
 	
 	if hud:
 		turn_started.connect(_on_turn_started)
@@ -82,6 +87,10 @@ func _ready():
 	
 	# Generate unique playthrough content for replayability
 	_generate_playthrough_content()
+	
+	# Apply initial Genesis stage balance
+	if gameplay_balance:
+		gameplay_balance.apply_stage_balance(0)
 	
 	# Initialize map and renderer
 	if map and tile_renderer:
@@ -178,6 +187,10 @@ func end_turn():
 		if victory_system:
 			_check_victory_conditions()
 	
+	# Track player performance for dynamic balance
+	if gameplay_balance:
+		gameplay_balance.track_player_performance(current_turn)
+	
 	turn_ended.emit()
 	
 	current_turn += 1
@@ -194,6 +207,8 @@ func _check_stage_transition():
 	if current_turn >= COLONIAL_STAGE_TURN and current_stage == 0:
 		print("Transitioning to Colonial Stage")
 		stage_manager.change_stage(1) # COLONIAL
+		if gameplay_balance:
+			gameplay_balance.apply_stage_balance(1)
 		if hud:
 			hud.show_notification("The colonial powers have arrived!\nYour culture is now under threat.")
 	
@@ -201,6 +216,8 @@ func _check_stage_transition():
 	elif current_turn >= LIBERATION_STAGE_TURN and current_stage == 1:
 		print("Transitioning to Liberation Stage")
 		stage_manager.change_stage(2) # LIBERATION
+		if gameplay_balance:
+			gameplay_balance.apply_stage_balance(2)
 		if hud:
 			hud.show_notification("The time for liberation has come!\nChoose your path to freedom.")
 
