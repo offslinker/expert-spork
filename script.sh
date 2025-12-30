@@ -1,9 +1,16 @@
 #/usr/bin/env bash
 
 set -e
-let started_at=$(date +%s)
-copilot -p "Make sure that the project is in a compilable and runnable state. Fix any issues you find. Commit the changes including untracked files" --allow-all-tools
 
+while true; do
+    # wait for no git changes in the tree. git status should be clean
+    while [[ -n $(git status --porcelain) ]]; do
+        echo "Waiting for git tree to be clean..."
+        sleep 5
+        read -p "Press enter to continue once the git tree is clean"
+    done
+    copilot -p "Make sure that the project is in a compilable and runnable state. Fix any issues you find. Commit the changes including untracked files" --allow-all-tools
+    let started_at=$(date +%s)
     copilot -p 'Create based on description.md list of features to implement and append the features to the plan.md. All the features will start with `[ ]` so it is visible what to implement. At any given time only 20 features should be in the list' --allow-all-tools
     git add .
     git commit -am "chore: add implementation plan"
@@ -11,3 +18,5 @@ copilot -p "Make sure that the project is in a compilable and runnable state. Fi
     copilot -p "Create a suggestion for what new features to implement next based on plan.md and description.md. Append the new features to new_features.md. Each feature should start with [ ] so it is visible what to implement. At any given time only 20 features should be in the list" --allow-all-tools
     copilot -p "Modify description.md to reflect ideas for new features" --allow-all-tools
     echo "Iteration completed in $(($(date +%s) - started_at)) seconds."
+
+done
