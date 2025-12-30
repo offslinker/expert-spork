@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dah1j2i2yuc04" path="res://scripts/great_people_system.gd" id="7_stu901"]
 [ext_resource type="Script" path="res://scripts/great_people_emergence.gd" id="7_emergence"]
 [ext_resource type="Script" path="res://scripts/great_people_protection.gd" id="7_protection"]
+[ext_resource type="Script" path="res://scripts/population_conversion.gd" id="7_population"]
 [ext_resource type="Script" uid="uid://8w5lqb5jef2n" path="res://scripts/empire_ai.gd" id="8_vwx234"]
 [ext_resource type="Script" uid="uid://d1b1umnwflevd" path="res://scripts/resource_manager.gd" id="9_yza567"]
 [ext_resource type="Script" path="res://scripts/military_resistance.gd" id="9_military"]
@@ -56,6 +57,9 @@ script = ExtResource("7_emergence")
 
 [node name="GreatPeopleProtection" type="Node" parent="."]
 script = ExtResource("7_protection")
+
+[node name="PopulationConversion" type="Node" parent="."]
+script = ExtResource("7_population")
 
 [node name="EmpireAI" type="Node" parent="."]
 script = ExtResource("8_vwx234")
