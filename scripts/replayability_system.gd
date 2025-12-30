@@ -172,23 +172,36 @@ func _initialize_pools():
 	# Initialize with sample content
 	# In actual use, this would load from data files
 	
-	# Sample traits
+	# Sample traits with proper structure
 	var trait_categories = ["social", "spiritual", "practical", "artistic", "martial"]
+	var bonus_types = ["morale", "food", "education", "resistance"]
 	for i in range(20):
 		content_pools.traits.append({
 			"id": "trait_%d" % i,
 			"name": "Trait %d" % i,
+			"description": "Description for trait %d" % i,
 			"category": trait_categories[i % trait_categories.size()],
+			"bonus_type": bonus_types[i % bonus_types.size()],
+			"bonus_value": randf_range(5.0, 15.0),
+			"stage_available": i % 3,
 			"bonuses": {}
 		})
 	
-	# Sample events
+	# Sample events with proper structure
 	var event_categories = ["cultural", "political", "economic", "crisis", "opportunity"]
 	for i in range(30):
 		content_pools.events.append({
 			"id": "event_%d" % i,
 			"name": "Event %d" % i,
+			"title": "Event %d" % i,
+			"description": "Event description %d" % i,
 			"category": event_categories[i % event_categories.size()],
+			"stage": i % 3,
+			"trigger_conditions": {"turn_min": i * 2, "turn_max": i * 2 + 10},
+			"choices": [
+				{"text": "Choice 1", "effects": {"morale": 5}},
+				{"text": "Choice 2", "effects": {"food": 5}}
+			],
 			"effects": {}
 		})
 	
@@ -210,12 +223,19 @@ func _initialize_pools():
 			"type": ["poet", "warrior", "sage", "artist"][i % 4]
 		})
 	
-	# Sample technologies
+	# Sample technologies with proper structure
+	var tech_types = ["cultural", "practical", "military"]
 	for i in range(20):
 		content_pools.technologies.append({
 			"id": "tech_%d" % i,
 			"name": "Technology %d" % i,
-			"category": ["cultural", "practical", "military"][i % 3]
+			"description": "Technology description %d" % i,
+			"category": tech_types[i % tech_types.size()],
+			"tech_type": tech_types[i % tech_types.size()],
+			"cost": rng.randi_range(5, 20),
+			"bonuses": {"morale": randf_range(1.0, 5.0)},
+			"prerequisites": [],
+			"available_stage": i % 3
 		})
 
 func _select_playthrough_traits() -> Array:

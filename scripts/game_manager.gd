@@ -12,6 +12,14 @@ var map
 var tile_renderer
 var stage_manager
 var resource_manager
+var replayability_system
+var culture_system
+var event_system
+var development_system
+
+# Playthrough content generated for replayability
+var playthrough_content = {}
+var playthrough_seed = 0
 
 # Stage transition thresholds
 const COLONIAL_STAGE_TURN = 30
@@ -26,12 +34,19 @@ func _ready():
 	tile_renderer = get_node_or_null("../Map/TileRenderer")
 	stage_manager = get_node_or_null("../StageManager")
 	resource_manager = get_node_or_null("../ResourceManager")
+	replayability_system = get_node_or_null("../ReplayabilitySystem")
+	culture_system = get_node_or_null("../CultureSystem")
+	event_system = get_node_or_null("../EventSystem")
+	development_system = get_node_or_null("../DevelopmentSystem")
 	
 	if hud:
 		turn_started.connect(_on_turn_started)
 	
 	if resource_manager:
 		resource_manager.resource_changed.connect(_on_resource_changed)
+	
+	# Generate unique playthrough content for replayability
+	_generate_playthrough_content()
 	
 	# Initialize map and renderer
 	if map and tile_renderer:
@@ -123,3 +138,55 @@ func _check_stage_transition():
 
 func get_current_turn() -> int:
 	return current_turn
+
+# Generate unique content for this playthrough using replayability system
+func _generate_playthrough_content():
+	if not replayability_system:
+		print("Warning: ReplayabilitySystem not found - using default content")
+		return
+	
+	# Use current time as seed or allow setting custom seed
+	playthrough_seed = int(Time.get_ticks_msec())
+	replayability_system.set_seed(playthrough_seed)
+	
+	# Generate varied content for this playthrough
+	playthrough_content = replayability_system.generate_playthrough_content("normal")
+	
+	print("Playthrough generated with seed: ", playthrough_seed)
+	print("  Traits: ", playthrough_content.traits.size())
+	print("  Events: ", playthrough_content.events.size())
+	print("  Challenges: ", playthrough_content.challenges.size())
+	print("  Great People: ", playthrough_content.great_people.size())
+	print("  Technologies: ", playthrough_content.technologies.size())
+	
+	# Apply playthrough-specific content to game systems
+	_apply_playthrough_content()
+
+# Apply the generated content to relevant game systems
+func _apply_playthrough_content():
+	# Apply traits to culture system
+	if culture_system and playthrough_content.has("traits"):
+		for trait_data in playthrough_content.traits:
+			culture_system.add_available_trait(trait_data)
+	
+	# Set available events for event system
+	if event_system and playthrough_content.has("events"):
+		for event_data in playthrough_content.events:
+			event_system.add_event_to_pool(event_data)
+	
+	# Set available technologies for development system  
+	if development_system and playthrough_content.has("technologies"):
+		for tech_data in playthrough_content.technologies:
+			development_system.add_technology_option(tech_data)
+
+# Get the current playthrough seed (for saving/loading)
+func get_playthrough_seed() -> int:
+	return playthrough_seed
+
+# Load a playthrough with specific seed
+func load_playthrough_with_seed(seed: int):
+	playthrough_seed = seed
+	if replayability_system:
+		replayability_system.set_seed(seed)
+		playthrough_content = replayability_system.generate_playthrough_content("normal")
+		_apply_playthrough_content()

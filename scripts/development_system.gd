@@ -222,3 +222,16 @@ func get_researched_count() -> int:
 
 func get_active_bonus_count() -> int:
 	return active_bonuses.size()
+
+# Add technology option from replayability system
+func add_technology_option(tech_data: Dictionary):
+	var new_tech = Technology.new(
+		tech_data.get("id", ""),
+		tech_data.get("name", ""),
+		tech_data.get("description", ""),
+		tech_data.get("cost", 10),
+		tech_data.get("bonuses", {}),
+		tech_data.get("prerequisites", []),
+		tech_data.get("available_stage", 0)
+	)
+	register_technology(new_tech)

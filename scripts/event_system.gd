@@ -160,3 +160,8 @@ func get_events_by_stage(stage: int) -> Array:
 		if event.stage == stage:
 			events.append(event)
 	return events
+
+# Add event from replayability system to the pool
+func add_event_to_pool(event_data: Dictionary):
+	var event = GameEvent.new(event_data)
+	available_events[event.id] = event

@@ -177,3 +177,15 @@ func get_available_practices_for_stage(stage: int) -> Array:
 		if practice.stage_available == stage and practice_id not in adopted_practices:
 			practices.append(practice)
 	return practices
+
+# Add trait from replayability system
+func add_available_trait(trait_data: Dictionary):
+	var new_trait = CulturalTrait.new(
+		trait_data.get("id", ""),
+		trait_data.get("name", ""),
+		trait_data.get("description", ""),
+		trait_data.get("bonus_type", "morale"),
+		trait_data.get("bonus_value", 0.0),
+		trait_data.get("stage_available", 0)
+	)
+	register_trait(new_trait)
