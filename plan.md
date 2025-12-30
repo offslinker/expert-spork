@@ -53,8 +53,8 @@
 [x] Build foreign empire AI that expands from outside visible map in Stage 2
 [x] Implement cultural suppression mechanics with trait modification
 [x] Create cultural influence visualization on map with territorial indicators
-[ ] Build colonizer cultural influence centers with population conversion mechanics
-[ ] Implement event-driven narrative system with choice consequences
-[ ] Create Stage 3 dual path system (armed resistance vs cultural renaissance)
-[ ] Build at least one victory condition (cultural rebirth or dignified survival)
-[ ] Implement multi-language support with external file localization system
+[x] Build colonizer cultural influence centers with population conversion mechanics
+[x] Implement event-driven narrative system with choice consequences
+[x] Create Stage 3 dual path system (armed resistance vs cultural renaissance)
+[x] Build at least one victory condition (cultural rebirth or dignified survival)
+[x] Implement multi-language support with external file localization system
