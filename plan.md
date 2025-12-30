@@ -30,7 +30,7 @@
 [x] Build cultural flourishing mechanics with extermination risk triggers
 [x] Implement dependency system for military liberation with long-term consequences
 [x] Create multi-language support system with external text file storage
-[ ] Build language switching functionality in settings menu
+[x] Build language switching functionality in settings menu
 [ ] Design modding system with UUID-based item identification
 [ ] Implement mod loader for custom scenarios, cultural traits, and events
 [ ] Create mod summary generator script (export to text/markdown)
