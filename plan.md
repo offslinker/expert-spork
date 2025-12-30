@@ -67,8 +67,8 @@
 [x] Implement colonial reprisal system triggered by player actions
 [x] Create foreign military assistance system with dependency consequences
 [x] Build cultural renaissance path mechanics with soft power projection
-[ ] Implement cultural reclamation mechanics to counter colonizer influence
-[ ] Create cultural dominance competition system between player and colonizer
+[x] Implement cultural reclamation mechanics to counter colonizer influence
+[x] Create cultural dominance competition system between player and colonizer
 [ ] Build great people stealing/protection mechanics
 [ ] Implement population conversion and reconversion systems
 [ ] Build procedural event generation based on current game state
