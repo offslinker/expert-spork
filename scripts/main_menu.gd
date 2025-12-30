@@ -9,6 +9,7 @@ signal quit_game_pressed
 @onready var load_button = $VBoxContainer/LoadButton
 @onready var settings_button = $VBoxContainer/SettingsButton
 @onready var quit_button = $VBoxContainer/QuitButton
+@onready var title_label = $VBoxContainer/Title
 
 var audio_manager
 var settings_menu
@@ -29,6 +30,23 @@ func _ready():
 	load_button.tooltip_text = "Load a previously saved game"
 	settings_button.tooltip_text = "Adjust game settings and preferences"
 	quit_button.tooltip_text = "Exit the game"
+	
+	_scale_ui()
+	get_viewport().size_changed.connect(_scale_ui)
+
+func _scale_ui():
+	var viewport_size = get_viewport_rect().size
+	var base_size = Vector2(1920, 1080)
+	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+	
+	var title_font_size = int(48 * scale_factor)
+	var button_font_size = int(24 * scale_factor)
+	
+	title_label.add_theme_font_size_override("font_size", title_font_size)
+	start_button.add_theme_font_size_override("font_size", button_font_size)
+	load_button.add_theme_font_size_override("font_size", button_font_size)
+	settings_button.add_theme_font_size_override("font_size", button_font_size)
+	quit_button.add_theme_font_size_override("font_size", button_font_size)
 
 func set_audio_manager(manager):
 	audio_manager = manager

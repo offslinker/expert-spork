@@ -8,23 +8,40 @@ signal settings_cancelled
 @onready var music_volume_slider = $PanelContainer/VBoxContainer/MusicVolumeContainer/MusicVolumeSlider
 @onready var sfx_enabled_check = $PanelContainer/VBoxContainer/SFXEnabledContainer/SFXEnabledCheckButton
 @onready var music_enabled_check = $PanelContainer/VBoxContainer/MusicEnabledContainer/MusicEnabledCheckButton
-@onready var colorblind_option = $PanelContainer/VBoxContainer/ColorblindContainer/ColorblindOptionButton
-@onready var text_scale_slider = $PanelContainer/VBoxContainer/TextScaleContainer/TextScaleSlider
-@onready var text_scale_label = $PanelContainer/VBoxContainer/TextScaleContainer/TextScaleValue
-@onready var high_contrast_check = $PanelContainer/VBoxContainer/HighContrastContainer/HighContrastCheckButton
-@onready var screen_reader_check = $PanelContainer/VBoxContainer/ScreenReaderContainer/ScreenReaderCheckButton
 @onready var apply_button = $PanelContainer/VBoxContainer/ButtonsContainer/ApplyButton
 @onready var cancel_button = $PanelContainer/VBoxContainer/ButtonsContainer/CancelButton
+@onready var title_label = $PanelContainer/VBoxContainer/TitleLabel
+@onready var language_label = $PanelContainer/VBoxContainer/LanguageContainer/LanguageLabel
+@onready var sfx_volume_label = $PanelContainer/VBoxContainer/SFXVolumeContainer/SFXVolumeLabel
+@onready var music_volume_label = $PanelContainer/VBoxContainer/MusicVolumeContainer/MusicVolumeLabel
+@onready var sfx_enabled_label = $PanelContainer/VBoxContainer/SFXEnabledContainer/SFXEnabledLabel
+@onready var music_enabled_label = $PanelContainer/VBoxContainer/MusicEnabledContainer/MusicEnabledLabel
+
+# Optional accessibility nodes (may not exist in scene)
+var colorblind_option
+var text_scale_slider
+var text_scale_label
+var high_contrast_check
+var screen_reader_check
 
 var localization_manager
 var audio_manager
 var accessibility_manager
 
 func _ready():
+	# Get optional nodes
+	colorblind_option = get_node_or_null("PanelContainer/VBoxContainer/ColorblindContainer/ColorblindOptionButton")
+	text_scale_slider = get_node_or_null("PanelContainer/VBoxContainer/TextScaleContainer/TextScaleSlider")
+	text_scale_label = get_node_or_null("PanelContainer/VBoxContainer/TextScaleContainer/TextScaleValue")
+	high_contrast_check = get_node_or_null("PanelContainer/VBoxContainer/HighContrastContainer/HighContrastCheckButton")
+	screen_reader_check = get_node_or_null("PanelContainer/VBoxContainer/ScreenReaderContainer/ScreenReaderCheckButton")
+	
 	apply_button.pressed.connect(_on_apply_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
 	language_option.item_selected.connect(_on_language_selected)
-	text_scale_slider.value_changed.connect(_on_text_scale_changed)
+	
+	if text_scale_slider:
+		text_scale_slider.value_changed.connect(_on_text_scale_changed)
 	
 	# Add tooltips
 	language_option.tooltip_text = "Select the game language"
@@ -32,12 +49,38 @@ func _ready():
 	music_volume_slider.tooltip_text = "Adjust music volume"
 	sfx_enabled_check.tooltip_text = "Enable or disable sound effects"
 	music_enabled_check.tooltip_text = "Enable or disable background music"
-	colorblind_option.tooltip_text = "Select colorblind mode for better visual accessibility"
-	text_scale_slider.tooltip_text = "Adjust text size for better readability"
-	high_contrast_check.tooltip_text = "Enable high contrast mode for better visibility"
-	screen_reader_check.tooltip_text = "Enable screen reader support (experimental)"
 	apply_button.tooltip_text = "Save and apply settings"
 	cancel_button.tooltip_text = "Discard changes and close settings"
+	
+	if colorblind_option:
+		colorblind_option.tooltip_text = "Select colorblind mode for better visual accessibility"
+	if text_scale_slider:
+		text_scale_slider.tooltip_text = "Adjust text size for better readability"
+	if high_contrast_check:
+		high_contrast_check.tooltip_text = "Enable high contrast mode for better visibility"
+	if screen_reader_check:
+		screen_reader_check.tooltip_text = "Enable screen reader support (experimental)"
+	
+	_scale_ui()
+	get_viewport().size_changed.connect(_scale_ui)
+
+func _scale_ui():
+	var viewport_size = get_viewport_rect().size
+	var base_size = Vector2(1920, 1080)
+	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+	
+	var title_font_size = int(28 * scale_factor)
+	var label_font_size = int(18 * scale_factor)
+	var button_font_size = int(18 * scale_factor)
+	
+	title_label.add_theme_font_size_override("font_size", title_font_size)
+	language_label.add_theme_font_size_override("font_size", label_font_size)
+	sfx_volume_label.add_theme_font_size_override("font_size", label_font_size)
+	music_volume_label.add_theme_font_size_override("font_size", label_font_size)
+	sfx_enabled_label.add_theme_font_size_override("font_size", label_font_size)
+	music_enabled_label.add_theme_font_size_override("font_size", label_font_size)
+	apply_button.add_theme_font_size_override("font_size", button_font_size)
+	cancel_button.add_theme_font_size_override("font_size", button_font_size)
 
 func setup(loc_manager, aud_manager, access_manager = null):
 	localization_manager = loc_manager
