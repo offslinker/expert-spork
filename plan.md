@@ -85,23 +85,23 @@
 
 ## Next Priority Features for MVP (20 Features)
 
-[ ] Build subset randomization system to select options from large pool for replayability
-[ ] Implement survival victory condition with identity and territorial integrity metrics
-[ ] Create global recognition victory condition with international support mechanics
-[ ] Build diplomatic autonomy victory condition with sovereignty tracking
-[ ] Implement comprehensive resource cascading effects (food→morale, education→culture)
-[ ] Create hidden empire map with border visualization and inter-empire relations
-[ ] Build cultural asset procedural generation system for replayability
-[ ] Implement colonial extermination risk triggers based on cultural flourishing thresholds
-[ ] Create dependency tracking system for foreign military assistance long-term consequences
-[ ] Build narrative event consequence tracking that spans across game stages
-[ ] Implement save/load game system with complete state persistence
-[ ] Create settings menu with game options and audio controls
-[ ] Build comprehensive action menu system with stage-appropriate contextual options
-[ ] Implement resistance movement emergence mechanics based on suppression levels
-[ ] Create tutorial system explaining core mechanics for each stage
+[ ] Implement comprehensive resource cascading effects (food→morale→education→culture output)
+[ ] Create colonial extermination risk triggers based on cultural flourishing thresholds
+[ ] Build dependency tracking system for foreign military assistance consequences
+[ ] Implement narrative event consequence tracking spanning across game stages
+[ ] Create AI behavior system for foreign empire expansion and cultural competition
 [ ] Build game balance system for resource generation and depletion rates
-[ ] Implement AI behavior for foreign empire expansion and cultural competition
-[ ] Create end game summary screen showing player choices and outcomes
-[ ] Build achievement/milestone tracking system for narrative moments
+[ ] Implement save/load game system with complete state persistence
+[ ] Create settings menu with game options, audio controls, and language switching
+[ ] Build end game summary screen showing player choices, paths taken, and outcomes
+[ ] Implement modding support infrastructure with UUID-based content identification
+[ ] Create mod loader system for seamless custom content integration
+[ ] Build comprehensive action menu system with stage-appropriate contextual options
+[ ] Implement tutorial system explaining core mechanics for each stage transition
+[ ] Create cultural asset export/summary generation script for mod documentation
+[ ] Build localization file format specification and parser system
+[ ] Implement resistance movement scaling based on suppression levels and morale
+[ ] Create achievement/milestone tracking for significant narrative moments
+[ ] Build territory control mechanics showing population loyalty and cultural alignment
+[ ] Implement diplomatic interaction system with foreign powers during Stage 3
 [ ] Polish and balance core gameplay loop across all three stages for MVP release
