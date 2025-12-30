@@ -23,7 +23,7 @@
 [x] Create procedural cultural asset generation for high replayability
 [x] Implement start screen and main menu UI with "Start Game" and "Load Game" options
 [x] Design in-game HUD displaying turn number, resources, and current objectives
-[ ] Create pause menu with options to save, load, and adjust settings
+[x] Create pause menu with options to save, load, and adjust settings
 [ ] Implement basic sound effects for UI interactions and game events
 [ ] Add background music tracks for different game stages
 [ ] Implement simple stylized art pipeline for initial assets

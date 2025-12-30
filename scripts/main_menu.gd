@@ -8,16 +8,35 @@ signal quit_game_pressed
 @onready var load_button = $VBoxContainer/LoadButton
 @onready var quit_button = $VBoxContainer/QuitButton
 
+var audio_manager
+
 func _ready():
 	start_button.pressed.connect(_on_start_pressed)
 	load_button.pressed.connect(_on_load_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	
+	start_button.mouse_entered.connect(_on_button_hover)
+	load_button.mouse_entered.connect(_on_button_hover)
+	quit_button.mouse_entered.connect(_on_button_hover)
+
+func set_audio_manager(manager):
+	audio_manager = manager
+
+func _on_button_hover():
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.BUTTON_HOVER)
 
 func _on_start_pressed():
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.BUTTON_CLICK)
 	start_game_pressed.emit()
 
 func _on_load_pressed():
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.BUTTON_CLICK)
 	load_game_pressed.emit()
 
 func _on_quit_pressed():
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.BUTTON_CLICK)
 	quit_game_pressed.emit()

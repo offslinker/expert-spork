@@ -8,9 +8,15 @@ var game_scene = preload("res://scenes/main.tscn")
 
 var main_menu
 var game
+var audio_manager
 
 func _ready():
+	_setup_audio_manager()
 	show_main_menu()
+
+func _setup_audio_manager():
+	audio_manager = preload("res://scripts/audio_manager.gd").new()
+	add_child(audio_manager)
 
 func show_main_menu():
 	if game:
@@ -19,6 +25,7 @@ func show_main_menu():
 	
 	main_menu = main_menu_scene.instantiate()
 	add_child(main_menu)
+	main_menu.set_audio_manager(audio_manager)
 	main_menu.start_game_pressed.connect(_on_start_game)
 	main_menu.load_game_pressed.connect(_on_load_game)
 	main_menu.quit_game_pressed.connect(_on_quit_game)

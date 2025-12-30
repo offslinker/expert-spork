@@ -6,11 +6,13 @@ signal turn_started(turn_number: int)
 var current_turn: int = 1
 var is_processing_turn: bool = false
 var hud
+var audio_manager
 
 func _ready():
 	print("Game Manager initialized")
 	await get_tree().process_frame
 	hud = get_node_or_null("../GameHUD")
+	audio_manager = get_node_or_null("../AudioManager")
 	if hud:
 		turn_started.connect(_on_turn_started)
 	start_turn()
@@ -18,6 +20,8 @@ func _ready():
 func _on_turn_started(turn: int):
 	if hud:
 		hud.update_turn(turn)
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.TURN_START)
 
 func start_turn():
 	if is_processing_turn:
@@ -32,6 +36,10 @@ func end_turn():
 	
 	is_processing_turn = true
 	print("Turn %d ended" % current_turn)
+	
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.TURN_END)
+	
 	turn_ended.emit()
 	
 	current_turn += 1
