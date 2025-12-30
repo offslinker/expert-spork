@@ -8,6 +8,8 @@ const LOCALIZATION_PATH = "res://data/localization/"
 var current_language: String = DEFAULT_LANGUAGE
 var translations: Dictionary = {}
 var available_languages: Array[String] = []
+var current_metadata: Dictionary = {}
+var parser = preload("res://scripts/localization_parser.gd").new()
 
 func _ready():
 	load_available_languages()
@@ -43,26 +45,28 @@ func load_language(language_code: String) -> bool:
 		push_warning("Language file not found: %s" % file_path)
 		return false
 	
-	var file = FileAccess.open(file_path, FileAccess.READ)
-	if not file:
-		push_error("Failed to open language file: %s" % file_path)
-		return false
-	
-	var json_text = file.get_as_text()
-	file.close()
-	
-	var json = JSON.new()
-	var parse_result = json.parse(json_text)
-	
-	if parse_result != OK:
+	var loc_data = parser.parse_file(file_path)
+	if not loc_data:
 		push_error("Failed to parse language file: %s" % file_path)
 		return false
 	
-	translations = json.get_data()
+	# Validate the localization data
+	var validation = parser.validate_localization(loc_data)
+	if not validation["valid"]:
+		push_warning("Localization file has errors: %s" % file_path)
+		for error in validation["errors"]:
+			push_error("  - %s" % error)
+	
+	if not validation["warnings"].is_empty():
+		for warning in validation["warnings"]:
+			push_warning("  - %s" % warning)
+	
+	translations = loc_data.translations
+	current_metadata = loc_data.metadata
 	current_language = language_code
 	language_changed.emit(language_code)
 	
-	print("Loaded language: %s" % language_code)
+	print("Loaded language: %s (%s)" % [language_code, loc_data.language_name])
 	return true
 
 func get_text(key: String, default: String = "") -> String:
@@ -77,6 +81,26 @@ func get_text(key: String, default: String = "") -> String:
 
 func translate(key: String, default: String = "") -> String:
 	return get_text(key, default)
+
+func format_text(key: String, params: Dictionary, default: String = "") -> String:
+	var text = get_text(key, default)
+	return parser.format_text(text, params)
+
+func get_plural(base_key: String, count: int, params: Dictionary = {}) -> String:
+	var text = parser.get_plural_form(base_key, count, translations)
+	if not params.is_empty():
+		text = parser.format_text(text, params)
+	return text
+
+func get_text_direction() -> String:
+	if current_metadata.has("text_direction"):
+		return current_metadata["text_direction"]
+	return "ltr"
+
+func get_language_name() -> String:
+	if current_metadata.has("language_name"):
+		return current_metadata["language_name"]
+	return current_language.to_upper()
 
 func get_current_language() -> String:
 	return current_language

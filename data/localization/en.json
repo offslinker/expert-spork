@@ -1,14 +1,21 @@
 {
+  "_metadata": {
+    "language_name": "English",
+    "language_code": "en",
+    "text_direction": "ltr",
+    "version": "1.0"
+  },
   "game_title": "Rebel Rebel",
-  "main_menu_start": "Start Game",
-  "main_menu_load": "Load Game",
-  "main_menu_quit": "Quit",
-  "pause_menu_title": "PAUSED",
-  "pause_menu_resume": "Resume",
-  "pause_menu_save": "Save Game",
-  "pause_menu_load": "Load Game",
-  "pause_menu_settings": "Settings",
-  "pause_menu_main_menu": "Main Menu",
+  "menu_main_start": "Start Game",
+  "menu_main_load": "Load Game",
+  "menu_main_settings": "Settings",
+  "menu_main_quit": "Quit",
+  "menu_pause_title": "PAUSED",
+  "menu_pause_resume": "Resume",
+  "menu_pause_save": "Save Game",
+  "menu_pause_load": "Load Game",
+  "menu_pause_settings": "Settings",
+  "menu_pause_main_menu": "Main Menu",
   "hud_turn": "Turn",
   "hud_food": "Food",
   "hud_morale": "Morale",
@@ -26,7 +33,9 @@
   "settings_music_enabled": "Music",
   "settings_apply": "Apply",
   "settings_cancel": "Cancel",
-  "notification_save_not_implemented": "Save game not yet implemented",
-  "notification_load_not_implemented": "Load game not yet implemented",
-  "notification_settings_not_implemented": "Settings not yet implemented"
+  "notification_save_success": "Game saved successfully",
+  "notification_save_failed": "Failed to save game",
+  "notification_load_success": "Game loaded successfully",
+  "notification_load_failed": "Failed to load game",
+  "notification_settings_applied": "Settings applied"
 }

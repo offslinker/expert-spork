@@ -1,14 +1,21 @@
 {
+  "_metadata": {
+    "language_name": "Español",
+    "language_code": "es",
+    "text_direction": "ltr",
+    "version": "1.0"
+  },
   "game_title": "Rebel Rebel",
-  "main_menu_start": "Iniciar Juego",
-  "main_menu_load": "Cargar Juego",
-  "main_menu_quit": "Salir",
-  "pause_menu_title": "PAUSADO",
-  "pause_menu_resume": "Continuar",
-  "pause_menu_save": "Guardar Partida",
-  "pause_menu_load": "Cargar Partida",
-  "pause_menu_settings": "Configuración",
-  "pause_menu_main_menu": "Menú Principal",
+  "menu_main_start": "Iniciar Juego",
+  "menu_main_load": "Cargar Juego",
+  "menu_main_settings": "Configuración",
+  "menu_main_quit": "Salir",
+  "menu_pause_title": "PAUSADO",
+  "menu_pause_resume": "Continuar",
+  "menu_pause_save": "Guardar Partida",
+  "menu_pause_load": "Cargar Partida",
+  "menu_pause_settings": "Configuración",
+  "menu_pause_main_menu": "Menú Principal",
   "hud_turn": "Turno",
   "hud_food": "Alimentos",
   "hud_morale": "Moral",
@@ -26,7 +33,9 @@
   "settings_music_enabled": "Música",
   "settings_apply": "Aplicar",
   "settings_cancel": "Cancelar",
-  "notification_save_not_implemented": "Guardar partida aún no implementado",
-  "notification_load_not_implemented": "Cargar partida aún no implementado",
-  "notification_settings_not_implemented": "Configuración aún no implementada"
+  "notification_save_success": "Partida guardada exitosamente",
+  "notification_save_failed": "Error al guardar la partida",
+  "notification_load_success": "Partida cargada exitosamente",
+  "notification_load_failed": "Error al cargar la partida",
+  "notification_settings_applied": "Configuración aplicada"
 }
