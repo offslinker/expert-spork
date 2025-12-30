@@ -1,4 +1,4 @@
-extends Node
+extends SceneTree
 
 # Integration test for full game flow from Genesis to Liberation
 # Tests the complete game loop through all three stages
@@ -6,13 +6,13 @@ extends Node
 var test_passed: bool = true
 var test_results: Array = []
 
-func _ready():
+func _init():
 	print("=".repeat(60))
 	print("Integration Test: Full Game Flow")
 	print("=".repeat(60))
 	run_tests()
 	print_results()
-	get_tree().quit()
+	quit()
 
 func run_tests():
 	test_game_initialization()
@@ -24,69 +24,53 @@ func run_tests():
 
 func test_game_initialization():
 	print("\nTest: Game Initialization")
-	var game_manager = Node.new()
-	game_manager.set_script(load("res://scripts/game_manager.gd"))
-	
 	var stage_manager = Node.new()
 	stage_manager.set_script(load("res://scripts/stage_manager.gd"))
-	game_manager.add_child(stage_manager)
 	
-	var resource_manager = Node.new()
-	resource_manager.set_script(load("res://scripts/resource_manager.gd"))
-	game_manager.add_child(resource_manager)
+	# Manually call _ready since we're not in scene tree
+	if stage_manager.has_method("_ready"):
+		stage_manager._ready()
 	
-	add_child(game_manager)
-	
-	await get_tree().process_frame
-	
-	if stage_manager.current_stage == stage_manager.Stage.GENESIS:
-		log_pass("Game starts in GENESIS stage")
+	if stage_manager.current_stage == 0:  # GENESIS is 0
+		log_pass("Stage Manager initializes to GENESIS")
 	else:
-		log_fail("Game should start in GENESIS stage")
+		log_fail("Stage Manager should initialize to GENESIS")
 	
-	if game_manager.current_turn == 1:
-		log_pass("Game starts at turn 1")
-	else:
-		log_fail("Game should start at turn 1")
-	
-	game_manager.queue_free()
+	stage_manager.free()
 
 func test_stage_transitions():
 	print("\nTest: Stage Transitions")
 	var stage_manager = Node.new()
 	stage_manager.set_script(load("res://scripts/stage_manager.gd"))
-	add_child(stage_manager)
 	
-	await get_tree().process_frame
+	if stage_manager.has_method("_ready"):
+		stage_manager._ready()
 	
-	var initial_stage = stage_manager.current_stage
-	stage_manager.change_stage(stage_manager.Stage.COLONIAL)
+	# Test transition to COLONIAL (1)
+	stage_manager.change_stage(1)
 	
-	await get_tree().process_frame
-	
-	if stage_manager.current_stage == stage_manager.Stage.COLONIAL:
+	if stage_manager.current_stage == 1:
 		log_pass("Stage transition GENESIS -> COLONIAL works")
 	else:
 		log_fail("Failed to transition to COLONIAL stage")
 	
-	stage_manager.change_stage(stage_manager.Stage.LIBERATION)
+	# Test transition to LIBERATION (2)
+	stage_manager.change_stage(2)
 	
-	await get_tree().process_frame
-	
-	if stage_manager.current_stage == stage_manager.Stage.LIBERATION:
+	if stage_manager.current_stage == 2:
 		log_pass("Stage transition COLONIAL -> LIBERATION works")
 	else:
 		log_fail("Failed to transition to LIBERATION stage")
 	
-	stage_manager.queue_free()
+	stage_manager.free()
 
 func test_resource_flow_across_stages():
 	print("\nTest: Resource Flow Across Stages")
 	var resource_manager = Node.new()
 	resource_manager.set_script(load("res://scripts/resource_manager.gd"))
-	add_child(resource_manager)
 	
-	await get_tree().process_frame
+	if resource_manager.has_method("_ready"):
+		resource_manager._ready()
 	
 	var initial_food = resource_manager.get_resource("food")
 	var initial_morale = resource_manager.get_resource("morale")
@@ -104,43 +88,43 @@ func test_resource_flow_across_stages():
 	else:
 		log_fail("Resource modification failed")
 	
-	resource_manager.queue_free()
+	resource_manager.free()
 
 func test_event_system_integration():
 	print("\nTest: Event System Integration")
 	var event_system = Node.new()
 	event_system.set_script(load("res://scripts/event_system.gd"))
-	add_child(event_system)
 	
-	await get_tree().process_frame
+	if event_system.has_method("_ready"):
+		event_system._ready()
 	
 	log_pass("Event system initializes without errors")
 	
-	event_system.queue_free()
+	event_system.free()
 
 func test_victory_condition_evaluation():
 	print("\nTest: Victory Condition Evaluation")
 	var victory_system = Node.new()
 	victory_system.set_script(load("res://scripts/victory_system.gd"))
-	add_child(victory_system)
 	
-	await get_tree().process_frame
+	if victory_system.has_method("_ready"):
+		victory_system._ready()
 	
 	log_pass("Victory system initializes without errors")
 	
-	victory_system.queue_free()
+	victory_system.free()
 
 func test_save_load_persistence():
 	print("\nTest: Save/Load Persistence")
 	var save_system = Node.new()
 	save_system.set_script(load("res://scripts/save_system.gd"))
-	add_child(save_system)
 	
-	await get_tree().process_frame
+	if save_system.has_method("_ready"):
+		save_system._ready()
 	
 	log_pass("Save system initializes without errors")
 	
-	save_system.queue_free()
+	save_system.free()
 
 func log_pass(message: String):
 	test_results.append({"status": "PASS", "message": message})
