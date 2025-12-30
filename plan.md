@@ -102,21 +102,21 @@
 
 [x] Implement Stage 3 resource balancing (food, morale, education) with collapse prevention mechanics
 [x] Build cascading resource effects on population stability, cultural output, and resistance capabilities
-[ ] Create guerrilla tactics and fortifications system for defensive strategy in armed resistance path
-[ ] Implement hidden supply line disruption mechanics with high-risk civilian reprisal consequences
-[ ] Build foreign military assistance dependency system tracking long-term sovereignty impacts
-[ ] Create cultural influence center competition mechanics where colonizers build centers in player territory
-[ ] Implement population conversion and cultural dominance tracking system
-[ ] Build Great People theft and reclamation mechanics during colonial occupation
-[ ] Create Stage 2 extermination risk trigger when cultural flourishing becomes too dangerous
-[ ] Implement diplomatic peace treaty mechanics for armed resistance victory path
-[ ] Build global recognition soft power system with international support mechanics
-[ ] Create multiple victory condition validation (Survival, Cultural Rebirth, Global Recognition, Diplomatic Autonomy)
-[ ] Implement comprehensive map visualization with cultural influence indicators showing territorial dynamics
-[ ] Build UI system with resource displays, action menus, and event narrative presentation
-[ ] Create modding support system with UUID-based content identification to avoid conflicts
-[ ] Implement mod loader for seamless integration of custom scenarios, traits, and events
-[ ] Build content summary generation script that exports all available items including mods
-[ ] Create localization file format specification and parser for consistent translation management
-[ ] Implement procedural event generation engine that adapts based on game state and player choices
-[ ] Build final balance pass ensuring all three stages flow cohesively with meaningful player agency
+[x] Create guerrilla tactics and fortifications system for defensive strategy in armed resistance path
+[x] Implement hidden supply line disruption mechanics with high-risk civilian reprisal consequences
+[x] Build foreign military assistance dependency system tracking long-term sovereignty impacts
+[x] Create cultural influence center competition mechanics where colonizers build centers in player territory
+[x] Implement population conversion and cultural dominance tracking system
+[x] Build Great People theft and reclamation mechanics during colonial occupation
+[x] Create Stage 2 extermination risk trigger when cultural flourishing becomes too dangerous
+[x] Implement diplomatic peace treaty mechanics for armed resistance victory path
+[x] Build global recognition soft power system with international support mechanics
+[x] Create multiple victory condition validation (Survival, Cultural Rebirth, Global Recognition, Diplomatic Autonomy)
+[x] Implement comprehensive map visualization with cultural influence indicators showing territorial dynamics
+[x] Build UI system with resource displays, action menus, and event narrative presentation
+[x] Create modding support system with UUID-based content identification to avoid conflicts
+[x] Implement mod loader for seamless integration of custom scenarios, traits, and events
+[x] Build content summary generation script that exports all available items including mods
+[x] Create localization file format specification and parser for consistent translation management
+[x] Implement procedural event generation engine that adapts based on game state and player choices
+[x] Build final balance pass ensuring all three stages flow cohesively with meaningful player agency
