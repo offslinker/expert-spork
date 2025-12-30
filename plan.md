@@ -58,3 +58,26 @@
 [x] Create Stage 3 dual path system (armed resistance vs cultural renaissance)
 [x] Build at least one victory condition (cultural rebirth or dignified survival)
 [x] Implement multi-language support with external file localization system
+
+## New Features to Implement (Prioritized for MVP - 20 Features)
+
+[ ] Implement guerrilla tactics mechanics for armed resistance path
+[ ] Create fortification system for defensive strategies
+[ ] Build hidden supply line disruption mechanics with risk/reward balance
+[ ] Implement colonial reprisal system triggered by player actions
+[ ] Create foreign military assistance system with dependency consequences
+[ ] Build cultural renaissance path mechanics with soft power projection
+[ ] Implement cultural reclamation mechanics to counter colonizer influence
+[ ] Create cultural dominance competition system between player and colonizer
+[ ] Build great people stealing/protection mechanics
+[ ] Implement population conversion and reconversion systems
+[ ] Create hidden empire map with border visualization and relations tracking
+[ ] Build procedural event generation based on current game state
+[ ] Implement dynamic cultural trait emergence during gameplay
+[ ] Create subset randomization system for high replayability
+[ ] Build modding support infrastructure with UUID-based content system
+[ ] Implement mod loader for custom content integration
+[ ] Create diplomatic autonomy victory condition with sovereignty mechanics
+[ ] Build global recognition victory condition with international support system
+[ ] Implement localization file format specification and parser
+[ ] Create game content summary export tool for modding reference
