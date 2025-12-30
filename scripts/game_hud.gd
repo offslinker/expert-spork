@@ -8,10 +8,13 @@ extends CanvasLayer
 @onready var secret_practices_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/IdentityContainer/SecretPracticesLabel
 @onready var objectives_label = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ObjectivesText
 @onready var end_turn_button = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/EndTurnButton
+@onready var action_menu_container = $MarginContainer/HBoxContainer/CenterPanel/VBoxContainer/ActionsScrollContainer/ActionsVBox
+@onready var action_info_label = $MarginContainer/HBoxContainer/CenterPanel/VBoxContainer/ActionInfoLabel
 
 var great_people_emergence
 var cultural_identity
 var game_manager
+var action_menu
 
 func _ready():
 	update_turn(1)
@@ -26,12 +29,17 @@ func _ready():
 	great_people_emergence = get_node_or_null("../GreatPeopleEmergence")
 	cultural_identity = get_node_or_null("../CulturalIdentity")
 	game_manager = get_node_or_null("../GameManager")
+	action_menu = get_node_or_null("../ActionMenu")
 	
 	if great_people_emergence:
 		great_people_emergence.person_emerged.connect(_on_person_emerged)
 	
 	if cultural_identity:
 		cultural_identity.identity_changed.connect(_on_identity_changed)
+	
+	if action_menu:
+		action_menu.action_selected.connect(_on_action_selected)
+		_refresh_action_menu()
 
 func update_turn(turn: int):
 	turn_label.text = "Turn: %d" % turn
@@ -75,6 +83,67 @@ func _on_identity_changed(new_strength: float):
 			cultural_identity.get_identity_percentage(),
 			cultural_identity.get_secret_practices_count()
 		)
+
+func _refresh_action_menu():
+	if not action_menu or not action_menu_container:
+		return
+	
+	# Clear existing buttons
+	for child in action_menu_container.get_children():
+		child.queue_free()
+	
+	var actions = action_menu.get_available_actions()
+	
+	if actions.is_empty():
+		var label = Label.new()
+		label.text = "No actions available"
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		action_menu_container.add_child(label)
+		return
+	
+	# Add buttons for each action
+	for action in actions:
+		var button = Button.new()
+		button.text = action.name
+		button.custom_minimum_size = Vector2(200, 40)
+		button.pressed.connect(_on_action_button_pressed.bind(action.id))
+		button.mouse_entered.connect(_on_action_button_hover.bind(action))
+		action_menu_container.add_child(button)
+
+func _on_action_button_pressed(action_id: String):
+	if action_menu:
+		var success = action_menu.execute_action(action_id)
+		if success:
+			_refresh_action_menu()
+
+func _on_action_button_hover(action: Dictionary):
+	if action_info_label:
+		var info_text = action.description + "\n\n"
+		
+		if action.has("costs"):
+			info_text += "Costs:\n"
+			for resource in action.costs:
+				info_text += "  %s: %d\n" % [resource.capitalize(), action.costs[resource]]
+		
+		if action.has("effects"):
+			info_text += "\nEffects:\n"
+			for effect in action.effects:
+				var value = action.effects[effect]
+				var sign = "+" if value > 0 else ""
+				info_text += "  %s: %s%d\n" % [effect.replace("_", " ").capitalize(), sign, value]
+		
+		if action.has("cooldown"):
+			info_text += "\nCooldown: %d turns" % action.cooldown
+		
+		action_info_label.text = info_text
+
+func _on_action_selected(_action_id: String):
+	pass
+
+func on_turn_ended():
+	if action_menu:
+		action_menu.process_turn()
+	_refresh_action_menu()
 
 func _input(event):
 	if event.is_action_pressed("ui_accept"):

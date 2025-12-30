@@ -193,6 +193,10 @@ func end_turn():
 	if gameplay_balance:
 		gameplay_balance.track_player_performance(current_turn)
 	
+	# Notify HUD to refresh action menu
+	if hud:
+		hud.on_turn_ended()
+	
 	turn_ended.emit()
 	
 	current_turn += 1

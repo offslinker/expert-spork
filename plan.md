@@ -154,7 +154,7 @@
 
 ## MVP Feature Implementation List (Top 20 Priorities)
 
-[ ] Create settings menu with game options, audio controls, and language switching
+[x] Create settings menu with game options, audio controls, and language switching
 [ ] Build comprehensive action menu system with stage-appropriate contextual options
 [ ] Implement tutorial system explaining core mechanics for each stage transition
 [ ] Build localization file format specification and parser system
