@@ -35,3 +35,26 @@
 [ ] Build cultural identity maintenance mechanics during occupation
 [x] Implement balanced replayability system (subset selection from large option pool)
 [ ] Design and implement military resistance mechanics with unit types and supply lines
+
+## MVP Features (Prioritized - Top 20)
+
+[ ] Implement simple stylized visual assets (villages, territories, basic UI elements)
+[ ] Create Great People emergence system with poets, philosophers, revolutionaries
+[ ] Build cultural identity maintenance mechanics during colonial occupation
+[ ] Implement cultural influence visualization on map with indicators
+[ ] Create Stage 2 colonial expansion AI with territory encroachment
+[ ] Build cultural suppression mechanics with trait loss/modification
+[ ] Implement armed resistance path with basic military units
+[ ] Create cultural renaissance path with cultural output mechanics
+[ ] Build foreign colonizer cultural influence centers in player territory
+[ ] Implement population conversion mechanics (player culture ↔ colonizer culture)
+[ ] Create resource balancing system critical to Stage 3 (food, morale, education)
+[ ] Build modding system with UUID-based item definitions in external files
+[ ] Create mod loader for seamless custom content integration
+[ ] Implement localization file format specification and parser
+[ ] Build comprehensive UI for resource displays and action menus
+[ ] Create event narrative presentation UI with choice consequences
+[ ] Implement guerrilla tactics and fortification mechanics for military path
+[ ] Build supply line mechanics with hidden attack options and civilian backlash
+[ ] Create foreign military assistance system with long-term dependency consequences
+[ ] Implement multiple victory conditions (survival, cultural rebirth, global recognition)
