@@ -63,7 +63,7 @@
 
 [x] Implement guerrilla tactics mechanics for armed resistance path
 [x] Create fortification system for defensive strategies
-[ ] Build hidden supply line disruption mechanics with risk/reward balance
+[x] Build hidden supply line disruption mechanics with risk/reward balance
 [ ] Implement colonial reprisal system triggered by player actions
 [ ] Create foreign military assistance system with dependency consequences
 [ ] Build cultural renaissance path mechanics with soft power projection
