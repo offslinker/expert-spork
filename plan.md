@@ -32,7 +32,7 @@
 [x] Create multi-language support system with external text file storage
 [x] Build language switching functionality in settings menu
 [x] Create Great People emergence system (poets, philosophers, revolutionaries, artists)
-[ ] Build cultural identity maintenance mechanics during occupation
+[x] Build cultural identity maintenance mechanics during occupation
 [x] Implement balanced replayability system (subset selection from large option pool)
 [ ] Design and implement military resistance mechanics with unit types and supply lines
 
