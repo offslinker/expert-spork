@@ -105,3 +105,26 @@
 [ ] Implement education impact on cultural output and resistance capability
 [ ] Create narrative-driven historical figure advisor system
 [ ] Polish and balance core gameplay loop across all three stages for MVP release
+
+## New MVP Features (Prioritized - 20 Features)
+
+[ ] Create AI behavior system for foreign empire expansion and cultural competition
+[ ] Build game balance system for resource generation and depletion rates
+[ ] Implement save/load game system with complete state persistence
+[ ] Create settings menu with game options, audio controls, and language switching
+[ ] Build comprehensive action menu system with stage-appropriate contextual options
+[ ] Implement tutorial system explaining core mechanics for each stage transition
+[ ] Build localization file format specification and parser system
+[ ] Build territory control mechanics showing population loyalty and cultural alignment
+[ ] Create peace treaty mechanics for armed resistance victory path
+[ ] Build conventional warfare impossibility mechanics with empire military superiority
+[ ] Implement territorial integrity maintenance mechanics for survival victory
+[ ] Create international legitimacy system for diplomatic autonomy victory
+[ ] Build morale stability system with population happiness tracking
+[ ] Implement education impact on cultural output and resistance capability
+[ ] Create mod loader system for seamless custom content integration
+[ ] Build content summary generator script for all game items including mods
+[ ] Implement event state tracking for procedural generation quality
+[ ] Create cultural asset visualization system on map
+[ ] Build dependency consequences visualization for military assistance choices
+[ ] Implement end game summary screen showing player choices and outcomes
