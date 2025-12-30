@@ -34,7 +34,7 @@
 [x] Create Great People emergence system (poets, philosophers, revolutionaries, artists)
 [x] Build cultural identity maintenance mechanics during occupation
 [x] Implement balanced replayability system (subset selection from large option pool)
-[ ] Design and implement military resistance mechanics with unit types and supply lines
+[x] Design and implement military resistance mechanics with unit types and supply lines
 
 ## MVP Features (Prioritized - Top 20)
 
