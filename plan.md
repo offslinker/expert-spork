@@ -201,7 +201,7 @@
 ## MVP Features - Next Implementation Priority (20 Features)
 
 [x] Implement territorial integrity maintenance mechanics for survival victory
-[ ] Create international legitimacy system for diplomatic autonomy victory
+[x] Create international legitimacy system for diplomatic autonomy victory
 [ ] Build morale stability system with population happiness tracking
 [ ] Implement education impact on cultural output and resistance capability
 [ ] Build resistance movement scaling based on suppression and morale
