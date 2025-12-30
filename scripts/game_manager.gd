@@ -46,6 +46,7 @@ var ui_theme_manager
 var cultural_output_system
 var foundational_bonus_tracker
 var dangerous_flourishing_system
+var symbolic_core_loop
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -98,6 +99,7 @@ func _ready():
 	cultural_output_system = get_node_or_null("../CulturalOutputSystem")
 	foundational_bonus_tracker = get_node_or_null("../FoundationalBonusTracker")
 	dangerous_flourishing_system = get_node_or_null("../DangerousFlourishingSystem")
+	symbolic_core_loop = get_node_or_null("../SymbolicCoreLoop")
 	
 	# Setup UI theme manager
 	if ui_theme_manager and stage_manager:
@@ -1132,6 +1134,10 @@ func _on_stage_changed_theme(new_stage: int):
 	if ui_theme_manager:
 		ui_theme_manager.set_current_stage(new_stage)
 		print("UI theme updated for stage %d" % new_stage)
+	
+	# Update symbolic core loop with stage change
+	if symbolic_core_loop:
+		symbolic_core_loop.update_from_game_stage(new_stage)
 
 
 

@@ -33,8 +33,8 @@ Integration tests will help identify bugs in system interactions.
 
 - [x] All GDScript files validate without errors
 - [x] Resource imports complete successfully
-- [ ] Integration test: Full game flow (Genesis → Colonial → Liberation)
-- [ ] Integration test: System interactions verified
+- [x] Integration test: Full game flow (Genesis → Colonial → Liberation)
+- [x] Integration test: System interactions verified
 - [ ] Manual playthrough: Genesis stage complete
 - [ ] Manual playthrough: Colonial stage complete
 - [ ] Manual playthrough: Liberation stage complete
