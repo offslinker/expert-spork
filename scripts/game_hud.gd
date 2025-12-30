@@ -1,15 +1,21 @@
 extends CanvasLayer
 
-@onready var turn_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/TurnLabel
-@onready var food_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer/FoodLabel
-@onready var morale_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer/MoraleLabel
-@onready var education_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer/EducationLabel
-@onready var identity_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/IdentityContainer/IdentityLabel
-@onready var secret_practices_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/IdentityContainer/SecretPracticesLabel
-@onready var objectives_label = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ObjectivesText
-@onready var end_turn_button = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/EndTurnButton
-@onready var action_menu_container = $MarginContainer/HBoxContainer/CenterPanel/VBoxContainer/ActionsScrollContainer/ActionsVBox
-@onready var action_info_label = $MarginContainer/HBoxContainer/CenterPanel/VBoxContainer/ActionInfoLabel
+@onready var turn_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/TurnLabel
+@onready var food_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/FoodLabel
+@onready var morale_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/MoraleLabel
+@onready var education_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/EducationLabel
+@onready var identity_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/IdentityContainer/IdentityLabel
+@onready var secret_practices_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/IdentityContainer/SecretPracticesLabel
+@onready var objectives_label = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ObjectivesText
+@onready var end_turn_button = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/EndTurnButton
+@onready var action_menu_container = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionsScrollContainer/ActionsVBox
+@onready var action_info_label = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionInfoLabel
+
+# Header labels
+@onready var resources_title = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/ResourcesTitle
+@onready var identity_title = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/IdentityContainer/IdentityTitle
+@onready var actions_title = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionsTitle
+@onready var objectives_title = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ObjectivesTitle
 
 var great_people_emergence
 var cultural_identity
@@ -48,6 +54,41 @@ func _ready():
 	if action_menu:
 		action_menu.action_selected.connect(_on_action_selected)
 		_refresh_action_menu()
+	
+	_scale_ui()
+	get_viewport().size_changed.connect(_scale_ui)
+
+func _scale_ui():
+	var viewport_size = get_viewport().get_visible_rect().size
+	var base_size = Vector2(1920, 1080)
+	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+	
+	var title_font_size = int(20 * scale_factor)
+	var header_font_size = int(22 * scale_factor)  # Larger for headers
+	var label_font_size = int(16 * scale_factor)
+	var button_font_size = int(18 * scale_factor)
+	
+	# Scale main labels
+	turn_label.add_theme_font_size_override("font_size", title_font_size)
+	food_label.add_theme_font_size_override("font_size", label_font_size)
+	morale_label.add_theme_font_size_override("font_size", label_font_size)
+	education_label.add_theme_font_size_override("font_size", label_font_size)
+	identity_label.add_theme_font_size_override("font_size", label_font_size)
+	secret_practices_label.add_theme_font_size_override("font_size", label_font_size)
+	objectives_label.add_theme_font_size_override("font_size", label_font_size)
+	action_info_label.add_theme_font_size_override("font_size", label_font_size)
+	end_turn_button.add_theme_font_size_override("font_size", button_font_size)
+	
+	# Scale header titles - make them stand out
+	var header_color = Color(1.0, 0.95, 0.7)  # Light golden/cream color
+	resources_title.add_theme_font_size_override("font_size", header_font_size)
+	resources_title.add_theme_color_override("font_color", header_color)
+	identity_title.add_theme_font_size_override("font_size", header_font_size)
+	identity_title.add_theme_color_override("font_color", header_color)
+	actions_title.add_theme_font_size_override("font_size", header_font_size)
+	actions_title.add_theme_color_override("font_color", header_color)
+	objectives_title.add_theme_font_size_override("font_size", header_font_size)
+	objectives_title.add_theme_color_override("font_color", header_color)
 
 func update_turn(turn: int):
 	turn_label.text = "Turn: %d" % turn
@@ -179,7 +220,12 @@ func on_turn_ended():
 		action_menu.process_turn()
 	_refresh_action_menu()
 
-func _input(event):
+func _unhandled_input(event):
+	# Don't process input if tutorial is visible
+	var tutorial_popup = get_node_or_null("../TutorialPopup")
+	if tutorial_popup and tutorial_popup.visible:
+		return
+	
 	if event.is_action_pressed("ui_accept"):
 		_on_end_turn_pressed()
 

@@ -24,12 +24,31 @@ var tile_visuals: Dictionary = {}  # Vector2i -> Dictionary of visual elements
 
 func _ready():
 	print("TileRenderer initialized")
+	get_viewport().size_changed.connect(_center_map)
 
 func initialize(map_node: Node2D):
 	map_ref = map_node
 	map_ref.tile_revealed.connect(_on_tile_revealed)
 	map_ref.tile_hidden.connect(_on_tile_hidden)
 	print("TileRenderer connected to Map")
+	_center_map()
+
+func _center_map():
+	if not map_ref:
+		return
+	
+	var viewport_size = get_viewport_rect().size
+	var map_width = map_ref.map_width * (TILE_SIZE + TILE_SPACING)
+	var map_height = map_ref.map_height * (TILE_SIZE + TILE_SPACING)
+	
+	# Center the map, accounting for HUD at top (approximately 400px)
+	var hud_height = 400
+	var available_height = viewport_size.y - hud_height
+	
+	position = Vector2(
+		(viewport_size.x - map_width) / 2,
+		hud_height + (available_height - map_height) / 2
+	)
 
 func render_full_map():
 	if not map_ref:

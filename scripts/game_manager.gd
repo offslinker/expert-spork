@@ -1165,6 +1165,3 @@ func _on_periodic_event_triggered(event_data: Dictionary):
 	
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.EVENT)
-
-
-

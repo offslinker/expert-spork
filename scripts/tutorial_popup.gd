@@ -17,6 +17,32 @@ func _ready():
 	dont_show_button.pressed.connect(_on_dont_show_pressed)
 	close_button.pressed.connect(_on_close_pressed)
 	hide()
+	
+	_scale_ui()
+	get_viewport().size_changed.connect(_scale_ui)
+
+func _scale_ui():
+	var viewport_size = get_viewport_rect().size
+	var base_size = Vector2(1920, 1080)
+	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+	
+	var title_font_size = int(24 * scale_factor)
+	var content_font_size = int(18 * scale_factor)
+	var button_font_size = int(18 * scale_factor)
+	
+	title_label.add_theme_font_size_override("font_size", title_font_size)
+	content_label.add_theme_font_size_override("font_size", content_font_size)
+	got_it_button.add_theme_font_size_override("font_size", button_font_size)
+	dont_show_button.add_theme_font_size_override("font_size", button_font_size)
+	close_button.add_theme_font_size_override("font_size", button_font_size)
+
+func _unhandled_input(event):
+	if not visible:
+		return
+	
+	if event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_on_got_it_pressed()
 
 func set_tutorial_system(system):
 	tutorial_system = system
