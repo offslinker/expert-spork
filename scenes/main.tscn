@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=13 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://d1b1umnwflevd" path="res://scripts/resource_manager.gd" id="9_yza567"]
 [ext_resource type="Script" uid="uid://cnhe2527fsxyj" path="res://scripts/event_system.gd" id="10_bcd890"]
 [ext_resource type="Script" uid="uid://crwarr0v0xk5s" path="res://scripts/suppression_system.gd" id="11_efg123"]
+[ext_resource type="PackedScene" uid="uid://k9l0m1n2o3p4q" path="res://scenes/game_hud.tscn" id="12_hud"]
 
 [node name="Main" type="Node"]
 
@@ -46,3 +47,5 @@ script = ExtResource("10_bcd890")
 
 [node name="SuppressionSystem" type="Node" parent="."]
 script = ExtResource("11_efg123")
+
+[node name="GameHUD" parent="." instance=ExtResource("12_hud")]

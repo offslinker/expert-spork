@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://k9l0m1n2o3p4q"]
+
+[ext_resource type="Script" path="res://scripts/game_hud.gd" id="1_game_hud"]
+
+[node name="GameHUD" type="CanvasLayer"]
+script = ExtResource("1_game_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel"]
+layout_mode = 2
+
+[node name="TurnLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+text = "Turn: 1"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ResourcesContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ResourcesTitle" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer"]
+layout_mode = 2
+text = "Resources"
+horizontal_alignment = 1
+
+[node name="FoodLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer"]
+layout_mode = 2
+text = "Food: 100"
+
+[node name="MoraleLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer"]
+layout_mode = 2
+text = "Morale: 100"
+
+[node name="EducationLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/ResourcesContainer"]
+layout_mode = 2
+text = "Education: 100"
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+
+[node name="ObjectivesTitle" type="Label" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "Current Objectives"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ObjectivesText" type="Label" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "Begin your journey..."
+autowrap_mode = 3

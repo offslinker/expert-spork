@@ -5,10 +5,19 @@ signal turn_started(turn_number: int)
 
 var current_turn: int = 1
 var is_processing_turn: bool = false
+var hud
 
 func _ready():
 	print("Game Manager initialized")
+	await get_tree().process_frame
+	hud = get_node_or_null("../GameHUD")
+	if hud:
+		turn_started.connect(_on_turn_started)
 	start_turn()
+
+func _on_turn_started(turn: int):
+	if hud:
+		hud.update_turn(turn)
 
 func start_turn():
 	if is_processing_turn:
