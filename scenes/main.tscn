@@ -34,6 +34,7 @@
 [ext_resource type="Script" path="res://scripts/education_impact.gd" id="11_education_impact"]
 [ext_resource type="Script" path="res://scripts/cultural_output_system.gd" id="11_cultural_output"]
 [ext_resource type="Script" path="res://scripts/foundational_bonus_tracker.gd" id="11_foundational_bonus"]
+[ext_resource type="Script" path="res://scripts/dangerous_flourishing.gd" id="11_dangerous_flourishing"]
 [ext_resource type="Script" path="res://scripts/resistance_scaling.gd" id="11_resistance_scaling"]
 [ext_resource type="Script" path="res://scripts/resource_cascading.gd" id="11_cascading"]
 [ext_resource type="Script" path="res://scripts/dependency_system.gd" id="11_dependency"]
@@ -154,6 +155,9 @@ script = ExtResource("11_cultural_output")
 
 [node name="FoundationalBonusTracker" type="Node" parent="."]
 script = ExtResource("11_foundational_bonus")
+
+[node name="DangerousFlourishingSystem" type="Node" parent="."]
+script = ExtResource("11_dangerous_flourishing")
 
 [node name="ResistanceScaling" type="Node" parent="."]
 script = ExtResource("11_resistance_scaling")

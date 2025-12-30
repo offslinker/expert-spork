@@ -45,6 +45,7 @@ var narrative_consequence
 var ui_theme_manager
 var cultural_output_system
 var foundational_bonus_tracker
+var dangerous_flourishing_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -96,6 +97,7 @@ func _ready():
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
 	cultural_output_system = get_node_or_null("../CulturalOutputSystem")
 	foundational_bonus_tracker = get_node_or_null("../FoundationalBonusTracker")
+	dangerous_flourishing_system = get_node_or_null("../DangerousFlourishingSystem")
 	
 	# Setup UI theme manager
 	if ui_theme_manager and stage_manager:
@@ -164,6 +166,17 @@ func _ready():
 	# Connect foundational bonus tracker
 	if foundational_bonus_tracker and development_system and stage_manager and resource_manager:
 		foundational_bonus_tracker.initialize(development_system, stage_manager, resource_manager)
+	
+	# Connect dangerous flourishing system
+	if dangerous_flourishing_system and flourishing_system and extermination_risk and cultural_output_system:
+		dangerous_flourishing_system.initialize(
+			flourishing_system, 
+			extermination_risk, 
+			cultural_output_system,
+			suppression_system,
+			resource_manager,
+			stage_manager
+		)
 	
 	# Connect resistance scaling system
 	if resistance_scaling and resource_manager:
@@ -267,6 +280,10 @@ func end_turn():
 	# Process cultural output system
 	if cultural_output_system:
 		cultural_output_system.process_turn(current_turn)
+	
+	# Process dangerous flourishing system (Colonial stage only)
+	if dangerous_flourishing_system:
+		dangerous_flourishing_system.process_turn(current_turn)
 	
 	# Process resistance scaling system (only in Colonial and Liberation stages)
 	if resistance_scaling and stage_manager:
