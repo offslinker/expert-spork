@@ -96,7 +96,7 @@
 [x] Add custom events that pop up each 3 turns (with no effects for beginning)
 [x] Support mouse tool-tips when navigating the UI
 [x] Implement comprehensive playtesting and balance iteration process
-[ ] Build final MVP polish, optimization, and release preparation
+[x] Build final MVP polish, optimization, and release preparation
 
 ## MVP Priority Features (Top 20)
 
