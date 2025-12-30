@@ -9,10 +9,16 @@ var game_scene = preload("res://scenes/main.tscn")
 var main_menu
 var game
 var audio_manager
+var localization_manager
 
 func _ready():
+	_setup_localization_manager()
 	_setup_audio_manager()
 	show_main_menu()
+
+func _setup_localization_manager():
+	localization_manager = preload("res://scripts/localization_manager.gd").new()
+	add_child(localization_manager)
 
 func _setup_audio_manager():
 	audio_manager = preload("res://scripts/audio_manager.gd").new()

@@ -25,7 +25,7 @@
 [x] Design in-game HUD displaying turn number, resources, and current objectives
 [x] Create pause menu with options to save, load, and adjust settings
 [x] Implement basic sound effects for UI interactions and game events
-[ ] Add background music tracks for different game stages
+[x] Add background music tracks for different game stages
 [ ] Implement simple stylized art pipeline for initial assets
 [x] Build cultural flourishing mechanics with extermination risk triggers
 [x] Implement dependency system for military liberation with long-term consequences
