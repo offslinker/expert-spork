@@ -28,6 +28,12 @@
 [ext_resource type="Script" path="res://scripts/territory_control.gd" id="11_territory"]
 [ext_resource type="Script" path="res://scripts/territorial_integrity.gd" id="11_integrity"]
 [ext_resource type="Script" path="res://scripts/international_legitimacy.gd" id="11_legitimacy"]
+[ext_resource type="Script" path="res://scripts/morale_stability.gd" id="11_morale_stability"]
+[ext_resource type="Script" path="res://scripts/resource_cascading.gd" id="11_cascading"]
+[ext_resource type="Script" path="res://scripts/dependency_system.gd" id="11_dependency"]
+[ext_resource type="Script" path="res://scripts/extermination_risk.gd" id="11_extermination"]
+[ext_resource type="Script" path="res://scripts/flourishing_system.gd" id="11_flourishing"]
+[ext_resource type="Script" path="res://scripts/gameplay_balance.gd" id="11_balance"]
 [ext_resource type="PackedScene" uid="uid://k9l0m1n2o3p4q" path="res://scenes/game_hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" uid="uid://r5s6t7u8v9w0x" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="14_audio"]
@@ -121,6 +127,24 @@ script = ExtResource("11_integrity")
 
 [node name="InternationalLegitimacy" type="Node" parent="."]
 script = ExtResource("11_legitimacy")
+
+[node name="MoraleStability" type="Node" parent="."]
+script = ExtResource("11_morale_stability")
+
+[node name="ResourceCascading" type="Node" parent="."]
+script = ExtResource("11_cascading")
+
+[node name="DependencySystem" type="Node" parent="."]
+script = ExtResource("11_dependency")
+
+[node name="ExterminationRisk" type="Node" parent="."]
+script = ExtResource("11_extermination")
+
+[node name="FlourishingSystem" type="Node" parent="."]
+script = ExtResource("11_flourishing")
+
+[node name="GameplayBalance" type="Node" parent="."]
+script = ExtResource("11_balance")
 
 [node name="GameHUD" parent="." instance=ExtResource("12_hud")]
 

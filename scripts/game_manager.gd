@@ -31,6 +31,7 @@ var tutorial_system
 var tutorial_popup
 var territorial_integrity
 var international_legitimacy
+var morale_stability
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -68,6 +69,7 @@ func _ready():
 	tutorial_popup = get_node_or_null("../TutorialPopup")
 	territorial_integrity = get_node_or_null("../TerritorialIntegrity")
 	international_legitimacy = get_node_or_null("../InternationalLegitimacy")
+	morale_stability = get_node_or_null("../MoraleStability")
 	
 	if tutorial_popup and tutorial_system:
 		tutorial_popup.set_tutorial_system(tutorial_system)
@@ -97,6 +99,15 @@ func _ready():
 	if victory_system:
 		victory_system.victory_achieved.connect(_on_victory_achieved)
 		victory_system.defeat_triggered.connect(_on_defeat_triggered)
+	
+	# Connect morale stability system
+	if morale_stability and resource_manager:
+		morale_stability.resource_manager = resource_manager
+		var territory_control = get_node_or_null("../TerritoryControl")
+		if territory_control:
+			morale_stability.territory_control = territory_control
+		morale_stability.critical_unhappiness_detected.connect(_on_critical_unhappiness)
+		morale_stability.initialize()
 	
 	# Generate unique playthrough content for replayability
 	_generate_playthrough_content()
@@ -171,6 +182,10 @@ func end_turn():
 	# Apply cascading effects (food → morale → education → resistance)
 	if resource_cascading:
 		resource_cascading.apply_cascading_effects()
+	
+	# Process morale stability system
+	if morale_stability:
+		morale_stability.process_turn()
 	
 	# Process extermination risk (only in Colonial and Liberation stages)
 	if stage_manager and extermination_risk:
@@ -468,6 +483,19 @@ func _on_extermination_imminent(severity: String):
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
 
+func _on_critical_unhappiness():
+	if hud:
+		var message = "WARNING: Population happiness is critically low!\nPeople are demoralized and losing hope."
+		hud.show_notification(message)
+	
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+	
+	# Apply additional effects for critical unhappiness
+	if resource_manager:
+		# Reduce productivity
+		resource_manager.add_resource("food", -5.0)
+
 # Apply effects from extermination triggers
 func _apply_extermination_triggers(triggers: Array):
 	if triggers.is_empty():
@@ -629,6 +657,10 @@ func serialize_game_state() -> Dictionary:
 	if international_legitimacy:
 		state["international_legitimacy"] = international_legitimacy.get_legitimacy_data()
 	
+	# Morale stability
+	if morale_stability:
+		state["morale_stability"] = morale_stability.get_save_data()
+	
 	return state
 
 # Deserialize and restore game state from save
@@ -721,6 +753,10 @@ func deserialize_game_state(state: Dictionary) -> bool:
 	# Restore international legitimacy
 	if state.has("international_legitimacy") and international_legitimacy:
 		international_legitimacy.set_legitimacy_data(state.international_legitimacy)
+	
+	# Restore morale stability
+	if state.has("morale_stability") and morale_stability:
+		morale_stability.load_save_data(state.morale_stability)
 	
 	# Update UI
 	if hud:
