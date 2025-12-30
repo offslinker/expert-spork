@@ -19,7 +19,8 @@ const VICTORY_TYPES = {
 			"cultural_preservation": 60,
 			"population_survival": 65,
 			"spiritual_practices_maintained": 2,
-			"language_preservation": 50
+			"language_preservation": 50,
+			"territorial_integrity": 40
 		},
 		"score_weight": 1.0,
 		"flavor_text": "Against all odds, your culture persevered. Though scarred, your people maintained their identity and dignity through the darkest times."
@@ -85,12 +86,13 @@ const DEFEAT_CONDITIONS = {
 
 # Scoring categories
 const SCORE_CATEGORIES = {
-	"cultural_preservation": {"weight": 25, "max": 100},
-	"population_survival": {"weight": 20, "max": 100},
+	"cultural_preservation": {"weight": 20, "max": 100},
+	"population_survival": {"weight": 15, "max": 100},
+	"territorial_integrity": {"weight": 15, "max": 100},
 	"education_level": {"weight": 15, "max": 100},
 	"international_support": {"weight": 15, "max": 100},
-	"independence_status": {"weight": 15, "max": 100},
-	"resistance_effectiveness": {"weight": 10, "max": 100}
+	"independence_status": {"weight": 12, "max": 100},
+	"resistance_effectiveness": {"weight": 8, "max": 100}
 }
 
 var achieved_victories = []

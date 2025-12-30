@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=26 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -25,6 +25,8 @@
 [ext_resource type="Script" path="res://scripts/victory_system.gd" id="11_victory"]
 [ext_resource type="Script" path="res://scripts/diplomatic_system.gd" id="11_diplomatic"]
 [ext_resource type="Script" path="res://scripts/save_system.gd" id="11_save"]
+[ext_resource type="Script" path="res://scripts/territory_control.gd" id="11_territory"]
+[ext_resource type="Script" path="res://scripts/territorial_integrity.gd" id="11_integrity"]
 [ext_resource type="PackedScene" uid="uid://k9l0m1n2o3p4q" path="res://scenes/game_hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" uid="uid://r5s6t7u8v9w0x" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="14_audio"]
@@ -109,6 +111,12 @@ script = ExtResource("11_diplomatic")
 
 [node name="SaveSystem" type="Node" parent="."]
 script = ExtResource("11_save")
+
+[node name="TerritoryControl" type="Node" parent="."]
+script = ExtResource("11_territory")
+
+[node name="TerritorialIntegrity" type="Node" parent="."]
+script = ExtResource("11_integrity")
 
 [node name="GameHUD" parent="." instance=ExtResource("12_hud")]
 
