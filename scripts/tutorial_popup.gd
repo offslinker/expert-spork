@@ -7,6 +7,7 @@ signal tutorial_dismissed
 @onready var content_label = $PanelContainer/VBoxContainer/ScrollContainer/ContentLabel
 @onready var got_it_button = $PanelContainer/VBoxContainer/ButtonsContainer/GotItButton
 @onready var dont_show_button = $PanelContainer/VBoxContainer/ButtonsContainer/DontShowButton
+@onready var close_button = $PanelContainer/VBoxContainer/HeaderContainer/CloseButton
 
 var tutorial_system
 var current_tutorial_id: String = ""
@@ -14,6 +15,7 @@ var current_tutorial_id: String = ""
 func _ready():
 	got_it_button.pressed.connect(_on_got_it_pressed)
 	dont_show_button.pressed.connect(_on_dont_show_pressed)
+	close_button.pressed.connect(_on_close_pressed)
 	hide()
 
 func set_tutorial_system(system):
@@ -49,6 +51,15 @@ func _on_dont_show_pressed():
 		tutorial_system.set_tutorials_enabled(false)
 		if not current_tutorial_id.is_empty():
 			tutorial_system.complete_tutorial(current_tutorial_id)
+	
+	tutorial_dismissed.emit()
+	hide()
+	current_tutorial_id = ""
+
+func _on_close_pressed():
+	# Same as "Got It!" - close and mark as completed
+	if tutorial_system and not current_tutorial_id.is_empty():
+		tutorial_system.complete_tutorial(current_tutorial_id)
 	
 	tutorial_dismissed.emit()
 	hide()
