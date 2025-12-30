@@ -57,6 +57,24 @@ func start_game():
 	game = game_scene.instantiate()
 	add_child(game)
 	
+	# Initialize modding system before other systems use data
+	var modding_system = game.get_node_or_null("ModdingSystem")
+	var mod_loader = game.get_node_or_null("ModLoader")
+	var data_loader = game.get_node_or_null("DataLoader")
+	
+	if modding_system and mod_loader and data_loader:
+		# Connect DataLoader to ModdingSystem
+		data_loader.set_modding_system(modding_system)
+		
+		# Load mods before loading core data
+		print("Loading mods...")
+		mod_loader.setup(modding_system, data_loader)
+		mod_loader.discover_and_load_mods()
+		
+		# Now load all data (core + mods)
+		data_loader.load_all_data()
+		print("All game data loaded")
+	
 	var pause_menu = game.get_node_or_null("PauseMenu")
 	var game_settings_menu = game.get_node_or_null("SettingsMenu")
 	

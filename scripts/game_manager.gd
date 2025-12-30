@@ -34,6 +34,9 @@ var international_legitimacy
 var morale_stability
 var education_impact
 var resistance_scaling
+var modding_system
+var mod_loader
+var data_loader
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -74,6 +77,15 @@ func _ready():
 	morale_stability = get_node_or_null("../MoraleStability")
 	education_impact = get_node_or_null("../EducationImpact")
 	resistance_scaling = get_node_or_null("../ResistanceScaling")
+	modding_system = get_node_or_null("../ModdingSystem")
+	mod_loader = get_node_or_null("../ModLoader")
+	data_loader = get_node_or_null("../DataLoader")
+	
+	# Setup modding system integration
+	if mod_loader and modding_system and data_loader:
+		mod_loader.setup(modding_system, data_loader)
+		mod_loader.all_mods_loaded.connect(_on_mods_loaded)
+		mod_loader.mod_load_error.connect(_on_mod_load_error)
 	
 	if tutorial_popup and tutorial_system:
 		tutorial_popup.set_tutorial_system(tutorial_system)
@@ -844,3 +856,19 @@ func autosave() -> bool:
 	
 	var game_state = serialize_game_state()
 	return save_system.autosave(game_state)
+
+# Mod system callbacks
+func _on_mods_loaded(mod_count: int):
+	print("ModLoader: %d mods loaded successfully" % mod_count)
+	if mod_loader:
+		var stats = mod_loader.get_content_stats()
+		print("Content Registry Stats:")
+		print("  Total content: ", stats.get("total_content", 0))
+		print("  Loaded mods: ", stats.get("loaded_mods", 0))
+		if stats.has("by_type"):
+			for type_name in stats.by_type.keys():
+				print("  %s: %d" % [type_name, stats.by_type[type_name]])
+
+func _on_mod_load_error(mod_id: String, error_message: String):
+	push_error("ModLoader Error for '%s': %s" % [mod_id, error_message])
+

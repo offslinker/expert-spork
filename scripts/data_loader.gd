@@ -6,17 +6,69 @@ var culture_data: Dictionary = {}
 var technology_data: Dictionary = {}
 var events_data: Dictionary = {}
 var great_people_data: Dictionary = {}
+var modding_system = null
 
 func _ready():
 	print("Data Loader initialized")
+
+func set_modding_system(mod_sys):
+	modding_system = mod_sys
+	print("DataLoader: ModdingSystem connected")
 
 func load_all_data():
 	load_culture_data()
 	load_technology_data()
 	load_events_data()
 	load_great_people_data()
+	_merge_mod_content()
 	data_loaded.emit()
 	print("All data loaded successfully")
+
+func _merge_mod_content():
+	if not modding_system:
+		print("DataLoader: No modding system available, skipping mod content")
+		return
+	
+	# Merge cultural traits from mods
+	var mod_traits = modding_system.get_all_content_of_type(modding_system.ContentType.TRAIT)
+	if not mod_traits.is_empty():
+		if not culture_data.has("cultural_traits"):
+			culture_data["cultural_traits"] = []
+		culture_data["cultural_traits"].append_array(mod_traits)
+		print("DataLoader: Merged %d cultural traits from mods" % mod_traits.size())
+	
+	# Merge spiritual practices from mods
+	var mod_practices = modding_system.get_all_content_of_type(modding_system.ContentType.SPIRITUAL_PRACTICE)
+	if not mod_practices.is_empty():
+		if not culture_data.has("spiritual_practices"):
+			culture_data["spiritual_practices"] = []
+		culture_data["spiritual_practices"].append_array(mod_practices)
+		print("DataLoader: Merged %d spiritual practices from mods" % mod_practices.size())
+	
+	# Merge technologies from mods
+	var mod_techs = modding_system.get_all_content_of_type(modding_system.ContentType.TECHNOLOGY)
+	if not mod_techs.is_empty():
+		if not technology_data.has("technologies"):
+			technology_data["technologies"] = []
+		technology_data["technologies"].append_array(mod_techs)
+		print("DataLoader: Merged %d technologies from mods" % mod_techs.size())
+	
+	# Merge events from mods
+	var mod_events = modding_system.get_all_content_of_type(modding_system.ContentType.EVENT)
+	if not mod_events.is_empty():
+		if not events_data.has("events"):
+			events_data["events"] = []
+		events_data["events"].append_array(mod_events)
+		print("DataLoader: Merged %d events from mods" % mod_events.size())
+	
+	# Merge great people from mods
+	var mod_people = modding_system.get_all_content_of_type(modding_system.ContentType.GREAT_PERSON)
+	if not mod_people.is_empty():
+		if not great_people_data.has("great_people"):
+			great_people_data["great_people"] = []
+		great_people_data["great_people"].append_array(mod_people)
+		print("DataLoader: Merged %d great people from mods" % mod_people.size())
+
 
 func load_culture_data() -> bool:
 	var path = "res://data/culture_data.json"
