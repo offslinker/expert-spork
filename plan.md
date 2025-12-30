@@ -95,7 +95,7 @@
 [x] Make stages 10 turns long instead of 20
 [x] Add custom events that pop up each 3 turns (with no effects for beginning)
 [x] Support mouse tool-tips when navigating the UI
-[ ] Implement comprehensive playtesting and balance iteration process
+[x] Implement comprehensive playtesting and balance iteration process
 [ ] Build final MVP polish, optimization, and release preparation
 
 ## MVP Priority Features (Top 20)
