@@ -89,7 +89,7 @@
 [x] Create narrative consequence persistence across all three stages
 [x] Implement symbolic "observe, endure, resist, transform" core loop
 [x] Build replayability through subset randomization of available options
-[ ] Create historical figure advisor system with contextual guidance
+[x] Create historical figure advisor system with contextual guidance
 [ ] Implement comprehensive playtesting and balance iteration process
 [ ] Build final MVP polish, optimization, and release preparation
 
