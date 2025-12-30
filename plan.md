@@ -96,22 +96,22 @@
 ## MVP Priority Features (Top 20)
 
 [ ] Core turn-based game loop with three-stage progression system (Genesis → Colonial → Liberation)
-[ ] Basic hexagonal/grid map system with territory control and cultural influence visualization
-[ ] Fog of colonization visibility mechanics - limited map visibility with symbolic exploration
+[ ] Basic hexagonal/grid map system with territory control and limited visibility
+[ ] Text-based data storage system (YAML/JSON) for events, cultural traits, and descriptions
+[ ] Basic resource management system: food, morale, and education with cascading effects
 [ ] Stage 1: Village-based internal development with minor technologies and spiritual practices
-[ ] Stage 1: Cultural trait cultivation system with bonuses carrying into later stages
-[ ] Text-based data storage system (YAML/JSON) for events, cultural traits, and game content
-[ ] Basic resource management: food, morale, and education with cascading effects
-[ ] Stage 2: Foreign empire AI expanding from off-map with cultural suppression mechanics
-[ ] Stage 2: Population loyalty and cultural identity maintenance under occupation
-[ ] Great People system with historical figures (poets, philosophers, revolutionaries) from text files
+[ ] Stage 1: Cultural trait cultivation system with foundational bonuses carrying to later stages
+[ ] Fog of colonization visibility mechanics - symbolic exploration and being "discovered"
+[ ] Stage 2: Foreign empire AI expanding from outside visible map with hidden empire relations
+[ ] Stage 2: Cultural suppression mechanics and population loyalty system under occupation
 [ ] Stage 2: Colonizer cultural influence centers competing for population conversion
-[ ] Event-driven narrative system with procedural generation based on game state
-[ ] Stage 3: Binary choice system - armed resistance vs cultural renaissance paths
-[ ] Stage 3: Military resistance mechanics with guerrilla tactics and fortifications
-[ ] Stage 3: Cultural renaissance mechanics with soft power and influence reclamation
+[ ] Great People system with historical figures (poets, philosophers, revolutionaries) from text files
+[ ] Stage 2: Great People emergence and potential theft/protection mechanics
+[ ] Event-driven narrative system with procedural generation based on current game state
+[ ] Stage 3: Binary path choice - armed resistance vs cultural renaissance
+[ ] Stage 3: Military resistance mechanics with guerrilla tactics, fortifications, and supply lines
+[ ] Stage 3: Cultural renaissance mechanics with soft power projection and cultural reclamation
 [ ] Victory conditions: survival, cultural rebirth, global recognition, diplomatic autonomy
 [ ] Basic UI framework: main menu, game HUD, resource displays, action menus, event dialogs
-[ ] Save/load system for complete game state persistence
-[ ] Multi-language support with external localization files and language switching in settings
-[ ] Modding support framework with UUID-based content system and external data files
+[ ] Save/load system for complete game state persistence across all three stages
+[ ] Multi-language support with external localization files and in-game language switching
