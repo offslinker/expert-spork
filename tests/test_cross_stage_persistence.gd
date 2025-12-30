@@ -13,6 +13,10 @@ func before_each():
 	narrative_consequence = load("res://tests/mock_narrative_consequence.gd").new()
 	narrative_consequence.name = "NarrativeConsequence"
 	persistence_system.add_child(narrative_consequence)
+	
+	# Manually set the reference since _ready looks for sibling
+	await get_tree().process_frame
+	persistence_system.narrative_consequence = narrative_consequence
 
 func after_each():
 	if persistence_system:

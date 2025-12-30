@@ -7,7 +7,7 @@ PROJECT_PATH="$(pwd)"
 
 run_tests() {
     local test_args="$1"
-    $GODOT_BIN --headless --path "$PROJECT_PATH" -d -s addons/gut/gut_cmdln.gd -gdir=res://tests/ $test_args -gexit_on_success
+    $GODOT_BIN --headless --path "$PROJECT_PATH" -s addons/gut/gut_cmdln.gd -gdir=res://tests/ $test_args -gexit
     return $?
 }
 
