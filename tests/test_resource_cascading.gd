@@ -44,6 +44,7 @@ func test_low_morale_education_penalty():
 
 func test_education_to_resistance_cascade():
 	# High education should boost resistance effectiveness
+	resource_manager.set_resource("morale", 60)  # Need morale for cascade calculation
 	resource_manager.set_resource("education", 80)
 	resource_manager.set_resource("resistance", 20)
 	cascading_system.apply_cascading_effects()
@@ -107,6 +108,7 @@ func test_cascade_thresholds():
 
 func test_resistance_boost_from_education():
 	# High education should significantly boost resistance effectiveness
+	resource_manager.set_resource("morale", 70)  # Need morale for cascade  
 	resource_manager.set_resource("education", 95)
 	resource_manager.set_resource("resistance", 30)
 	
