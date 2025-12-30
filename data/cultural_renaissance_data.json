@@ -1,0 +1,469 @@
+{
+  "renaissance_events": [
+    {
+      "id": "first_awakening",
+      "title": "Seeds of Renaissance",
+      "description": "In hidden corners, artists create. In whispered gatherings, poets recite. In secret rooms, teachers educate. The cultural awakening has begun, small but unstoppable.",
+      "stage": 2,
+      "trigger_conditions": {
+        "cultural_preservation": 50,
+        "suppression_active": true
+      },
+      "choices": [
+        {
+          "text": "Nurture the awakening carefully",
+          "effects": {"artistic_power": 10, "literary_power": 10, "morale": 15}
+        },
+        {
+          "text": "Remain cautious for now",
+          "effects": {"morale": -5, "risk": -10}
+        }
+      ]
+    },
+    {
+      "id": "underground_exhibition",
+      "title": "The Hidden Gallery",
+      "description": "An abandoned warehouse transforms into an underground art gallery. Works depicting your culture's beauty and struggle line the walls. Word spreads quietly - this is more than art, it's resistance.",
+      "stage": 2,
+      "trigger_type": "activity",
+      "activity_category": "artistic",
+      "consequences": [
+        {
+          "text": "Cultural identity strengthened",
+          "type": "positive"
+        },
+        {
+          "text": "International attention drawn to cause",
+          "type": "positive"
+        },
+        {
+          "text": "Risk of discovery by authorities",
+          "type": "risk"
+        }
+      ]
+    },
+    {
+      "id": "poetry_movement",
+      "title": "Words as Weapons",
+      "description": "Poets emerge from the shadows, their verses spreading like wildfire. Each poem carries memory, defiance, and hope. The colonizers can ban meetings, but they cannot silence whispered words.",
+      "stage": 2,
+      "trigger_type": "activity",
+      "activity_category": "literary",
+      "consequences": [
+        {
+          "text": "Resistance ideology spreads organically",
+          "type": "positive"
+        },
+        {
+          "text": "Cultural preservation through oral tradition",
+          "type": "positive"
+        },
+        {
+          "text": "Morale boost across population",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "secret_schools",
+      "title": "Underground Classrooms",
+      "description": "In basements and hidden rooms, schools operate in secret. Children learn the forbidden language, the erased history, the suppressed culture. Each student becomes a vessel of resistance.",
+      "stage": 2,
+      "trigger_type": "activity",
+      "activity_category": "educational",
+      "consequences": [
+        {
+          "text": "Next generation learns cultural heritage",
+          "type": "positive"
+        },
+        {
+          "text": "Knowledge transmission secured",
+          "type": "positive"
+        },
+        {
+          "text": "High risk if discovered",
+          "type": "risk"
+        }
+      ]
+    },
+    {
+      "id": "international_breakthrough",
+      "title": "The World is Watching",
+      "description": "A cultural performance abroad captivates international audiences. Critics praise its beauty and power. Media coverage follows. Suddenly, the world knows your story - not as told by colonizers, but in your own voice.",
+      "stage": 2,
+      "trigger_type": "activity",
+      "activity_category": "diplomatic",
+      "consequences": [
+        {
+          "text": "Massive international recognition boost",
+          "type": "positive"
+        },
+        {
+          "text": "Diplomatic capital increases",
+          "type": "positive"
+        },
+        {
+          "text": "Pressure on colonizer begins",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "spiritual_revival",
+      "title": "Sacred Fires Rekindled",
+      "description": "At sacred sites, traditional ceremonies resume in secret. The spiritual heart of your culture, nearly extinguished, beats strong again. Elders weep with joy as young people embrace traditions.",
+      "stage": 2,
+      "trigger_type": "activity",
+      "activity_category": "spiritual",
+      "consequences": [
+        {
+          "text": "Deep cultural connection restored",
+          "type": "positive"
+        },
+        {
+          "text": "Community cohesion strengthened",
+          "type": "positive"
+        },
+        {
+          "text": "Spiritual resistance empowers people",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "discovery_crackdown",
+      "title": "They Found Us",
+      "description": "Colonial authorities raid an underground cultural gathering. Arrests follow. Artwork is destroyed. But the crackdown backfires - international media covers the brutality, and sympathy grows.",
+      "stage": 2,
+      "trigger_conditions": {
+        "activity_discovered": true
+      },
+      "choices": [
+        {
+          "text": "Use international outrage",
+          "effects": {"international_support": 25, "diplomatic_power": 20, "morale": -20}
+        },
+        {
+          "text": "Go deeper underground",
+          "effects": {"risk": -30, "artistic_power": -10, "morale": -15}
+        },
+        {
+          "text": "Openly defy the ban",
+          "effects": {"morale": 30, "risk": 50, "international_attention": 30}
+        }
+      ]
+    },
+    {
+      "id": "cultural_icon_emerges",
+      "title": "A Voice for the People",
+      "description": "An artist/writer/performer emerges as a cultural icon. Their work resonates globally, making your struggle personal and human to millions. The colonizer's propaganda cannot compete with authentic artistry.",
+      "stage": 2,
+      "trigger_conditions": {
+        "artistic_power": 50,
+        "literary_power": 50
+      },
+      "consequences": [
+        {
+          "text": "Cultural icon inspires movement",
+          "type": "positive"
+        },
+        {
+          "text": "International following grows",
+          "type": "positive"
+        },
+        {
+          "text": "Soft power dramatically increases",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "international_festival",
+      "title": "Global Stage",
+      "description": "Invited to a major international cultural festival, your performers showcase centuries of tradition. Standing ovations. Critical acclaim. Festival organizers condemn cultural suppression. Victory feels close.",
+      "stage": 2,
+      "trigger_conditions": {
+        "artistic_power": 70,
+        "international_recognition": 50
+      },
+      "consequences": [
+        {
+          "text": "Massive soft power increase",
+          "type": "positive"
+        },
+        {
+          "text": "International support surges",
+          "type": "positive"
+        },
+        {
+          "text": "Cultural legitimacy established",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "un_recognition",
+      "title": "International Legitimacy",
+      "description": "The UN recognizes your cultural heritage as significant to humanity. Resolutions are passed condemning its suppression. The colonizer's legitimacy crumbles on the world stage.",
+      "stage": 2,
+      "trigger_conditions": {
+        "diplomatic_power": 80,
+        "international_recognition": 70
+      },
+      "consequences": [
+        {
+          "text": "International legal protection granted",
+          "type": "positive"
+        },
+        {
+          "text": "Colonizer faces sanctions",
+          "type": "positive"
+        },
+        {
+          "text": "Path to liberation cleared",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "cultural_dominance",
+      "title": "The Tide Has Turned",
+      "description": "Your culture is ascendant. Colonial propaganda is laughed at. International media portrays you as the legitimate voice. Even within the colonizer's homeland, people support your cause. Cultural victory is near.",
+      "stage": 2,
+      "trigger_conditions": {
+        "total_soft_power": 600,
+        "international_pressure": 80
+      },
+      "choices": [
+        {
+          "text": "Press for immediate negotiations",
+          "effects": {"diplomatic_power": 30, "pressure_on_colonizer": 40}
+        },
+        {
+          "text": "Build power further",
+          "effects": {"artistic_power": 20, "literary_power": 20, "time": 5}
+        }
+      ]
+    },
+    {
+      "id": "colonizer_concessions",
+      "title": "They Offer Terms",
+      "description": "Facing international pressure and cultural irrelevance, the colonizer offers concessions: autonomy, cultural rights, limited self-governance. It's not full independence, but bloodless progress.",
+      "stage": 2,
+      "trigger_conditions": {
+        "international_pressure": 70,
+        "total_soft_power": 500
+      },
+      "choices": [
+        {
+          "text": "Accept limited autonomy",
+          "effects": {"sovereignty": 40, "cultural_freedom": 80, "compromise": true}
+        },
+        {
+          "text": "Demand full independence",
+          "effects": {"international_pressure": 20, "risk": 30, "time": 10},
+          "success_chance": 0.6
+        },
+        {
+          "text": "Accept as stepping stone",
+          "effects": {"sovereignty": 40, "strategic_position": 20}
+        }
+      ]
+    },
+    {
+      "id": "cultural_liberation",
+      "title": "Renaissance Triumphant",
+      "description": "Through art, education, and international advocacy, you have achieved what armed resistance often fails to accomplish: liberation with culture intact, minimal bloodshed, and global support. Your renaissance is complete.",
+      "stage": 3,
+      "trigger_type": "victory",
+      "path": "cultural_renaissance",
+      "consequences": [
+        {
+          "text": "Independence achieved peacefully",
+          "type": "positive"
+        },
+        {
+          "text": "Culture preserved and celebrated",
+          "type": "positive"
+        },
+        {
+          "text": "Strong international relationships",
+          "type": "positive"
+        },
+        {
+          "text": "Educated population ready for self-governance",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "balance_renaissance_resistance",
+      "title": "The Twin Paths",
+      "description": "Some advocate pure cultural renaissance, others armed resistance. You walk both paths - culture to win hearts globally, resistance to demonstrate resolve. Balancing them is exhausting but powerful.",
+      "stage": 2,
+      "trigger_conditions": {
+        "total_soft_power": 300,
+        "military_strength": 50
+      },
+      "choices": [
+        {
+          "text": "Emphasize cultural path",
+          "effects": {"artistic_power": 20, "literary_power": 20, "military_strength": -15}
+        },
+        {
+          "text": "Emphasize military path",
+          "effects": {"military_strength": 30, "artistic_power": -10, "literary_power": -10}
+        },
+        {
+          "text": "Maintain balance",
+          "effects": {"political_capital": -30, "strategic_flexibility": 25}
+        }
+      ]
+    },
+    {
+      "id": "martyred_artist",
+      "title": "Price of Beauty",
+      "description": "A beloved cultural figure is arrested for their art. International outcry follows. The colonizer faces a choice: release them and appear weak, or harm them and face greater condemnation.",
+      "stage": 2,
+      "trigger_conditions": {
+        "artistic_power": 60,
+        "activity_discovered": true
+      },
+      "choices": [
+        {
+          "text": "Mobilize international pressure",
+          "effects": {"international_pressure": 35, "diplomatic_power": 25},
+          "success_chance": 0.7
+        },
+        {
+          "text": "Use as rallying cry",
+          "effects": {"morale": 40, "artistic_power": 30, "international_support": 20}
+        },
+        {
+          "text": "Negotiate quietly",
+          "effects": {"diplomatic_capital": -20},
+          "success_chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "youth_movement",
+      "title": "The Next Generation",
+      "description": "Young people, educated in underground schools and inspired by cultural revival, form their own movement. They're bold, creative, and unafraid. Your renaissance has created its own momentum.",
+      "stage": 2,
+      "trigger_conditions": {
+        "educational_power": 60,
+        "artistic_power": 50
+      },
+      "consequences": [
+        {
+          "text": "Self-sustaining cultural movement",
+          "type": "positive"
+        },
+        {
+          "text": "Intergenerational solidarity",
+          "type": "positive"
+        },
+        {
+          "text": "Accelerated soft power growth",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "cultural_tourism",
+      "title": "Pilgrims and Allies",
+      "description": "Despite colonial restrictions, sympathetic foreigners arrive as 'cultural tourists.' They document suppression, share your art globally, and return home as advocates. Each visitor is an ambassador.",
+      "stage": 2,
+      "trigger_conditions": {
+        "international_recognition": 60,
+        "total_soft_power": 400
+      },
+      "consequences": [
+        {
+          "text": "International witnesses document situation",
+          "type": "positive"
+        },
+        {
+          "text": "Global advocacy network grows",
+          "type": "positive"
+        },
+        {
+          "text": "Cultural exchange enriches movement",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "digital_renaissance",
+      "title": "Culture Goes Viral",
+      "description": "A performance video goes viral globally. Millions watch. Celebrities share it. Your culture, once suppressed, trends worldwide. The colonizer cannot control this narrative.",
+      "stage": 2,
+      "trigger_conditions": {
+        "artistic_power": 80,
+        "international_recognition": 70
+      },
+      "consequences": [
+        {
+          "text": "Unprecedented global reach",
+          "type": "positive"
+        },
+        {
+          "text": "International pressure spikes",
+          "type": "positive"
+        },
+        {
+          "text": "Cultural influence becomes unstoppable",
+          "type": "positive"
+        }
+      ]
+    }
+  ],
+  
+  "soft_power_thresholds": {
+    "emerging": {
+      "threshold": 100,
+      "description": "Cultural activities gain traction",
+      "effects": "Increased morale and identity strength"
+    },
+    "growing": {
+      "threshold": 250,
+      "description": "Cultural movement becomes significant force",
+      "effects": "International attention and support begins"
+    },
+    "powerful": {
+      "threshold": 400,
+      "description": "Cultural renaissance rivals colonial narrative",
+      "effects": "Colonizer legitimacy challenged"
+    },
+    "dominant": {
+      "threshold": 600,
+      "description": "Cultural superiority established",
+      "effects": "Liberation through soft power achievable"
+    },
+    "victorious": {
+      "threshold": 800,
+      "description": "Complete cultural victory",
+      "effects": "Independence through cultural dominance"
+    }
+  },
+  
+  "comparison_armed_vs_cultural": {
+    "armed_resistance": {
+      "speed": "Fast (5-15 turns)",
+      "casualties": "High",
+      "cultural_preservation": "Risk of erosion",
+      "sovereignty_risk": "High (foreign military dependency)",
+      "international_support": "Mixed",
+      "post_liberation": "Militarized society, potential instability"
+    },
+    "cultural_renaissance": {
+      "speed": "Slow (15-30 turns)",
+      "casualties": "Minimal",
+      "cultural_preservation": "Strengthened and celebrated",
+      "sovereignty_risk": "Low (diplomatic relationships)",
+      "international_support": "Strong",
+      "post_liberation": "Educated population, cultural confidence, global respect"
+    }
+  }
+}
