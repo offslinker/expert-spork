@@ -315,7 +315,7 @@
 
 ## MVP Priority Features - Final Implementation (20 Features)
 
-[ ] Create guerrilla warfare balancing with meaningful risk-reward choices
+[x] Create guerrilla warfare balancing with meaningful risk-reward choices
 [ ] Implement cascading resource effects with visible gameplay impact
 [ ] Build cultural reclamation mechanics with strategic depth
 [ ] Build Stage 1 symbolic exploration mechanics (being "discovered" rather than discovering)
