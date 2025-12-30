@@ -87,7 +87,7 @@
 
 [x] Implement narrative event consequence tracking spanning across game stages
 [x] Create AI behavior system for foreign empire expansion and cultural competition
-[ ] Build game balance system for resource generation and depletion rates
+[x] Build game balance system for resource generation and depletion rates
 [ ] Implement save/load game system with complete state persistence
 [ ] Create settings menu with game options, audio controls, and language switching
 [ ] Build end game summary screen showing player choices, paths taken, and outcomes
@@ -109,7 +109,7 @@
 ## New MVP Features (Prioritized - 20 Features)
 
 [x] Create AI behavior system for foreign empire expansion and cultural competition
-[ ] Build game balance system for resource generation and depletion rates
+[x] Build game balance system for resource generation and depletion rates
 [ ] Implement save/load game system with complete state persistence
 [ ] Create settings menu with game options, audio controls, and language switching
 [ ] Build comprehensive action menu system with stage-appropriate contextual options
