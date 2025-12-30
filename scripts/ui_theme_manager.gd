@@ -6,6 +6,7 @@ extends Node
 signal theme_changed(stage: int)
 
 var current_stage: int = 0
+var accessibility_manager = null
 
 # Stage-specific color schemes
 const STAGE_COLORS = {
@@ -128,6 +129,17 @@ const PANEL_STYLES = {
 func _ready():
 	print("UI Theme Manager initialized")
 
+func set_accessibility_manager(manager):
+	"""Set reference to accessibility manager"""
+	accessibility_manager = manager
+	if accessibility_manager:
+		accessibility_manager.accessibility_changed.connect(_on_accessibility_changed)
+
+func _on_accessibility_changed(settings: Dictionary):
+	"""Handle accessibility settings changes"""
+	print("Accessibility changed, refreshing UI theme")
+	theme_changed.emit(current_stage)
+
 func get_stage_colors(stage: int) -> Dictionary:
 	"""Get color scheme for a specific stage"""
 	if STAGE_COLORS.has(stage):
@@ -136,7 +148,13 @@ func get_stage_colors(stage: int) -> Dictionary:
 
 func get_font_size(size_name: String) -> int:
 	"""Get font size by name"""
-	return FONT_SIZES.get(size_name, FONT_SIZES.normal)
+	var base_size = FONT_SIZES.get(size_name, FONT_SIZES.normal)
+	
+	# Apply accessibility text scaling
+	if accessibility_manager:
+		return accessibility_manager.get_scaled_font_size(base_size)
+	
+	return base_size
 
 func get_spacing(spacing_name: String) -> int:
 	"""Get spacing value by name"""
@@ -156,11 +174,23 @@ func get_panel_style(style_name: String) -> Dictionary:
 
 func get_resource_color(resource_name: String) -> Color:
 	"""Get color for a specific resource type"""
-	return RESOURCE_COLORS.get(resource_name, Color.WHITE)
+	var default_color = RESOURCE_COLORS.get(resource_name, Color.WHITE)
+	
+	# Apply accessibility adjustments
+	if accessibility_manager:
+		return accessibility_manager.get_accessible_color(resource_name, default_color)
+	
+	return default_color
 
 func get_status_color(status: String) -> Color:
 	"""Get color for a status indicator"""
-	return STATUS_COLORS.get(status, STATUS_COLORS.neutral)
+	var default_color = STATUS_COLORS.get(status, STATUS_COLORS.neutral)
+	
+	# Apply accessibility adjustments
+	if accessibility_manager:
+		return accessibility_manager.get_accessible_color(status, default_color)
+	
+	return default_color
 
 func set_current_stage(stage: int):
 	"""Set the current game stage and emit theme changed signal"""
