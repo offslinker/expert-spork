@@ -691,3 +691,11 @@ func create_emergency_aid_package(situation: String, aid_type: String) -> Dictio
 		base_package.costs.debt = int(base_package.costs.debt * emergency_multiplier)
 	
 	return base_package
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("military"):
+		dependency_levels.military = state.military
+	if state.has("economic"):
+		dependency_levels.economic = state.economic
+	# Note: total_debt is calculated from active_debts, not stored directly

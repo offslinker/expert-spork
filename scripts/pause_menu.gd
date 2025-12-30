@@ -16,6 +16,7 @@ signal main_menu_pressed
 var is_paused: bool = false
 var audio_manager
 var settings_menu
+var game_manager
 
 func _ready():
 	resume_button.pressed.connect(_on_resume_pressed)
@@ -31,6 +32,7 @@ func _ready():
 	
 	await get_tree().process_frame
 	audio_manager = get_node_or_null("../AudioManager")
+	game_manager = get_node_or_null("../GameManager")
 
 func set_settings_menu(menu):
 	settings_menu = menu
@@ -78,13 +80,32 @@ func _on_save_pressed():
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.BUTTON_CLICK)
 	save_pressed.emit()
-	print("Save game not yet implemented")
+	
+	if game_manager:
+		var save_name = "quicksave"
+		var success = game_manager.save_game(save_name)
+		if success:
+			print("Game saved successfully as: ", save_name)
+		else:
+			print("Failed to save game")
+	else:
+		print("Game manager not available")
 
 func _on_load_pressed():
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.BUTTON_CLICK)
 	load_pressed.emit()
-	print("Load game not yet implemented")
+	
+	if game_manager:
+		var save_name = "quicksave"
+		var success = game_manager.load_game(save_name)
+		if success:
+			print("Game loaded successfully from: ", save_name)
+			resume_game()
+		else:
+			print("Failed to load game")
+	else:
+		print("Game manager not available")
 
 func _on_settings_pressed():
 	if audio_manager:

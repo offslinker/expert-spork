@@ -576,3 +576,17 @@ func process_turn():
 	
 	# Check victory conditions
 	check_victory_conditions()
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("soft_power"):
+		total_soft_power = state.soft_power
+	if state.has("international_recognition"):
+		international_recognition = state.international_recognition
+
+func get_cultural_output() -> float:
+	# Cultural output is calculated from soft power
+	return total_soft_power
+
+func get_soft_power() -> float:
+	return total_soft_power

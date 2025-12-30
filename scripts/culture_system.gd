@@ -189,3 +189,10 @@ func add_available_trait(trait_data: Dictionary):
 		trait_data.get("stage_available", 0)
 	)
 	register_trait(new_trait)
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("acquired_traits"):
+		acquired_traits = state.acquired_traits.duplicate()
+	if state.has("adopted_practices"):
+		adopted_practices = state.adopted_practices.duplicate()

@@ -26,6 +26,7 @@ var dependency_system
 var extermination_risk
 var flourishing_system
 var gameplay_balance
+var save_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -58,6 +59,7 @@ func _ready():
 	extermination_risk = get_node_or_null("../ExterminationRisk")
 	flourishing_system = get_node_or_null("../FlourishingSystem")
 	gameplay_balance = get_node_or_null("../GameplayBalance")
+	save_system = get_node_or_null("../SaveSystem")
 	
 	if gameplay_balance and resource_manager and stage_manager:
 		gameplay_balance.setup(resource_manager, stage_manager)
@@ -476,3 +478,244 @@ func _apply_extermination_triggers(triggers: Array):
 			worst_trigger.description
 		]
 		hud.show_notification(message)
+
+# Serialize complete game state for saving
+func serialize_game_state() -> Dictionary:
+	var state = {}
+	
+	# Core game data
+	state["current_turn"] = current_turn
+	state["playthrough_seed"] = playthrough_seed
+	
+	# Stage
+	if stage_manager:
+		state["current_stage"] = stage_manager.get_current_stage()
+	
+	# Resources
+	if resource_manager:
+		state["resources"] = {
+			"food": resource_manager.get_resource("food"),
+			"morale": resource_manager.get_resource("morale"),
+			"education": resource_manager.get_resource("education"),
+			"resistance": resource_manager.get_resource("resistance")
+		}
+	
+	# Culture system
+	if culture_system:
+		state["culture"] = {
+			"acquired_traits": culture_system.get_acquired_traits(),
+			"adopted_practices": culture_system.get_adopted_practices()
+		}
+	
+	# Development
+	if development_system:
+		state["development"] = {
+			"researched_technologies": development_system.get_researched_technologies(),
+			"available_technologies": development_system.get_available_technologies()
+		}
+	
+	# Great people
+	if has_node("../GreatPeopleSystem"):
+		var great_people_system = get_node("../GreatPeopleSystem")
+		state["great_people"] = {
+			"emerged_people": great_people_system.get_emerged_people(),
+			"available_pool": great_people_system.get_available_pool()
+		}
+	
+	# Cultural identity
+	if cultural_identity:
+		state["cultural_identity"] = {
+			"identity_strength": cultural_identity.get_identity_strength(),
+			"language_preservation": cultural_identity.get_language_preservation()
+		}
+	
+	# Population conversion
+	if population_conversion:
+		state["population"] = {
+			"unconverted_percentage": population_conversion.get_unconverted_percentage(),
+			"conversion_rate": population_conversion.get_conversion_rate()
+		}
+	
+	# Suppression system
+	if suppression_system:
+		state["suppression"] = {
+			"suppression_level": suppression_system.get_suppression_level(),
+			"suppressed_traits": suppression_system.get_suppressed_traits()
+		}
+	
+	# Diplomatic system
+	if diplomatic_system:
+		state["diplomacy"] = diplomatic_system.get_diplomatic_state()
+	
+	# Dependency system
+	if dependency_system:
+		state["dependencies"] = {
+			"military": dependency_system.dependency_levels.military,
+			"economic": dependency_system.dependency_levels.economic,
+			"total_debt": dependency_system.get_total_debt()
+		}
+	
+	# Stage 3 systems
+	if has_node("../Stage3System"):
+		var stage3_system = get_node("../Stage3System")
+		state["stage3"] = {
+			"chosen_path": stage3_system.get_chosen_path(),
+			"path_progress": stage3_system.get_current_progress()
+		}
+	
+	# Military resistance (if active)
+	if has_node("../MilitaryResistance"):
+		var military_resistance = get_node("../MilitaryResistance")
+		state["military_resistance"] = {
+			"active_units": military_resistance.get_active_units(),
+			"supply_points": military_resistance.get_supply_points()
+		}
+	
+	# Cultural renaissance (if active)
+	if has_node("../CulturalRenaissance"):
+		var cultural_renaissance = get_node("../CulturalRenaissance")
+		state["cultural_renaissance"] = {
+			"cultural_output": cultural_renaissance.get_cultural_output(),
+			"soft_power": cultural_renaissance.get_soft_power()
+		}
+	
+	# Map state
+	if map:
+		state["map"] = {
+			"revealed_tiles": map.get_revealed_tiles(),
+			"village_data": map.get_village_data()
+		}
+	
+	# Event system state
+	if event_system:
+		state["events"] = {
+			"triggered_events": event_system.get_triggered_events()
+		}
+	
+	return state
+
+# Deserialize and restore game state from save
+func deserialize_game_state(state: Dictionary) -> bool:
+	if state.is_empty():
+		push_error("Cannot load empty game state")
+		return false
+	
+	# Restore core data
+	current_turn = state.get("current_turn", 1)
+	playthrough_seed = state.get("playthrough_seed", 0)
+	
+	# Regenerate playthrough content with saved seed
+	if playthrough_seed > 0:
+		load_playthrough_with_seed(playthrough_seed)
+	
+	# Restore stage
+	if state.has("current_stage") and stage_manager:
+		stage_manager.change_stage(state.current_stage)
+		if gameplay_balance:
+			gameplay_balance.apply_stage_balance(state.current_stage)
+	
+	# Restore resources
+	if state.has("resources") and resource_manager:
+		for resource_type in state.resources.keys():
+			resource_manager.set_resource(resource_type, state.resources[resource_type])
+	
+	# Restore culture
+	if state.has("culture") and culture_system:
+		culture_system.restore_state(state.culture)
+	
+	# Restore development
+	if state.has("development") and development_system:
+		development_system.restore_state(state.development)
+	
+	# Restore great people
+	if state.has("great_people") and has_node("../GreatPeopleSystem"):
+		var great_people_system = get_node("../GreatPeopleSystem")
+		great_people_system.restore_state(state.great_people)
+	
+	# Restore cultural identity
+	if state.has("cultural_identity") and cultural_identity:
+		cultural_identity.restore_state(state.cultural_identity)
+	
+	# Restore population
+	if state.has("population") and population_conversion:
+		population_conversion.restore_state(state.population)
+	
+	# Restore suppression
+	if state.has("suppression") and suppression_system:
+		suppression_system.restore_state(state.suppression)
+	
+	# Restore diplomacy
+	if state.has("diplomacy") and diplomatic_system:
+		diplomatic_system.restore_state(state.diplomacy)
+	
+	# Restore dependencies
+	if state.has("dependencies") and dependency_system:
+		dependency_system.restore_state(state.dependencies)
+	
+	# Restore stage 3 data
+	if state.has("stage3") and has_node("../Stage3System"):
+		var stage3_system = get_node("../Stage3System")
+		stage3_system.restore_state(state.stage3)
+	
+	# Restore military resistance
+	if state.has("military_resistance") and has_node("../MilitaryResistance"):
+		var military_resistance = get_node("../MilitaryResistance")
+		military_resistance.restore_state(state.military_resistance)
+	
+	# Restore cultural renaissance
+	if state.has("cultural_renaissance") and has_node("../CulturalRenaissance"):
+		var cultural_renaissance = get_node("../CulturalRenaissance")
+		cultural_renaissance.restore_state(state.cultural_renaissance)
+	
+	# Restore map
+	if state.has("map") and map:
+		map.restore_state(state.map)
+		if tile_renderer:
+			tile_renderer.render_full_map()
+	
+	# Restore events
+	if state.has("events") and event_system:
+		event_system.restore_state(state.events)
+	
+	# Update UI
+	if hud:
+		hud.update_turn(current_turn)
+		if resource_manager:
+			hud.update_resources(
+				int(resource_manager.get_resource("food")),
+				int(resource_manager.get_resource("morale")),
+				int(resource_manager.get_resource("education"))
+			)
+		_update_objectives_for_stage()
+	
+	print("Game state restored successfully")
+	return true
+
+# Save game through save system
+func save_game(save_name: String) -> bool:
+	if not save_system:
+		push_error("Save system not available")
+		return false
+	
+	var game_state = serialize_game_state()
+	return save_system.save_game(save_name, game_state)
+
+# Load game through save system
+func load_game(save_name: String) -> bool:
+	if not save_system:
+		push_error("Save system not available")
+		return false
+	
+	var game_state = save_system.load_game(save_name)
+	if game_state.is_empty():
+		return false
+	
+	return deserialize_game_state(game_state)
+
+# Autosave
+func autosave() -> bool:
+	if not save_system:
+		return false
+	
+	var game_state = serialize_game_state()
+	return save_system.autosave(game_state)

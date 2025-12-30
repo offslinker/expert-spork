@@ -79,7 +79,23 @@ func _on_start_game():
 	start_game()
 
 func _on_load_game():
-	print("Load game not yet implemented")
+	print("Loading game...")
+	start_game()
+	
+	# Wait for game to be fully instantiated
+	await get_tree().process_frame
+	await get_tree().process_frame
+	
+	if game:
+		var game_manager = game.get_node_or_null("GameManager")
+		if game_manager:
+			# Try to load autosave first
+			var save_system = game.get_node_or_null("SaveSystem")
+			if save_system and save_system.has_autosave():
+				game_manager.load_game("autosave")
+			else:
+				# Try quicksave
+				game_manager.load_game("quicksave")
 
 func _on_quit_game():
 	print("Quitting game...")

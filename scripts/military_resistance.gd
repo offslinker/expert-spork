@@ -322,3 +322,16 @@ func calculate_total_consumption() -> int:
 		for unit in units[unit_type]:
 			total += unit.count * 2
 	return total
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("active_units"):
+		units = state.active_units.duplicate(true)
+	if state.has("supply_points"):
+		total_supplies = state.supply_points
+
+func get_active_units() -> Dictionary:
+	return units.duplicate(true)
+
+func get_supply_points() -> int:
+	return total_supplies

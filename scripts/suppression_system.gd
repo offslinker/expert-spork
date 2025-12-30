@@ -137,3 +137,10 @@ func apply_liberation_effects():
 	decrease_suppression(suppression_level * 0.5)  # Reduce suppression by half
 	print("Liberation: gained %.2f resistance from previous suppression" % resistance_bonus)
 	return resistance_bonus
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("suppression_level"):
+		suppression_level = state.suppression_level
+	if state.has("suppressed_traits"):
+		suppressed_traits = state.suppressed_traits.duplicate()

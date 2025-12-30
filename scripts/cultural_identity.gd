@@ -221,3 +221,13 @@ func is_threatened() -> bool:
 
 func is_strong() -> bool:
 	return identity_strength > 0.8
+
+func get_language_preservation() -> float:
+	# Language preservation is tied to identity strength
+	# Could be expanded to be a separate variable in the future
+	return identity_strength
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("identity_strength"):
+		identity_strength = state.identity_strength

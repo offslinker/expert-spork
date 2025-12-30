@@ -318,3 +318,8 @@ func get_conversion_statistics() -> Dictionary:
 		"total_converted_population": effects.total_converted_population,
 		"total_native_population": effects.total_native_population
 	}
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("village_conversion_status"):
+		village_conversion_status = state.village_conversion_status.duplicate(true)

@@ -165,3 +165,8 @@ func get_events_by_stage(stage: int) -> Array:
 func add_event_to_pool(event_data: Dictionary):
 	var event = GameEvent.new(event_data)
 	available_events[event.id] = event
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("triggered_events"):
+		triggered_events = state.triggered_events.duplicate()

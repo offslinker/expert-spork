@@ -171,3 +171,14 @@ func get_people_by_stage(stage: int) -> Array:
 		if person.stage_available == stage:
 			filtered.append(person)
 	return filtered
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("emerged_people"):
+		emerged_people = state.emerged_people.duplicate()
+	if state.has("available_pool"):
+		# Restore pool info if needed
+		pass
+
+func get_available_pool() -> Array:
+	return available_people.keys()

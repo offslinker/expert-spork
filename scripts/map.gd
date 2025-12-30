@@ -167,3 +167,34 @@ func spread_cultural_influence(center_pos: Vector2i, radius: int, player_amount:
 					# Influence decreases with distance
 					var falloff = 1.0 - (dist / float(radius))
 					add_cultural_influence(pos, player_amount * falloff, colonial_amount * falloff)
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("revealed_tiles"):
+		for pos_array in state.revealed_tiles:
+			var pos = Vector2i(pos_array[0], pos_array[1])
+			if tiles.has(pos):
+				tiles[pos].visible = true
+	if state.has("village_data"):
+		# Restore village-specific data if needed
+		pass
+
+func get_revealed_tiles() -> Array:
+	var revealed = []
+	for pos in tiles:
+		if tiles[pos].visible:
+			revealed.append([pos.x, pos.y])
+	return revealed
+
+func get_village_data() -> Dictionary:
+	# Return tiles that are villages
+	var village_data = {}
+	for pos in tiles:
+		if tiles[pos].type == TileType.VILLAGE:
+			village_data[str(pos)] = {
+				"type": tiles[pos].type,
+				"owner_id": tiles[pos].owner_id,
+				"cultural_influence": tiles[pos].cultural_influence,
+				"colonial_influence": tiles[pos].colonial_influence
+			}
+	return village_data

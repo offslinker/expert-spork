@@ -235,3 +235,18 @@ func add_technology_option(tech_data: Dictionary):
 		tech_data.get("available_stage", 0)
 	)
 	register_technology(new_tech)
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("researched_technologies"):
+		researched_technologies = state.researched_technologies.duplicate()
+	if state.has("available_technologies"):
+		for tech_id in state.available_technologies:
+			if not available_technologies.has(tech_id):
+				available_technologies[tech_id] = null
+
+func get_researched_technologies() -> Array:
+	return researched_technologies.duplicate()
+
+func get_available_technologies() -> Array:
+	return available_technologies.keys()

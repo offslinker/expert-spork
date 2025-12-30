@@ -234,3 +234,16 @@ func get_recognition_progress() -> Dictionary:
 		"next_threshold": next_threshold,
 		"progress": (international_support / next_threshold * 100.0) if next_threshold > 0 else 100.0
 	}
+
+# Save/Load support  
+func restore_state(state: Dictionary):
+	if state.has("international_support"):
+		international_support = state.international_support
+	if state.has("diplomatic_missions"):
+		completed_missions_count = state.diplomatic_missions
+	if state.has("global_awareness"):
+		global_awareness = state.global_awareness
+	if state.has("sovereignty_level"):
+		sovereignty_level = state.sovereignty_level
+	if state.has("recognized_by"):
+		recognized_by = state.get("recognized_by", [])

@@ -347,3 +347,18 @@ func calculate_stage_success_chance(path_name: String, game_state: Dictionary) -
 			success_chance += min(excess / 2.0, 25.0)  # Up to 25% bonus per requirement
 	
 	return clamp(success_chance, 0.0, 100.0)
+
+# Save/Load support
+func restore_state(state: Dictionary):
+	if state.has("chosen_path"):
+		current_path = state.chosen_path
+	if state.has("path_progress"):
+		path_progress = state.path_progress
+
+func get_chosen_path() -> String:
+	return current_path if current_path else ""
+
+func get_current_progress() -> float:
+	if current_path and path_progress.has(current_path):
+		return path_progress[current_path]
+	return 0.0
