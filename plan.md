@@ -271,7 +271,7 @@
 
 [x] Build dependency consequences visualization for military assistance choices
 [x] Implement diplomatic interaction system with foreign powers in Stage 3
-[ ] Create narrative-driven historical figure advisor system
+[x] Create narrative-driven historical figure advisor system
 [ ] Implement end game summary screen showing player journey and outcomes
 [ ] Build comprehensive testing for all victory conditions
 [ ] Polish UI/UX consistency across all three game stages
