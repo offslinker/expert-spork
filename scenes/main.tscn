@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/tile_renderer.gd" id="3_renderer"]
 [ext_resource type="Script" uid="uid://ch5icbhh6yg7m" path="res://scripts/culture_system.gd" id="4_jkl012"]
 [ext_resource type="Script" path="res://scripts/cultural_identity.gd" id="4_identity"]
+[ext_resource type="Script" path="res://scripts/dynamic_traits.gd" id="4_dynamic"]
 [ext_resource type="Script" uid="uid://cyj13yx6pphq4" path="res://scripts/development_system.gd" id="5_mno345"]
 [ext_resource type="Script" uid="uid://15imjt7w7gs5" path="res://scripts/data_loader.gd" id="6_pqr678"]
 [ext_resource type="Script" uid="uid://dah1j2i2yuc04" path="res://scripts/great_people_system.gd" id="7_stu901"]
@@ -43,6 +44,9 @@ script = ExtResource("4_jkl012")
 
 [node name="CulturalIdentity" type="Node" parent="."]
 script = ExtResource("4_identity")
+
+[node name="DynamicTraits" type="Node" parent="."]
+script = ExtResource("4_dynamic")
 
 [node name="DevelopmentSystem" type="Node" parent="."]
 script = ExtResource("5_mno345")
