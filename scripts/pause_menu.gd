@@ -15,6 +15,7 @@ signal main_menu_pressed
 
 var is_paused: bool = false
 var audio_manager
+var settings_menu
 
 func _ready():
 	resume_button.pressed.connect(_on_resume_pressed)
@@ -31,9 +32,15 @@ func _ready():
 	await get_tree().process_frame
 	audio_manager = get_node_or_null("../AudioManager")
 
+func set_settings_menu(menu):
+	settings_menu = menu
+
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
-		toggle_pause()
+		if settings_menu and settings_menu.visible:
+			settings_menu.hide()
+		else:
+			toggle_pause()
 
 func toggle_pause():
 	if is_paused:
@@ -83,7 +90,11 @@ func _on_settings_pressed():
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.BUTTON_CLICK)
 	settings_pressed.emit()
-	print("Settings not yet implemented")
+	
+	if settings_menu:
+		settings_menu.show()
+	else:
+		print("Settings not yet implemented")
 
 func _on_main_menu_pressed():
 	if audio_manager:

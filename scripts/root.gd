@@ -49,6 +49,12 @@ func start_game():
 	add_child(game)
 	
 	var pause_menu = game.get_node_or_null("PauseMenu")
+	var settings_menu = game.get_node_or_null("SettingsMenu")
+	
+	if pause_menu and settings_menu:
+		pause_menu.set_settings_menu(settings_menu)
+		settings_menu.setup(localization_manager, audio_manager)
+	
 	if pause_menu:
 		pause_menu.main_menu_pressed.connect(_on_return_to_main_menu)
 	
