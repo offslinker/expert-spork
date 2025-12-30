@@ -266,3 +266,26 @@
 [ ] Implement accessibility features (colorblind mode, text scaling)
 [ ] Create comprehensive playtesting and balance documentation system
 [ ] Build final integration testing and bug fixing phase for MVP release
+
+## MVP Priority Features - Next Sprint (20 Features)
+
+[ ] Implement event state tracking for improved procedural generation
+[ ] Create cultural asset visualization system on game map
+[ ] Build dependency consequences visualization for military assistance choices
+[ ] Implement diplomatic interaction system with foreign powers in Stage 3
+[ ] Create narrative-driven historical figure advisor system
+[ ] Implement end game summary screen showing player journey and outcomes
+[ ] Build comprehensive testing for all victory conditions
+[ ] Polish UI/UX consistency across all three game stages
+[ ] Create guerrilla warfare balancing with meaningful risk-reward choices
+[ ] Implement cascading resource effects with visible gameplay impact
+[ ] Build cultural reclamation mechanics with strategic depth
+[ ] Build AI personality system for different colonizing empires
+[ ] Implement dynamic difficulty scaling based on player performance
+[ ] Create player choice consequence tree visualization
+[ ] Build audio feedback system for critical game events
+[ ] Implement accessibility features (colorblind mode, text scaling)
+[ ] Build Stage 1 symbolic exploration mechanics (being "discovered" rather than discovering)
+[ ] Create Stage 2 cultural flourishing risk mechanics with extermination triggers
+[ ] Implement Great People inspiration mechanics for internal movements
+[ ] Build final integration testing and bug fixing phase for MVP release
