@@ -38,6 +38,7 @@
 [ext_resource type="Script" path="res://scripts/gameplay_balance.gd" id="11_balance"]
 [ext_resource type="Script" path="res://scripts/modding_system.gd" id="11_modding"]
 [ext_resource type="Script" uid="uid://mod_loader_script" path="res://scripts/mod_loader.gd" id="11_mod_loader"]
+[ext_resource type="Script" uid="uid://content_summary_generator_script" path="res://scripts/content_summary_generator.gd" id="11_summary_gen"]
 [ext_resource type="PackedScene" uid="uid://k9l0m1n2o3p4q" path="res://scenes/game_hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" uid="uid://r5s6t7u8v9w0x" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="14_audio"]
@@ -161,6 +162,9 @@ script = ExtResource("11_modding")
 
 [node name="ModLoader" type="Node" parent="."]
 script = ExtResource("11_mod_loader")
+
+[node name="ContentSummaryGenerator" type="Node" parent="."]
+script = ExtResource("11_summary_gen")
 
 [node name="GameHUD" parent="." instance=ExtResource("12_hud")]
 

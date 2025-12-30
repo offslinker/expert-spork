@@ -37,6 +37,7 @@ var resistance_scaling
 var modding_system
 var mod_loader
 var data_loader
+var content_summary_generator
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -80,12 +81,17 @@ func _ready():
 	modding_system = get_node_or_null("../ModdingSystem")
 	mod_loader = get_node_or_null("../ModLoader")
 	data_loader = get_node_or_null("../DataLoader")
+	content_summary_generator = get_node_or_null("../ContentSummaryGenerator")
 	
 	# Setup modding system integration
 	if mod_loader and modding_system and data_loader:
 		mod_loader.setup(modding_system, data_loader)
 		mod_loader.all_mods_loaded.connect(_on_mods_loaded)
 		mod_loader.mod_load_error.connect(_on_mod_load_error)
+	
+	# Setup content summary generator
+	if content_summary_generator and modding_system and data_loader:
+		content_summary_generator.setup(modding_system, data_loader)
 	
 	if tutorial_popup and tutorial_system:
 		tutorial_popup.set_tutorial_system(tutorial_system)
