@@ -86,7 +86,7 @@
 ## Next Priority Features for MVP (20 Features)
 
 [x] Implement narrative event consequence tracking spanning across game stages
-[ ] Create AI behavior system for foreign empire expansion and cultural competition
+[x] Create AI behavior system for foreign empire expansion and cultural competition
 [ ] Build game balance system for resource generation and depletion rates
 [ ] Implement save/load game system with complete state persistence
 [ ] Create settings menu with game options, audio controls, and language switching
@@ -108,7 +108,7 @@
 
 ## New MVP Features (Prioritized - 20 Features)
 
-[ ] Create AI behavior system for foreign empire expansion and cultural competition
+[x] Create AI behavior system for foreign empire expansion and cultural competition
 [ ] Build game balance system for resource generation and depletion rates
 [ ] Implement save/load game system with complete state persistence
 [ ] Create settings menu with game options, audio controls, and language switching
