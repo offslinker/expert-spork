@@ -225,7 +225,7 @@
 
 [x] Build morale stability system with population happiness tracking
 [x] Implement education impact on cultural output and resistance capability
-[ ] Build resistance movement scaling based on suppression and morale
+[x] Build resistance movement scaling based on suppression and morale
 [ ] Create mod loader system for seamless custom content integration
 [ ] Build content summary generator script for all game items including mods
 [ ] Implement event state tracking for improved procedural generation

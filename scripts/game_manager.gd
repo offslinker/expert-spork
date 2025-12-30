@@ -33,6 +33,7 @@ var territorial_integrity
 var international_legitimacy
 var morale_stability
 var education_impact
+var resistance_scaling
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -72,6 +73,7 @@ func _ready():
 	international_legitimacy = get_node_or_null("../InternationalLegitimacy")
 	morale_stability = get_node_or_null("../MoraleStability")
 	education_impact = get_node_or_null("../EducationImpact")
+	resistance_scaling = get_node_or_null("../ResistanceScaling")
 	
 	if tutorial_popup and tutorial_system:
 		tutorial_popup.set_tutorial_system(tutorial_system)
@@ -116,6 +118,14 @@ func _ready():
 		education_impact.resource_manager = resource_manager
 		education_impact.culture_system = culture_system
 		education_impact.development_system = development_system
+	
+	# Connect resistance scaling system
+	if resistance_scaling and resource_manager:
+		resistance_scaling.resource_manager = resource_manager
+		resistance_scaling.suppression_system = suppression_system
+		var resistance_movement_node = get_node_or_null("../ResistanceMovement")
+		if resistance_movement_node:
+			resistance_scaling.resistance_movement = resistance_movement_node
 	
 	# Generate unique playthrough content for replayability
 	_generate_playthrough_content()
@@ -198,6 +208,12 @@ func end_turn():
 	# Process education impact system
 	if education_impact:
 		education_impact.process_turn()
+	
+	# Process resistance scaling system (only in Colonial and Liberation stages)
+	if resistance_scaling and stage_manager:
+		var current_stage = stage_manager.get_current_stage()
+		if current_stage >= 1:  # Colonial or Liberation stage
+			resistance_scaling.process_turn()
 	
 	# Process extermination risk (only in Colonial and Liberation stages)
 	if stage_manager and extermination_risk:
@@ -677,6 +693,10 @@ func serialize_game_state() -> Dictionary:
 	if education_impact:
 		state["education_impact"] = education_impact.get_save_data()
 	
+	# Resistance scaling
+	if resistance_scaling:
+		state["resistance_scaling"] = resistance_scaling.get_save_data()
+	
 	return state
 
 # Deserialize and restore game state from save
@@ -777,6 +797,10 @@ func deserialize_game_state(state: Dictionary) -> bool:
 	# Restore education impact
 	if state.has("education_impact") and education_impact:
 		education_impact.load_save_data(state.education_impact)
+	
+	# Restore resistance scaling
+	if state.has("resistance_scaling") and resistance_scaling:
+		resistance_scaling.load_save_data(state.resistance_scaling)
 	
 	# Update UI
 	if hud:
