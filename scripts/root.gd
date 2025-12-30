@@ -10,10 +10,12 @@ var main_menu
 var game
 var audio_manager
 var localization_manager
+var settings_menu
 
 func _ready():
 	_setup_localization_manager()
 	_setup_audio_manager()
+	_setup_settings_menu()
 	show_main_menu()
 
 func _setup_localization_manager():
@@ -26,6 +28,12 @@ func _setup_audio_manager():
 	await get_tree().process_frame
 	audio_manager.play_music(audio_manager.MusicTrack.MENU)
 
+func _setup_settings_menu():
+	var settings_scene = preload("res://scenes/settings_menu.tscn")
+	settings_menu = settings_scene.instantiate()
+	add_child(settings_menu)
+	settings_menu.setup(localization_manager, audio_manager)
+
 func show_main_menu():
 	if game:
 		game.queue_free()
@@ -34,6 +42,7 @@ func show_main_menu():
 	main_menu = main_menu_scene.instantiate()
 	add_child(main_menu)
 	main_menu.set_audio_manager(audio_manager)
+	main_menu.set_settings_menu(settings_menu)
 	main_menu.start_game_pressed.connect(_on_start_game)
 	main_menu.load_game_pressed.connect(_on_load_game)
 	main_menu.quit_game_pressed.connect(_on_quit_game)
@@ -49,11 +58,11 @@ func start_game():
 	add_child(game)
 	
 	var pause_menu = game.get_node_or_null("PauseMenu")
-	var settings_menu = game.get_node_or_null("SettingsMenu")
+	var game_settings_menu = game.get_node_or_null("SettingsMenu")
 	
-	if pause_menu and settings_menu:
-		pause_menu.set_settings_menu(settings_menu)
-		settings_menu.setup(localization_manager, audio_manager)
+	if pause_menu and game_settings_menu:
+		pause_menu.set_settings_menu(game_settings_menu)
+		game_settings_menu.setup(localization_manager, audio_manager)
 	
 	if pause_menu:
 		pause_menu.main_menu_pressed.connect(_on_return_to_main_menu)
