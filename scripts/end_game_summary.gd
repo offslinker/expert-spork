@@ -20,6 +20,7 @@ var great_people_list: Array = []
 var preserved_traits: Array = []
 var territory_data: Dictionary = {}
 var score_breakdown: Dictionary = {}
+var ui_theme_manager
 
 # UI Elements (to be set in scene)
 @onready var title_label = $Panel/VBoxContainer/TitleLabel if has_node("Panel/VBoxContainer/TitleLabel") else null
@@ -32,6 +33,15 @@ var score_breakdown: Dictionary = {}
 func _ready():
 	visible = false
 	is_displayed = false
+	
+	# Get theme manager
+	await get_tree().process_frame
+	ui_theme_manager = get_node_or_null("../UIThemeManager")
+	
+	# Apply theme to panels and buttons
+	if ui_theme_manager:
+		_apply_theme()
+	
 	print("End Game Summary Screen initialized")
 
 func display_summary(data: Dictionary):
@@ -286,3 +296,29 @@ func _on_main_menu_button_pressed():
 
 func _on_close_button_pressed():
 	hide_summary()
+
+func _apply_theme():
+	"""Apply theme to end game summary UI"""
+	if not ui_theme_manager:
+		return
+	
+	var colors = ui_theme_manager.get_stage_colors(ui_theme_manager.current_stage)
+	
+	# Apply theme to title
+	if title_label:
+		ui_theme_manager.apply_label_font_size(title_label, "title")
+		title_label.add_theme_color_override("font_color", colors.accent)
+	
+	# Apply theme to score label
+	if score_label:
+		ui_theme_manager.apply_label_font_size(score_label, "heading")
+		title_label.add_theme_color_override("font_color", colors.text)
+	
+	# Apply theme to narrative
+	if narrative_label:
+		narrative_label.add_theme_color_override("font_color", colors.text)
+	
+	# Apply theme to buttons (will be set when scene loads)
+	var panel = get_node_or_null("Panel")
+	if panel and ui_theme_manager:
+		ui_theme_manager.apply_panel_style(panel, "dialog")

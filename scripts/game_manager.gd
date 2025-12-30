@@ -42,6 +42,7 @@ var event_state_tracker
 var cultural_asset_visualization
 var end_game_summary
 var narrative_consequence
+var ui_theme_manager
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -90,6 +91,12 @@ func _ready():
 	cultural_asset_visualization = get_node_or_null("../Map/CulturalAssetVisualization")
 	end_game_summary = get_node_or_null("../EndGameSummary")
 	narrative_consequence = get_node_or_null("../NarrativeConsequence")
+	ui_theme_manager = get_node_or_null("../UIThemeManager")
+	
+	# Setup UI theme manager
+	if ui_theme_manager and stage_manager:
+		ui_theme_manager.set_current_stage(stage_manager.current_stage)
+		stage_manager.stage_changed.connect(_on_stage_changed_theme)
 	
 	# Setup modding system integration
 	if mod_loader and modding_system and data_loader:
@@ -1085,5 +1092,12 @@ func _on_main_menu_requested():
 	"""Handle main menu request from end game summary"""
 	print("Returning to main menu...")
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+func _on_stage_changed_theme(new_stage: int):
+	"""Handle stage change for theme updates"""
+	if ui_theme_manager:
+		ui_theme_manager.set_current_stage(new_stage)
+		print("UI theme updated for stage %d" % new_stage)
+
 
 

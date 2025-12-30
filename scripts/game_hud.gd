@@ -15,6 +15,7 @@ var great_people_emergence
 var cultural_identity
 var game_manager
 var action_menu
+var ui_theme_manager
 
 func _ready():
 	update_turn(1)
@@ -30,6 +31,12 @@ func _ready():
 	cultural_identity = get_node_or_null("../CulturalIdentity")
 	game_manager = get_node_or_null("../GameManager")
 	action_menu = get_node_or_null("../ActionMenu")
+	ui_theme_manager = get_node_or_null("../UIThemeManager")
+	
+	# Connect to theme manager
+	if ui_theme_manager:
+		ui_theme_manager.theme_changed.connect(_on_theme_changed)
+		_apply_current_theme()
 	
 	if great_people_emergence:
 		great_people_emergence.person_emerged.connect(_on_person_emerged)
@@ -53,13 +60,18 @@ func update_identity(strength_percent: int, secret_practices: int):
 	identity_label.text = "Strength: %d%%" % strength_percent
 	secret_practices_label.text = "Secret Practices: %d" % secret_practices
 	
-	# Color code based on strength
-	if strength_percent >= 80:
-		identity_label.add_theme_color_override("font_color", Color.GREEN)
-	elif strength_percent >= 50:
-		identity_label.add_theme_color_override("font_color", Color.YELLOW)
+	# Color code based on strength using theme manager
+	if ui_theme_manager:
+		var color = ui_theme_manager.get_color_for_value(strength_percent)
+		identity_label.add_theme_color_override("font_color", color)
 	else:
-		identity_label.add_theme_color_override("font_color", Color.RED)
+		# Fallback to manual colors
+		if strength_percent >= 80:
+			identity_label.add_theme_color_override("font_color", Color.GREEN)
+		elif strength_percent >= 50:
+			identity_label.add_theme_color_override("font_color", Color.YELLOW)
+		else:
+			identity_label.add_theme_color_override("font_color", Color.RED)
 
 func update_objectives(text: String):
 	objectives_label.text = text
@@ -152,3 +164,45 @@ func _input(event):
 func _on_end_turn_pressed():
 	if game_manager and not game_manager.is_processing_turn:
 		game_manager.end_turn()
+
+func _on_theme_changed(stage: int):
+	"""Handle theme change when stage transitions"""
+	_apply_current_theme()
+	print("HUD theme updated for stage %d" % stage)
+
+func _apply_current_theme():
+	"""Apply current theme to HUD elements"""
+	if not ui_theme_manager:
+		return
+	
+	var colors = ui_theme_manager.get_stage_colors(ui_theme_manager.current_stage)
+	
+	# Apply colors to resource labels
+	if food_label:
+		var food_color = ui_theme_manager.get_resource_color("food")
+		food_label.add_theme_color_override("font_color", food_color)
+	
+	if morale_label:
+		var morale_color = ui_theme_manager.get_resource_color("morale")
+		morale_label.add_theme_color_override("font_color", morale_color)
+	
+	if education_label:
+		var education_color = ui_theme_manager.get_resource_color("education")
+		education_label.add_theme_color_override("font_color", education_color)
+	
+	if identity_label:
+		var identity_color = ui_theme_manager.get_resource_color("identity")
+		identity_label.add_theme_color_override("font_color", identity_color)
+	
+	# Apply theme to turn label
+	if turn_label:
+		turn_label.add_theme_color_override("font_color", colors.text)
+		ui_theme_manager.apply_label_font_size(turn_label, "heading")
+	
+	# Apply theme to objectives label
+	if objectives_label:
+		objectives_label.add_theme_color_override("font_color", colors.text)
+	
+	# Apply theme to end turn button
+	if end_turn_button:
+		ui_theme_manager.apply_button_style(end_turn_button, "primary")
