@@ -1,0 +1,393 @@
+{
+  "cultural_competition_events": [
+    {
+      "id": "first_reclamation",
+      "title": "Reclaiming What Was Taken",
+      "description": "In a neighborhood once dominated by colonial culture, traditional music echoes again. Elders teach children forgotten dances. The cultural tide is turning, one community at a time.",
+      "stage": 2,
+      "trigger_conditions": {
+        "indigenous_influence": 40,
+        "cultural_preservation": 50
+      },
+      "choices": [
+        {
+          "text": "Expand reclamation efforts",
+          "effects": {"indigenous_influence": 15, "resources": -30, "morale": 20}
+        },
+        {
+          "text": "Consolidate current gains",
+          "effects": {"indigenous_influence": 5, "stability": 10}
+        }
+      ]
+    },
+    {
+      "id": "cultural_clash",
+      "title": "The Contested Square",
+      "description": "A public square becomes the battleground of cultures. One day, colonial propaganda plays from loudspeakers. The next, traditional musicians defiantly perform. Neither side backs down.",
+      "stage": 2,
+      "trigger_type": "cultural_clash",
+      "choices": [
+        {
+          "text": "Organize larger cultural presence",
+          "effects": {"indigenous_influence": 20, "colonial_influence": -10, "risk": 30}
+        },
+        {
+          "text": "Use subtle infiltration",
+          "effects": {"indigenous_influence": 10, "risk": 10}
+        },
+        {
+          "text": "Appeal to international media",
+          "effects": {"international_support": 15, "diplomatic_power": 10}
+        }
+      ]
+    },
+    {
+      "id": "school_culture_war",
+      "title": "Battle for Young Minds",
+      "description": "Schools teach colonial history and culture by day. But after hours, community elders run secret classes, teaching true history and traditional ways. The future hangs in the balance.",
+      "stage": 2,
+      "trigger_conditions": {
+        "educational_programs_active": true
+      },
+      "consequences": [
+        {
+          "text": "Youth cultural identity strengthens",
+          "type": "positive"
+        },
+        {
+          "text": "Generational continuity secured",
+          "type": "positive"
+        },
+        {
+          "text": "Risk of discovery and severe punishment",
+          "type": "risk"
+        }
+      ]
+    },
+    {
+      "id": "media_propaganda_battle",
+      "title": "Narrative War",
+      "description": "Colonial media depicts your culture as primitive, backward, dying. Your counter-media shows its beauty, sophistication, vitality. Each side fights for hearts and minds through screens and speakers.",
+      "stage": 2,
+      "trigger_conditions": {
+        "media_campaigns_active": true
+      },
+      "choices": [
+        {
+          "text": "Aggressive counter-propaganda",
+          "effects": {"indigenous_influence": 25, "colonial_influence": -15, "political_capital": -40}
+        },
+        {
+          "text": "Focus on authenticity",
+          "effects": {"indigenous_influence": 18, "international_recognition": 15}
+        },
+        {
+          "text": "Grassroots word-of-mouth",
+          "effects": {"indigenous_influence": 12, "community_cohesion": 20, "cost": -5}
+        }
+      ]
+    },
+    {
+      "id": "festival_triumph",
+      "title": "Cultural Festival Victory",
+      "description": "Despite colonial disapproval, your traditional festival draws massive crowds. Even some colonizers attend, fascinated. For one day, indigenous culture dominates completely.",
+      "stage": 2,
+      "trigger_type": "reclamation_success",
+      "method": "cultural_festivals",
+      "consequences": [
+        {
+          "text": "Major boost to indigenous influence",
+          "type": "positive"
+        },
+        {
+          "text": "Public confidence in culture restored",
+          "type": "positive"
+        },
+        {
+          "text": "Colonial authorities alarmed",
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "language_resurgence",
+      "title": "The Tongue Reclaimed",
+      "description": "The indigenous language, once nearly extinct, is spoken openly again. Young people use it proudly. Street signs appear in both languages. The colonizers realize they're losing linguistic control.",
+      "stage": 2,
+      "trigger_type": "reclamation_success",
+      "method": "language_revival",
+      "consequences": [
+        {
+          "text": "Linguistic sovereignty reclaimed",
+          "type": "positive"
+        },
+        {
+          "text": "Cultural identity dramatically strengthened",
+          "type": "positive"
+        },
+        {
+          "text": "Communication independence achieved",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "institution_established",
+      "title": "Permanent Cultural Stronghold",
+      "description": "A cultural center opens - museum, library, performance space combined. It's a fortress of indigenous culture in colonial-dominated territory. Symbolic and practical power.",
+      "stage": 2,
+      "trigger_type": "reclamation_success",
+      "method": "cultural_institutions",
+      "consequences": [
+        {
+          "text": "Permanent cultural infrastructure established",
+          "type": "positive"
+        },
+        {
+          "text": "Indigenous influence becomes institutionalized",
+          "type": "positive"
+        },
+        {
+          "text": "Cultural preservation secured long-term",
+          "type": "positive"
+        }
+      ]
+    },
+    {
+      "id": "colonizer_assimilation_push",
+      "title": "Forced Assimilation Campaign",
+      "description": "The colonizer launches aggressive assimilation programs. Incentives for adopting colonial culture. Penalties for traditional practices. It's a systematic attempt to erase your identity.",
+      "stage": 2,
+      "trigger_type": "colonizer_tactic",
+      "tactic": "Cultural Assimilation Programs",
+      "choices": [
+        {
+          "text": "Resist openly",
+          "effects": {"indigenous_influence": 15, "morale": 20, "suppression": 20}
+        },
+        {
+          "text": "Go underground",
+          "effects": {"indigenous_influence": 5, "risk": -20, "visibility": -30}
+        },
+        {
+          "text": "Launch counter-campaign",
+          "effects": {"indigenous_influence": 25, "resources": -50, "political_capital": -30}
+        }
+      ]
+    },
+    {
+      "id": "cultural_appropriation",
+      "title": "They Steal What They Cannot Destroy",
+      "description": "The colonizers begin appropriating indigenous culture - selling 'exotic' traditional items, performing bastardized versions of ceremonies. It's theft masked as appreciation.",
+      "stage": 2,
+      "trigger_type": "colonizer_tactic",
+      "tactic": "Cultural Appropriation",
+      "choices": [
+        {
+          "text": "Publicly condemn appropriation",
+          "effects": {"international_support": 20, "indigenous_influence": 10, "colonial_influence": -5}
+        },
+        {
+          "text": "Educate about authentic culture",
+          "effects": {"indigenous_influence": 15, "awareness": 25}
+        },
+        {
+          "text": "Legal action",
+          "effects": {"political_capital": -40, "indigenous_influence": 20},
+          "success_chance": 0.4
+        }
+      ]
+    },
+    {
+      "id": "youth_cultural_choice",
+      "title": "The Next Generation Chooses",
+      "description": "Young people face a choice: embrace colonial culture for economic opportunity, or maintain indigenous identity despite hardship. Their decision will shape the future.",
+      "stage": 2,
+      "trigger_conditions": {
+        "cultural_clash": true,
+        "youth_population": 30
+      },
+      "choices": [
+        {
+          "text": "Provide cultural pride and opportunity",
+          "effects": {"resources": -40, "indigenous_influence": 30, "youth_engagement": 40}
+        },
+        {
+          "text": "Let them choose freely",
+          "effects": {"indigenous_influence": -10, "authenticity": 20}
+        },
+        {
+          "text": "Create economic incentives for culture",
+          "effects": {"resources": -50, "indigenous_influence": 35, "economic_model": "cultural_economy"}
+        }
+      ]
+    },
+    {
+      "id": "mixed_heritage_dilemma",
+      "title": "Children of Two Worlds",
+      "description": "People of mixed heritage navigate both cultures. Some become bridges, others feel torn. How you embrace them could tip the cultural balance either way.",
+      "stage": 2,
+      "trigger_conditions": {
+        "hybrid_territories": 1
+      },
+      "choices": [
+        {
+          "text": "Welcome hybrid identities",
+          "effects": {"indigenous_influence": 15, "inclusivity": 25, "colonial_influence": -5}
+        },
+        {
+          "text": "Emphasize indigenous identity",
+          "effects": {"indigenous_influence": 25, "purity_pressure": 15}
+        },
+        {
+          "text": "Build inclusive indigenous culture",
+          "effects": {"indigenous_influence": 30, "resources": -30, "modern_tradition_synthesis": 20}
+        }
+      ]
+    },
+    {
+      "id": "cultural_tourism_weapon",
+      "title": "Tourists as Witnesses",
+      "description": "Foreign tourists seek 'authentic' indigenous culture. You can use them - showing cultural vitality, gaining allies, and generating revenue - or reject exploitation of culture as spectacle.",
+      "stage": 2,
+      "trigger_conditions": {
+        "international_recognition": 40,
+        "indigenous_influence": 50
+      },
+      "choices": [
+        {
+          "text": "Embrace cultural tourism strategically",
+          "effects": {"indigenous_influence": 20, "resources": 40, "international_support": 15, "authenticity": -10}
+        },
+        {
+          "text": "Reject commodification",
+          "effects": {"indigenous_influence": 10, "authenticity": 30, "resources": -20}
+        },
+        {
+          "text": "Community-controlled tourism",
+          "effects": {"indigenous_influence": 25, "resources": 30, "community_empowerment": 20}
+        }
+      ]
+    },
+    {
+      "id": "digital_cultural_warfare",
+      "title": "Online Battleground",
+      "description": "The cultural war moves online. Social media becomes the new battlefield. Viral indigenous content competes with colonial propaganda. The algorithm doesn't care about truth, only engagement.",
+      "stage": 2,
+      "trigger_conditions": {
+        "technology_level": 3,
+        "media_campaigns_active": true
+      },
+      "choices": [
+        {
+          "text": "Master digital warfare",
+          "effects": {"indigenous_influence": 30, "international_attention": 25, "resources": -35}
+        },
+        {
+          "text": "Focus on authentic content",
+          "effects": {"indigenous_influence": 20, "authenticity": 25, "slower_spread": true}
+        },
+        {
+          "text": "Grassroots digital movement",
+          "effects": {"indigenous_influence": 25, "youth_engagement": 30, "organic_growth": true}
+        }
+      ]
+    },
+    {
+      "id": "tipping_point",
+      "title": "The Cultural Tipping Point",
+      "description": "In a key contested territory, indigenous culture reaches critical mass. Suddenly, it's cool to speak the language, wear traditional clothing, celebrate indigenous identity. The colonizers feel it slipping away.",
+      "stage": 2,
+      "trigger_conditions": {
+        "indigenous_influence_territory": 70,
+        "territory_contested": true
+      },
+      "consequences": [
+        {
+          "text": "Territory culturally reclaimed",
+          "type": "positive"
+        },
+        {
+          "text": "Momentum shifts decisively",
+          "type": "positive"
+        },
+        {
+          "text": "Colonizer may respond aggressively",
+          "type": "risk"
+        }
+      ]
+    },
+    {
+      "id": "cultural_victory_imminent",
+      "title": "Cultural Dominance Achieved",
+      "description": "Across territories, indigenous culture is ascendant. Colonial culture exists but is clearly secondary. The people have chosen. Even without political independence yet, cultural liberation is real.",
+      "stage": 2,
+      "trigger_conditions": {
+        "indigenous_territories": 15,
+        "global_indigenous_influence": 75
+      },
+      "consequences": [
+        {
+          "text": "Cultural victory essentially achieved",
+          "type": "positive"
+        },
+        {
+          "text": "Political independence now easier",
+          "type": "positive"
+        },
+        {
+          "text": "Identity secured for generations",
+          "type": "positive"
+        }
+      ]
+    }
+  ],
+  
+  "dominance_mechanics": {
+    "territory_types": {
+      "indigenous_dominant": {
+        "threshold": 70,
+        "description": "Indigenous culture clearly dominant",
+        "effects": ["High morale", "Strong identity", "Cultural security"],
+        "visual": "Traditional colors and symbols prominent"
+      },
+      "contested": {
+        "threshold_range": [30, 70],
+        "description": "Active cultural competition",
+        "effects": ["Cultural tension", "Identity uncertainty", "Dynamic change"],
+        "visual": "Mixed symbols, competing narratives"
+      },
+      "colonial_dominant": {
+        "threshold": 30,
+        "description": "Colonial culture clearly dominant",
+        "effects": ["Low morale", "Identity erosion", "Assimilation pressure"],
+        "visual": "Colonial symbols and language prominent"
+      }
+    },
+    
+    "reclamation_factors": {
+      "community_engagement": "How actively community participates in cultural activities",
+      "resource_investment": "Financial and material resources devoted to culture",
+      "education_strength": "Quality and reach of cultural education",
+      "international_support": "External validation and protection",
+      "generational_transmission": "Success in passing culture to young people",
+      "institutional_power": "Cultural institutions and infrastructure"
+    },
+    
+    "colonial_advantages": {
+      "state_power": "Official backing and resources",
+      "economic_incentives": "Material rewards for assimilation",
+      "education_system": "Control of formal education",
+      "media_dominance": "Control of mass media",
+      "legal_framework": "Laws favoring colonial culture"
+    },
+    
+    "indigenous_advantages": {
+      "authenticity": "Genuine connection to land and history",
+      "community_bonds": "Strong social networks",
+      "moral_authority": "Justice of the cause",
+      "international_sympathy": "Global support for indigenous rights",
+      "resilience": "Centuries of survival and adaptation"
+    }
+  }
+}
