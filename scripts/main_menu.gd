@@ -23,6 +23,12 @@ func _ready():
 	load_button.mouse_entered.connect(_on_button_hover)
 	settings_button.mouse_entered.connect(_on_button_hover)
 	quit_button.mouse_entered.connect(_on_button_hover)
+	
+	# Add tooltips
+	start_button.tooltip_text = "Begin a new game from the Genesis stage"
+	load_button.tooltip_text = "Load a previously saved game"
+	settings_button.tooltip_text = "Adjust game settings and preferences"
+	quit_button.tooltip_text = "Exit the game"
 
 func set_audio_manager(manager):
 	audio_manager = manager

@@ -25,6 +25,7 @@ func _ready():
 	
 	if end_turn_button:
 		end_turn_button.pressed.connect(_on_end_turn_pressed)
+		end_turn_button.tooltip_text = "End the current turn and process all turn-based effects."
 	
 	await get_tree().process_frame
 	great_people_emergence = get_node_or_null("../GreatPeopleEmergence")
@@ -50,15 +51,25 @@ func _ready():
 
 func update_turn(turn: int):
 	turn_label.text = "Turn: %d" % turn
+	turn_label.tooltip_text = "Current game turn. Stages change at specific turns."
 
 func update_resources(food: int, morale: int, education: int):
 	food_label.text = "Food: %d" % food
 	morale_label.text = "Morale: %d" % morale
 	education_label.text = "Education: %d" % education
+	
+	# Add tooltips
+	food_label.tooltip_text = "Food resources sustain your population. Low food causes morale to drop."
+	morale_label.tooltip_text = "Population morale. Affects productivity and resistance effectiveness."
+	education_label.tooltip_text = "Education level. Increases cultural output and resistance capability."
 
 func update_identity(strength_percent: int, secret_practices: int):
 	identity_label.text = "Strength: %d%%" % strength_percent
 	secret_practices_label.text = "Secret Practices: %d" % secret_practices
+	
+	# Add tooltips
+	identity_label.tooltip_text = "Cultural identity strength. Represents preservation of traditions and values."
+	secret_practices_label.tooltip_text = "Hidden cultural practices maintained despite suppression."
 	
 	# Color code based on strength using theme manager
 	if ui_theme_manager:
@@ -120,6 +131,17 @@ func _refresh_action_menu():
 		button.custom_minimum_size = Vector2(200, 40)
 		button.pressed.connect(_on_action_button_pressed.bind(action.id))
 		button.mouse_entered.connect(_on_action_button_hover.bind(action))
+		
+		# Add tooltip
+		var tooltip = action.description
+		if action.has("costs"):
+			tooltip += "\n\nCosts: "
+			var cost_parts = []
+			for resource in action.costs:
+				cost_parts.append("%s: %d" % [resource.capitalize(), action.costs[resource]])
+			tooltip += ", ".join(cost_parts)
+		button.tooltip_text = tooltip
+		
 		action_menu_container.add_child(button)
 
 func _on_action_button_pressed(action_id: String):

@@ -28,6 +28,13 @@ func _ready():
 	for button in [resume_button, save_button, load_button, settings_button, main_menu_button]:
 		button.mouse_entered.connect(_on_button_hover)
 	
+	# Add tooltips
+	resume_button.tooltip_text = "Resume the game"
+	save_button.tooltip_text = "Save your current progress as 'quicksave'"
+	load_button.tooltip_text = "Load the 'quicksave' game"
+	settings_button.tooltip_text = "Open settings menu"
+	main_menu_button.tooltip_text = "Return to main menu (progress will be lost if not saved)"
+	
 	hide_menu()
 	
 	await get_tree().process_frame

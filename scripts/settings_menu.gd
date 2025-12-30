@@ -25,6 +25,19 @@ func _ready():
 	cancel_button.pressed.connect(_on_cancel_pressed)
 	language_option.item_selected.connect(_on_language_selected)
 	text_scale_slider.value_changed.connect(_on_text_scale_changed)
+	
+	# Add tooltips
+	language_option.tooltip_text = "Select the game language"
+	sfx_volume_slider.tooltip_text = "Adjust sound effects volume"
+	music_volume_slider.tooltip_text = "Adjust music volume"
+	sfx_enabled_check.tooltip_text = "Enable or disable sound effects"
+	music_enabled_check.tooltip_text = "Enable or disable background music"
+	colorblind_option.tooltip_text = "Select colorblind mode for better visual accessibility"
+	text_scale_slider.tooltip_text = "Adjust text size for better readability"
+	high_contrast_check.tooltip_text = "Enable high contrast mode for better visibility"
+	screen_reader_check.tooltip_text = "Enable screen reader support (experimental)"
+	apply_button.tooltip_text = "Save and apply settings"
+	cancel_button.tooltip_text = "Discard changes and close settings"
 
 func setup(loc_manager, aud_manager, access_manager = null):
 	localization_manager = loc_manager
