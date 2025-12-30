@@ -114,8 +114,9 @@ func test_happiness_from_territory_control():
 	var pos1 = Vector2i(0, 0)
 	var pos2 = Vector2i(1, 0)
 	
-	territory_control.claim_territory(pos1, "player")
-	territory_control.claim_territory(pos2, "player")
+	# Make territories player-controlled by setting native loyalty high
+	territory_control.update_loyalty(pos1, 100.0, 0.0)
+	territory_control.update_loyalty(pos2, 100.0, 0.0)
 	
 	territory_control.update_happiness(pos1, 5.0)  # 80% happiness
 	territory_control.update_happiness(pos2, -30.0)  # 45% happiness

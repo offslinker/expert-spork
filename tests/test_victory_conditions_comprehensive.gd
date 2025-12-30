@@ -362,7 +362,7 @@ func test_defeat_cultural_extinction():
 	}
 	
 	# This should trigger defeat
-	victory_system.check_defeat_conditions(game_state)
+	victory_system.check_defeat_condition(game_state)
 	
 	# Verify defeat signal emitted
 	assert_signal_emitted(victory_system, "defeat_triggered", "Should trigger cultural extinction defeat")
@@ -375,7 +375,7 @@ func test_defeat_population_collapse():
 		"cultural_preservation": 40
 	}
 	
-	victory_system.check_defeat_conditions(game_state)
+	victory_system.check_defeat_condition(game_state)
 	assert_signal_emitted(victory_system, "defeat_triggered", "Should trigger population collapse defeat")
 
 func test_no_defeat_with_moderate_stats():
@@ -387,7 +387,7 @@ func test_no_defeat_with_moderate_stats():
 		"language_preservation": 45
 	}
 	
-	victory_system.check_defeat_conditions(game_state)
+	victory_system.check_defeat_condition(game_state)
 	assert_signal_not_emitted(victory_system, "defeat_triggered", "Should not trigger defeat with moderate stats")
 
 # ========== EDGE CASES ==========

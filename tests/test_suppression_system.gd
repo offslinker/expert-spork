@@ -14,6 +14,9 @@ func before_each():
 	
 	mock_resource_manager = load("res://scripts/resource_manager.gd").new()
 	add_child_autofree(mock_resource_manager)
+	
+	# Wait for nodes to be ready
+	await get_tree().process_frame
 
 func test_initial_state():
 	assert_eq(suppression_system.get_suppression_level(), 0.0, "Should start with no suppression")

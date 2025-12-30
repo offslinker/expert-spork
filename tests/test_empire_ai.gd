@@ -7,10 +7,12 @@ func before_each():
 	empire_ai = load("res://scripts/empire_ai.gd").new()
 	add_child_autofree(empire_ai)
 	
-	# Create a mock map
-	mock_map = Node.new()
-	mock_map.set_script(load("res://scripts/map.gd"))
+	# Create a proper map instance
+	mock_map = load("res://scripts/map.gd").new()
 	add_child_autofree(mock_map)
+	
+	# Wait for map to be ready before generating
+	await get_tree().process_frame
 	mock_map.generate_map(12345)
 
 func test_create_empire():

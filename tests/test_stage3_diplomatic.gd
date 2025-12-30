@@ -10,11 +10,9 @@ func before_each():
 	stage3_diplomatic = load("res://scripts/stage3_diplomatic.gd").new()
 	add_child_autofree(stage3_diplomatic)
 	
-	# Create mock diplomatic system
-	diplomatic_system = Node.new()
+	# Create mock diplomatic system with proper methods
+	diplomatic_system = load("res://tests/mock_diplomatic_system.gd").new()
 	diplomatic_system.name = "DiplomaticSystem"
-	diplomatic_system.international_support = 50.0
-	diplomatic_system.diplomatic_capital = 50.0
 	stage3_diplomatic.add_child(diplomatic_system)
 	
 	stage3_diplomatic.diplomatic_system = diplomatic_system

@@ -8,7 +8,7 @@ func before_each():
 
 func test_theme_initialization():
 	assert_not_null(ui_theme_manager, "UI theme manager should be created")
-	assert_true(ui_theme_manager.has_method("get_theme"), "Should have get_theme method")
+	assert_true(ui_theme_manager.has_method("get_current_theme"), "Should have get_current_theme method")
 
 func test_stage_color_schemes():
 	var stage1_colors = ui_theme_manager.get_stage_colors(0)  # Genesis
