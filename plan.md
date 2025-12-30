@@ -71,7 +71,7 @@
 [x] Create cultural dominance competition system between player and colonizer
 [x] Build great people stealing/protection mechanics
 [x] Implement population conversion and reconversion systems
-[ ] Build procedural event generation based on current game state
+[x] Build procedural event generation based on current game state
 [ ] Implement dynamic cultural trait emergence during gameplay
 [ ] Create subset randomization system for high replayability
 [ ] Create hidden empire map with border visualization and relations tracking
