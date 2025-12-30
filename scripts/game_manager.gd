@@ -23,6 +23,8 @@ var population_conversion
 var suppression_system
 var diplomatic_system
 var dependency_system
+var extermination_risk
+var flourishing_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -52,6 +54,8 @@ func _ready():
 	suppression_system = get_node_or_null("../SuppressionSystem")
 	diplomatic_system = get_node_or_null("../DiplomaticSystem")
 	dependency_system = get_node_or_null("../DependencySystem")
+	extermination_risk = get_node_or_null("../ExterminationRisk")
+	flourishing_system = get_node_or_null("../FlourishingSystem")
 	
 	if hud:
 		turn_started.connect(_on_turn_started)
@@ -63,6 +67,14 @@ func _ready():
 	if resource_cascading and resource_manager:
 		resource_cascading.resource_manager = resource_manager
 		resource_cascading.critical_resource_detected.connect(_on_critical_resource_detected)
+	
+	# Connect extermination risk system
+	if extermination_risk:
+		extermination_risk.flourishing_system = flourishing_system
+		extermination_risk.suppression_system = suppression_system
+		extermination_risk.resource_manager = resource_manager
+		extermination_risk.critical_risk_detected.connect(_on_extermination_risk_critical)
+		extermination_risk.extermination_attempt_imminent.connect(_on_extermination_imminent)
 	
 	if victory_system:
 		victory_system.victory_achieved.connect(_on_victory_achieved)
@@ -137,6 +149,18 @@ func end_turn():
 	# Apply cascading effects (food → morale → education → resistance)
 	if resource_cascading:
 		resource_cascading.apply_cascading_effects()
+	
+	# Process extermination risk (only in Colonial and Liberation stages)
+	if stage_manager and extermination_risk:
+		var current_stage = stage_manager.get_current_stage()
+		if current_stage >= 1:  # Colonial or Liberation stage
+			var game_state = _get_game_state()
+			extermination_risk.process_turn(game_state)
+			
+			# Check for triggered suppressions
+			var triggers = extermination_risk.check_risk_thresholds(game_state)
+			if triggers.size() > 0:
+				_apply_extermination_triggers(triggers)
 	
 	# Check for defeat conditions
 	if victory_system:
@@ -374,3 +398,64 @@ func _on_critical_resource_detected(resource_type: String, value: float):
 	
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+
+# Handle critical extermination risk
+func _on_extermination_risk_critical(risk_level: float, trigger_type: String):
+	if hud:
+		var message = "DANGER: Colonial authorities are preparing %s!\nRisk Level: %.0f%%" % [
+			trigger_type.replace("_", " ").capitalize(),
+			risk_level
+		]
+		hud.show_notification(message)
+	
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+
+# Handle imminent extermination
+func _on_extermination_imminent(severity: String):
+	if hud:
+		var message = "CRITICAL: Extermination forces are mobilizing!\nTake immediate action to reduce cultural visibility!"
+		hud.show_notification(message)
+	
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+
+# Apply effects from extermination triggers
+func _apply_extermination_triggers(triggers: Array):
+	if triggers.is_empty():
+		return
+	
+	# Apply the most severe trigger
+	var worst_trigger = triggers[-1]  # Triggers are ordered by threshold
+	
+	print("Extermination trigger activated: %s (%s)" % [
+		worst_trigger.type,
+		worst_trigger.severity
+	])
+	
+	# Apply resource effects
+	if resource_manager and worst_trigger.has("effects"):
+		for effect_type in worst_trigger.effects.keys():
+			if effect_type in ["morale", "education", "food", "resistance"]:
+				resource_manager.add_resource(effect_type, worst_trigger.effects[effect_type])
+	
+	# Apply cultural preservation impact
+	if cultural_identity and worst_trigger.effects.has("cultural_preservation"):
+		var impact = worst_trigger.effects.cultural_preservation
+		# Cultural identity system would handle this
+		print("Cultural preservation impact: ", impact)
+	
+	# Apply population impact
+	if population_conversion and worst_trigger.has("population_impact"):
+		var casualties = worst_trigger.population_impact
+		if casualties > 0:
+			# Population conversion system could track casualties/losses
+			print("Population casualties: ", casualties)
+	
+	# Show notification
+	if hud:
+		var message = "Colonial Response: %s\n%s" % [
+			worst_trigger.type.replace("_", " ").capitalize(),
+			worst_trigger.description
+		]
+		hud.show_notification(message)
