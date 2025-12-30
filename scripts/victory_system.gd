@@ -50,6 +50,20 @@ const VICTORY_TYPES = {
 		"score_weight": 1.3,
 		"flavor_text": "The world now knows your story. Through diplomacy and perseverance, you earned a place among sovereign nations."
 	},
+	"diplomatic_autonomy": {
+		"name": "Diplomatic Autonomy",
+		"description": "Your people achieved sovereignty through international legitimacy and diplomatic excellence",
+		"requirements": {
+			"international_legitimacy": 70,
+			"sovereignty_level": 60,
+			"international_support": 75,
+			"global_awareness": 65,
+			"diplomatic_missions": 5,
+			"recognition_count": 3
+		},
+		"score_weight": 1.4,
+		"flavor_text": "Through skillful diplomacy and building international legitimacy, your nation achieved true autonomy and respect on the world stage."
+	},
 	"complete_liberation": {
 		"name": "Complete Liberation",
 		"description": "Full independence with cultural integrity and international standing",
@@ -86,13 +100,14 @@ const DEFEAT_CONDITIONS = {
 
 # Scoring categories
 const SCORE_CATEGORIES = {
-	"cultural_preservation": {"weight": 20, "max": 100},
-	"population_survival": {"weight": 15, "max": 100},
-	"territorial_integrity": {"weight": 15, "max": 100},
-	"education_level": {"weight": 15, "max": 100},
-	"international_support": {"weight": 15, "max": 100},
-	"independence_status": {"weight": 12, "max": 100},
-	"resistance_effectiveness": {"weight": 8, "max": 100}
+	"cultural_preservation": {"weight": 18, "max": 100},
+	"population_survival": {"weight": 13, "max": 100},
+	"territorial_integrity": {"weight": 13, "max": 100},
+	"international_legitimacy": {"weight": 14, "max": 100},
+	"education_level": {"weight": 13, "max": 100},
+	"international_support": {"weight": 13, "max": 100},
+	"independence_status": {"weight": 10, "max": 100},
+	"resistance_effectiveness": {"weight": 6, "max": 100}
 }
 
 var achieved_victories = []

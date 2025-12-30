@@ -30,6 +30,7 @@ var save_system
 var tutorial_system
 var tutorial_popup
 var territorial_integrity
+var international_legitimacy
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -66,6 +67,7 @@ func _ready():
 	tutorial_system = get_node_or_null("../TutorialSystem")
 	tutorial_popup = get_node_or_null("../TutorialPopup")
 	territorial_integrity = get_node_or_null("../TerritorialIntegrity")
+	international_legitimacy = get_node_or_null("../InternationalLegitimacy")
 	
 	if tutorial_popup and tutorial_system:
 		tutorial_popup.set_tutorial_system(tutorial_system)
@@ -346,6 +348,14 @@ func _get_game_state() -> Dictionary:
 	else:
 		state["territorial_integrity"] = 100.0
 	
+	# International legitimacy data
+	if international_legitimacy:
+		state["international_legitimacy"] = international_legitimacy.current_legitimacy
+		state["recognition_count"] = international_legitimacy.bilateral_relations.size()
+	else:
+		state["international_legitimacy"] = 0.0
+		state["recognition_count"] = 0
+	
 	# Update sovereignty based on dependencies
 	if diplomatic_system and dependency_system:
 		var dep_data = {
@@ -615,6 +625,10 @@ func serialize_game_state() -> Dictionary:
 	if territorial_integrity:
 		state["territorial_integrity"] = territorial_integrity.get_integrity_data()
 	
+	# International legitimacy
+	if international_legitimacy:
+		state["international_legitimacy"] = international_legitimacy.get_legitimacy_data()
+	
 	return state
 
 # Deserialize and restore game state from save
@@ -703,6 +717,10 @@ func deserialize_game_state(state: Dictionary) -> bool:
 	# Restore territorial integrity
 	if state.has("territorial_integrity") and territorial_integrity:
 		territorial_integrity.set_integrity_data(state.territorial_integrity)
+	
+	# Restore international legitimacy
+	if state.has("international_legitimacy") and international_legitimacy:
+		international_legitimacy.set_legitimacy_data(state.international_legitimacy)
 	
 	# Update UI
 	if hud:
