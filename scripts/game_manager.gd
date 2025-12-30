@@ -16,6 +16,10 @@ var replayability_system
 var culture_system
 var event_system
 var development_system
+var victory_system
+var cultural_identity
+var population_conversion
+var suppression_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -38,12 +42,20 @@ func _ready():
 	culture_system = get_node_or_null("../CultureSystem")
 	event_system = get_node_or_null("../EventSystem")
 	development_system = get_node_or_null("../DevelopmentSystem")
+	victory_system = get_node_or_null("../VictorySystem")
+	cultural_identity = get_node_or_null("../CulturalIdentity")
+	population_conversion = get_node_or_null("../PopulationConversion")
+	suppression_system = get_node_or_null("../SuppressionSystem")
 	
 	if hud:
 		turn_started.connect(_on_turn_started)
 	
 	if resource_manager:
 		resource_manager.resource_changed.connect(_on_resource_changed)
+	
+	if victory_system:
+		victory_system.victory_achieved.connect(_on_victory_achieved)
+		victory_system.defeat_triggered.connect(_on_defeat_triggered)
 	
 	# Generate unique playthrough content for replayability
 	_generate_playthrough_content()
@@ -107,8 +119,17 @@ func end_turn():
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.TURN_END)
 	
+	# Check for defeat conditions
+	if victory_system:
+		_check_defeat_conditions()
+	
 	# Check for stage transitions
 	_check_stage_transition()
+	
+	# Check victory conditions (only in Liberation stage)
+	if stage_manager and stage_manager.get_current_stage() == 2:  # LIBERATION
+		if victory_system:
+			_check_victory_conditions()
 	
 	turn_ended.emit()
 	
@@ -190,3 +211,119 @@ func load_playthrough_with_seed(seed: int):
 		replayability_system.set_seed(seed)
 		playthrough_content = replayability_system.generate_playthrough_content("normal")
 		_apply_playthrough_content()
+
+# Collect current game state for victory system
+func _get_game_state() -> Dictionary:
+	var state = {}
+	
+	# Resource data
+	if resource_manager:
+		state["morale"] = resource_manager.get_resource("morale")
+		state["education_level"] = resource_manager.get_resource("education")
+		state["food"] = resource_manager.get_resource("food")
+	
+	# Cultural data
+	if culture_system:
+		var traits = culture_system.get_acquired_traits()
+		var practices = culture_system.get_adopted_practices()
+		state["cultural_institutions"] = traits.size()
+		state["spiritual_practices_maintained"] = practices.size()
+	
+	# Cultural identity and preservation
+	if cultural_identity:
+		state["cultural_preservation"] = cultural_identity.get_identity_strength()
+		state["language_preservation"] = cultural_identity.get_language_preservation()
+		state["identity_strength"] = cultural_identity.get_identity_strength()
+	
+	# Population data
+	if population_conversion:
+		state["population_survival"] = population_conversion.get_unconverted_percentage()
+		state["language_speakers"] = population_conversion.get_unconverted_percentage()
+	
+	# Development data
+	if development_system:
+		state["artistic_works"] = development_system.get_researched_count()
+	
+	# Stage and turn data
+	if stage_manager:
+		state["current_stage"] = stage_manager.get_current_stage()
+	state["current_turn"] = current_turn
+	
+	# International support (placeholder - would integrate with foreign assistance)
+	state["international_support"] = 50
+	state["diplomatic_missions"] = 2
+	state["global_awareness"] = 40
+	state["independence_recognized"] = false
+	
+	# Penalties and costs
+	state["casualties"] = 0
+	state["infrastructure_damage"] = 0
+	state["debt_level"] = 0
+	
+	return state
+
+# Check for defeat conditions each turn
+func _check_defeat_conditions():
+	var game_state = _get_game_state()
+	
+	if victory_system.check_defeat_condition(game_state):
+		var reason = victory_system.get_defeat_reason(game_state)
+		_trigger_game_over("defeat", reason)
+
+# Check for victory conditions (only in Liberation stage)
+func _check_victory_conditions():
+	var game_state = _get_game_state()
+	var victories = victory_system.get_achieved_victories(game_state)
+	
+	if victories.size() > 0:
+		# Get the highest-weighted victory
+		var best_victory = victories[0]
+		for victory in victories:
+			if victory.score_weight > best_victory.score_weight:
+				best_victory = victory
+		
+		_trigger_game_over("victory", best_victory.type)
+
+# Handle victory achievement
+func _on_victory_achieved(victory_type: String, score: int):
+	print("Victory achieved: %s (Score: %d)" % [victory_type, score])
+	
+	if hud:
+		var victory_data = victory_system.VICTORY_TYPES.get(victory_type, {})
+		var message = victory_data.get("flavor_text", "Victory!")
+		hud.show_notification(message)
+
+# Handle defeat trigger
+func _on_defeat_triggered(reason: String):
+	print("Defeat triggered: %s" % reason)
+	
+	if hud:
+		hud.show_notification("Game Over: " + reason)
+
+# Trigger game over sequence
+func _trigger_game_over(outcome: String, details: String):
+	is_processing_turn = true  # Stop turn processing
+	
+	var game_state = _get_game_state()
+	var final_outcome = victory_system.evaluate_game_outcome(game_state)
+	
+	print("=== GAME OVER ===")
+	print("Outcome: ", outcome)
+	print("Details: ", details)
+	print("Final Score: ", final_outcome.score.total_score)
+	print("Rank: ", final_outcome.score.rank)
+	
+	# Would show game over screen here
+	if hud:
+		var message = ""
+		if outcome == "victory":
+			var victory_data = victory_system.VICTORY_TYPES.get(details, {})
+			message = victory_data.get("flavor_text", "Victory!")
+		else:
+			message = "Defeat: " + details
+		
+		message += "\n\nFinal Score: %d\nRank: %s" % [
+			final_outcome.score.total_score,
+			final_outcome.score.rank
+		]
+		hud.show_notification(message)
