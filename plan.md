@@ -85,23 +85,23 @@
 
 ## Next Priority Features for MVP (20 Features)
 
-[ ] Implement great people stealing/protection mechanics for colonial competition
-[ ] Build population conversion and reconversion systems with cultural influence
-[ ] Create procedural event generation engine based on game state analysis
-[ ] Implement dynamic cultural trait emergence system during gameplay
-[ ] Build subset randomization system for options to ensure high replayability
-[ ] Create hidden empire map with border visualization and inter-empire relations
+[ ] Build subset randomization system to select options from large pool for replayability
 [ ] Implement survival victory condition with identity and territorial integrity metrics
-[ ] Build diplomatic autonomy victory condition with sovereignty tracking
 [ ] Create global recognition victory condition with international support mechanics
+[ ] Build diplomatic autonomy victory condition with sovereignty tracking
 [ ] Implement comprehensive resource cascading effects (food→morale, education→culture)
-[ ] Build cultural asset generation system with procedural creation
-[ ] Create resistance movement emergence mechanics based on suppression levels
-[ ] Implement colonial extermination risk triggers based on cultural flourishing
-[ ] Build dependency tracking system for foreign military assistance consequences
-[ ] Create narrative event consequence tracking across game stages
-[ ] Implement map cultural influence indicators with visual territorial dynamics
-[ ] Build comprehensive action menu system with contextual options per stage
-[ ] Create save/load game system with complete state persistence
-[ ] Implement settings menu with language switching and game options
+[ ] Create hidden empire map with border visualization and inter-empire relations
+[ ] Build cultural asset procedural generation system for replayability
+[ ] Implement colonial extermination risk triggers based on cultural flourishing thresholds
+[ ] Create dependency tracking system for foreign military assistance long-term consequences
+[ ] Build narrative event consequence tracking that spans across game stages
+[ ] Implement save/load game system with complete state persistence
+[ ] Create settings menu with game options and audio controls
+[ ] Build comprehensive action menu system with stage-appropriate contextual options
+[ ] Implement resistance movement emergence mechanics based on suppression levels
+[ ] Create tutorial system explaining core mechanics for each stage
+[ ] Build game balance system for resource generation and depletion rates
+[ ] Implement AI behavior for foreign empire expansion and cultural competition
+[ ] Create end game summary screen showing player choices and outcomes
+[ ] Build achievement/milestone tracking system for narrative moments
 [ ] Polish and balance core gameplay loop across all three stages for MVP release
