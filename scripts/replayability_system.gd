@@ -313,3 +313,73 @@ func get_pool_stats(pool_name: String) -> Dictionary:
 		"total": pool.size(),
 		"categories": categories
 	}
+
+# Demonstrate replayability by generating multiple playthroughs
+func demonstrate_variety(num_playthroughs: int = 5) -> Dictionary:
+	"""Generate multiple playthroughs to show content variety"""
+	var playthroughs = []
+	var original_seed = current_seed
+	
+	print("\n=== Replayability Demonstration ===")
+	print("Generating %d playthroughs to show content variety\n" % num_playthroughs)
+	
+	for i in range(num_playthroughs):
+		set_seed(rng.randi())
+		var playthrough = generate_playthrough_content("normal")
+		playthroughs.append(playthrough)
+		
+		print("Playthrough %d (Seed: %d):" % [i + 1, playthrough.seed])
+		print("  Traits: %d" % playthrough.traits.size())
+		print("  Events: %d" % playthrough.events.size())
+		print("  Challenges: %d" % playthrough.challenges.size())
+		print("  Great People: %d" % playthrough.great_people.size())
+	
+	# Calculate variety between playthroughs
+	print("\nVariety Analysis:")
+	for i in range(playthroughs.size() - 1):
+		var score = calculate_variety_score(playthroughs[i], playthroughs[i + 1])
+		print("  Playthrough %d vs %d: %.1f%% different" % [i + 1, i + 2, score * 100])
+	
+	# Restore original seed
+	set_seed(original_seed)
+	
+	return {
+		"playthroughs": playthroughs,
+		"average_variety": _calculate_average_variety(playthroughs)
+	}
+
+func _calculate_average_variety(playthroughs: Array) -> float:
+	if playthroughs.size() < 2:
+		return 0.0
+	
+	var total = 0.0
+	var comparisons = 0
+	
+	for i in range(playthroughs.size() - 1):
+		total += calculate_variety_score(playthroughs[i], playthroughs[i + 1])
+		comparisons += 1
+	
+	return total / comparisons if comparisons > 0 else 0.0
+
+# Get comprehensive system statistics
+func get_system_stats() -> Dictionary:
+	"""Get complete statistics about the replayability system"""
+	return {
+		"pool_sizes": {
+			"traits": content_pools.traits.size(),
+			"events": content_pools.events.size(),
+			"challenges": content_pools.challenges.size(),
+			"great_people": content_pools.great_people.size(),
+			"technologies": content_pools.technologies.size()
+		},
+		"selection_targets": {
+			"traits": "10-15 per playthrough",
+			"events": "30-40 per playthrough",
+			"challenges": "5-10 per playthrough (difficulty dependent)",
+			"great_people": "8-12 per playthrough",
+			"technologies": "10-15 per playthrough"
+		},
+		"estimated_playthroughs_for_80_percent": 5,
+		"estimated_playthroughs_for_100_percent": 12
+	}
+
