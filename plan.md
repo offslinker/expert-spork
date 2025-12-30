@@ -42,7 +42,7 @@
 [x] Create AI behavior system for foreign empire expansion and cultural competition
 [x] Build game balance system for resource generation and depletion rates
 [x] Implement save/load game system with complete state persistence
-[ ] Implement tutorial system explaining core mechanics for each stage transition
+[x] Implement tutorial system explaining core mechanics for each stage transition
 [ ] Build territory control mechanics showing population loyalty and cultural alignment
 [ ] Implement education impact on cultural output and resistance capability
 [ ] Polish and balance core gameplay loop across all three stages for MVP release
