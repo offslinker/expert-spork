@@ -52,7 +52,7 @@
 [x] Create progressive image system for Great People (silhouette → detailed)
 [x] Build foreign empire AI that expands from outside visible map in Stage 2
 [x] Implement cultural suppression mechanics with trait modification
-[ ] Create cultural influence visualization on map with territorial indicators
+[x] Create cultural influence visualization on map with territorial indicators
 [ ] Build colonizer cultural influence centers with population conversion mechanics
 [ ] Implement event-driven narrative system with choice consequences
 [ ] Create Stage 3 dual path system (armed resistance vs cultural renaissance)
