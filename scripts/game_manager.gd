@@ -47,6 +47,7 @@ var cultural_output_system
 var foundational_bonus_tracker
 var dangerous_flourishing_system
 var symbolic_core_loop
+var periodic_event_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -100,6 +101,7 @@ func _ready():
 	foundational_bonus_tracker = get_node_or_null("../FoundationalBonusTracker")
 	dangerous_flourishing_system = get_node_or_null("../DangerousFlourishingSystem")
 	symbolic_core_loop = get_node_or_null("../SymbolicCoreLoop")
+	periodic_event_system = get_node_or_null("../PeriodicEventSystem")
 	
 	# Setup UI theme manager
 	if ui_theme_manager and stage_manager:
@@ -140,6 +142,10 @@ func _ready():
 		extermination_risk.resource_manager = resource_manager
 		extermination_risk.critical_risk_detected.connect(_on_extermination_risk_critical)
 		extermination_risk.extermination_attempt_imminent.connect(_on_extermination_imminent)
+	
+	# Connect periodic event system
+	if periodic_event_system:
+		periodic_event_system.periodic_event_triggered.connect(_on_periodic_event_triggered)
 	
 	if victory_system:
 		victory_system.victory_achieved.connect(_on_victory_achieved)
@@ -292,6 +298,10 @@ func end_turn():
 		var current_stage = stage_manager.get_current_stage()
 		if current_stage >= 1:  # Colonial or Liberation stage
 			resistance_scaling.process_turn()
+	
+	# Process periodic events
+	if periodic_event_system and stage_manager:
+		periodic_event_system.process_turn(current_turn, stage_manager.get_current_stage())
 	
 	# Process extermination risk (only in Colonial and Liberation stages)
 	if stage_manager and extermination_risk:
@@ -790,6 +800,10 @@ func serialize_game_state() -> Dictionary:
 	if event_state_tracker:
 		state["event_state_tracker"] = event_state_tracker.save_state()
 	
+	# Periodic event system
+	if periodic_event_system:
+		state["periodic_event_system"] = periodic_event_system.save_state()
+	
 	# Cultural asset visualization
 	if cultural_asset_visualization:
 		state["cultural_visualization"] = cultural_asset_visualization.save_state()
@@ -902,6 +916,10 @@ func deserialize_game_state(state: Dictionary) -> bool:
 	# Restore event state tracker
 	if state.has("event_state_tracker") and event_state_tracker:
 		event_state_tracker.load_state(state.event_state_tracker)
+	
+	# Restore periodic event system
+	if state.has("periodic_event_system") and periodic_event_system:
+		periodic_event_system.load_state(state.periodic_event_system)
 	
 	# Restore cultural visualization
 	if state.has("cultural_visualization") and cultural_asset_visualization:
@@ -1138,6 +1156,15 @@ func _on_stage_changed_theme(new_stage: int):
 	# Update symbolic core loop with stage change
 	if symbolic_core_loop:
 		symbolic_core_loop.update_from_game_stage(new_stage)
+
+func _on_periodic_event_triggered(event_data: Dictionary):
+	"""Handle periodic narrative events"""
+	if hud:
+		var message = "%s\n\n%s" % [event_data.title, event_data.description]
+		hud.show_notification(message)
+	
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.EVENT)
 
 
 
