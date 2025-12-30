@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://crwarr0v0xk5s" path="res://scripts/suppression_system.gd" id="11_efg123"]
 [ext_resource type="Script" path="res://scripts/colonial_centers.gd" id="11_colonial"]
 [ext_resource type="Script" path="res://scripts/replayability_system.gd" id="11_replayability"]
+[ext_resource type="Script" path="res://scripts/hidden_map_viewer.gd" id="11_hidden_map"]
 [ext_resource type="PackedScene" uid="uid://k9l0m1n2o3p4q" path="res://scenes/game_hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" uid="uid://r5s6t7u8v9w0x" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="14_audio"]
@@ -90,6 +91,9 @@ script = ExtResource("11_colonial")
 
 [node name="ReplayabilitySystem" type="Node" parent="."]
 script = ExtResource("11_replayability")
+
+[node name="HiddenMapViewer" type="Node2D" parent="."]
+script = ExtResource("11_hidden_map")
 
 [node name="GameHUD" parent="." instance=ExtResource("12_hud")]
 
