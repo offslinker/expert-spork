@@ -1,0 +1,322 @@
+{
+  "assistance_events": [
+    {
+      "id": "first_contact_northern",
+      "title": "Envoy from the Northern Empire",
+      "description": "A diplomatic envoy arrives with an offer of military support. They speak of shared interests and the importance of weakening the colonial power. But their eyes gleam with something beyond altruism.",
+      "provider": "northern_empire",
+      "stage": 2,
+      "trigger_conditions": {
+        "resistance_strength": 40,
+        "turn_min": 10
+      },
+      "choices": [
+        {
+          "text": "Listen to their offer",
+          "effects": {"relationship_northern_empire": 10},
+          "unlocks": "assistance_available_northern"
+        },
+        {
+          "text": "Politely decline for now",
+          "effects": {"relationship_northern_empire": -5, "sovereignty": 5}
+        }
+      ]
+    },
+    {
+      "id": "first_contact_eastern",
+      "title": "Revolutionary Solidarity",
+      "description": "Representatives from the Eastern Alliance arrive, speaking of brotherhood among liberation movements. They offer training and weapons, asking only for ideological alignment.",
+      "provider": "eastern_alliance",
+      "stage": 2,
+      "trigger_conditions": {
+        "resistance_strength": 30,
+        "cultural_preservation": 50
+      },
+      "choices": [
+        {
+          "text": "Welcome their support",
+          "effects": {"relationship_eastern_alliance": 15, "morale": 5},
+          "unlocks": "assistance_available_eastern"
+        },
+        {
+          "text": "Keep our independence",
+          "effects": {"relationship_eastern_alliance": -3, "sovereignty": 10}
+        }
+      ]
+    },
+    {
+      "id": "weapons_arrival",
+      "title": "The Shipment Arrives",
+      "description": "Under cover of darkness, crates of weapons are unloaded. Your fighters' eyes light up at the modern equipment, but you notice foreign markings and instruction manuals in a language few can read.",
+      "stage": 2,
+      "trigger_type": "delivery",
+      "package_type": "weapons",
+      "consequences": [
+        {
+          "text": "Military strength increases significantly",
+          "type": "positive"
+        },
+        {
+          "text": "Dependence on foreign supplier begins",
+          "type": "negative"
+        }
+      ]
+    },
+    {
+      "id": "advisors_arrive",
+      "title": "Foreign Military Advisors",
+      "description": "The promised military advisors have arrived. They are professional, efficient, and begin transforming your resistance. But they also start making decisions, reorganizing command structures, and some fighters worry about who is really in charge.",
+      "stage": 2,
+      "trigger_type": "delivery",
+      "package_type": "training_program",
+      "consequences": [
+        {
+          "text": "Tactical capability improves dramatically",
+          "type": "positive"
+        },
+        {
+          "text": "Command autonomy diminishes",
+          "type": "negative"
+        },
+        {
+          "text": "Foreign cultural influence on fighters",
+          "type": "negative"
+        }
+      ]
+    },
+    {
+      "id": "intervention_announcement",
+      "title": "Foreign Boots on Your Soil",
+      "description": "The foreign power announces direct military intervention. Their troops pour in, bringing overwhelming force. Victory seems suddenly achievable, but at what cost? These soldiers answer to distant capitals, not to your people.",
+      "stage": 2,
+      "trigger_type": "delivery",
+      "package_type": "direct_intervention",
+      "consequences": [
+        {
+          "text": "Massive increase in military power",
+          "type": "positive"
+        },
+        {
+          "text": "Severe loss of sovereignty",
+          "type": "negative"
+        },
+        {
+          "text": "Post-liberation control uncertain",
+          "type": "negative"
+        }
+      ]
+    },
+    {
+      "id": "condition_demand",
+      "title": "The Price Becomes Clear",
+      "description": "Your foreign backers make new demands. They want permanent military bases, control over key resources, and alignment with their political system. The aid that seemed generous now feels like a noose tightening.",
+      "stage": 2,
+      "trigger_conditions": {
+        "total_dependency": 40,
+        "active_assistance_count": 2
+      },
+      "choices": [
+        {
+          "text": "Accept their terms",
+          "effects": {"sovereignty": -15, "relationship_provider": 10, "military_strength": 20}
+        },
+        {
+          "text": "Attempt to negotiate",
+          "effects": {"political_capital": -20, "relationship_provider": -10},
+          "success_chance": 0.4
+        },
+        {
+          "text": "Refuse and seek other options",
+          "effects": {"military_strength": -30, "sovereignty": 15, "relationship_provider": -30}
+        }
+      ]
+    },
+    {
+      "id": "debt_reality",
+      "title": "The Debt Collectors",
+      "description": "With independence achieved, the true cost of foreign assistance becomes clear. Massive debts must be repaid. Economic policies must align with creditors' interests. The struggle for liberation continues, now against financial chains.",
+      "stage": 3,
+      "trigger_conditions": {
+        "stage_completed": 2,
+        "active_debts": 1
+      },
+      "consequences": [
+        {
+          "text": "Crippling debt obligations",
+          "type": "negative"
+        },
+        {
+          "text": "Economic sovereignty compromised",
+          "type": "negative"
+        },
+        {
+          "text": "Generations will pay the price",
+          "type": "negative"
+        }
+      ]
+    },
+    {
+      "id": "rival_offer",
+      "title": "A Competing Offer",
+      "description": "A rival foreign power approaches with their own assistance package, offering to counterbalance your current benefactor. But accepting would violate existing agreements and risk angering your current ally.",
+      "stage": 2,
+      "trigger_conditions": {
+        "active_assistance_count": 1,
+        "relationship_any_provider": 40
+      },
+      "choices": [
+        {
+          "text": "Accept the new offer",
+          "effects": {"sovereignty": -10, "military_strength": 15, "relationship_current_provider": -40},
+          "risks": ["Treaty violation", "Possible aid cutoff"]
+        },
+        {
+          "text": "Decline and stay loyal",
+          "effects": {"relationship_current_provider": 15, "sovereignty": 5}
+        },
+        {
+          "text": "Play both sides carefully",
+          "effects": {"political_capital": -30},
+          "success_chance": 0.3,
+          "success_effects": {"military_strength": 25, "sovereignty": -15},
+          "failure_effects": {"relationship_all_providers": -30, "military_strength": -20}
+        }
+      ]
+    },
+    {
+      "id": "grassroots_alternative",
+      "title": "The People's Resistance",
+      "description": "A grassroots movement emerges, arguing for self-reliance rather than foreign dependence. They propose building domestic capability, even if it means a longer, harder struggle. Some call them naive, others see them as preserving true independence.",
+      "stage": 2,
+      "trigger_conditions": {
+        "total_dependency": 30,
+        "cultural_preservation": 60
+      },
+      "choices": [
+        {
+          "text": "Support the grassroots movement",
+          "effects": {"sovereignty": 20, "military_strength": -15, "cultural_preservation": 15, "all_foreign_relationships": -10}
+        },
+        {
+          "text": "Maintain current course",
+          "effects": {"total_dependency": 5, "morale": -10}
+        },
+        {
+          "text": "Seek a middle path",
+          "effects": {"political_capital": -15, "sovereignty": 10}
+        }
+      ]
+    },
+    {
+      "id": "humanitarian_crisis",
+      "title": "Humanitarian Aid Arrives",
+      "description": "International aid organizations deliver medical supplies, food, and support for civilians. Unlike military aid, these come with fewer strings attached - only transparency and accountability. But they won't win battles.",
+      "stage": 2,
+      "trigger_conditions": {
+        "population_health": 30,
+        "international_support": 40
+      },
+      "choices": [
+        {
+          "text": "Accept humanitarian aid",
+          "effects": {"population_health": 20, "morale": 15, "international_reputation": 10},
+          "consequences": "Low dependency risk, but no military benefits"
+        },
+        {
+          "text": "Focus on military support instead",
+          "effects": {"international_reputation": -5}
+        }
+      ]
+    },
+    {
+      "id": "intelligence_compromise",
+      "title": "Surveillance State",
+      "description": "The intelligence sharing agreement means foreign powers monitor your communications, know your plans, and track your movements. Security improves, but privacy vanishes. Every conversation might be overheard by distant listeners.",
+      "stage": 2,
+      "trigger_type": "condition_effect",
+      "condition_type": "intelligence_sharing",
+      "consequences": [
+        {
+          "text": "Enhanced tactical intelligence",
+          "type": "positive"
+        },
+        {
+          "text": "Complete loss of operational privacy",
+          "type": "negative"
+        },
+        {
+          "text": "Foreign power knows your secrets",
+          "type": "negative"
+        }
+      ]
+    },
+    {
+      "id": "base_construction",
+      "title": "Permanent Installations",
+      "description": "Construction begins on the foreign military base. It's impressive - modern facilities, advanced technology, power projection. But it's on your land, permanent, and flying another nation's flag. Liberation suddenly feels more complicated.",
+      "stage": 3,
+      "trigger_type": "condition_effect",
+      "condition_type": "permanent_bases",
+      "consequences": [
+        {
+          "text": "Powerful military ally on your territory",
+          "type": "mixed"
+        },
+        {
+          "text": "Permanent foreign military presence",
+          "type": "negative"
+        },
+        {
+          "text": "Sovereignty fundamentally compromised",
+          "type": "negative"
+        }
+      ]
+    }
+  ],
+  
+  "dependency_narratives": {
+    "low": {
+      "description": "You have maintained relative independence while accepting limited foreign support. The path ahead remains largely in your hands.",
+      "sovereignty_level": "High"
+    },
+    "moderate": {
+      "description": "Foreign assistance has become significant. While you retain autonomy, major decisions now consider external partners' interests.",
+      "sovereignty_level": "Moderate"
+    },
+    "high": {
+      "description": "Heavy reliance on foreign support has fundamentally altered your movement. Independence, when it comes, will be shadowed by obligations and dependencies.",
+      "sovereignty_level": "Low"
+    },
+    "critical": {
+      "description": "You have become a proxy, your liberation movement sustained by foreign interests. Victory may be achievable, but at the cost of the very independence you sought.",
+      "sovereignty_level": "Minimal"
+    }
+  },
+  
+  "post_liberation_scenarios": [
+    {
+      "dependency_level": "low",
+      "scenario": "Genuine Independence",
+      "description": "Having maintained autonomy throughout the struggle, you achieve true independence. Challenges remain, but the nation's destiny is in its own hands.",
+      "outcomes": ["Strong sovereignty", "Cultural autonomy", "Economic independence", "Respected internationally"]
+    },
+    {
+      "dependency_level": "moderate",
+      "scenario": "Conditional Freedom",
+      "description": "Independence is real but constrained. Foreign partners expect loyalty, favorable policies, and continued alignment. Freedom exists within boundaries set by past debts and commitments.",
+      "outcomes": ["Limited sovereignty", "Some foreign influence", "Manageable debt", "Diplomatic constraints"]
+    },
+    {
+      "dependency_level": "high",
+      "scenario": "Client State",
+      "description": "The colonial power is gone, but a new master has emerged. Foreign military bases, economic control, and political influence mean independence is more symbolic than real.",
+      "outcomes": ["Nominal sovereignty", "Heavy foreign presence", "Economic dependency", "Political constraints"]
+    },
+    {
+      "dependency_level": "critical",
+      "scenario": "Proxy State",
+      "description": "Liberation brought a change of rulers more than true freedom. The nation serves foreign interests, its resources and policies dictated by distant powers. The struggle continues.",
+      "outcomes": ["Minimal sovereignty", "Foreign control", "Crushing debt", "Puppet government"]
+    }
+  ]
+}
