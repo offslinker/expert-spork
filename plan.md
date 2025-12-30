@@ -86,23 +86,23 @@
 
 ## MVP Priority Features (Top 20)
 
-[ ] Basic map generation system with village territories and fog of colonization visibility
-[ ] Stage 1: Internal development mechanics with technologies, spiritual practices, and cultural trait cultivation
-[ ] Stage 1: Foundational bonuses system that provides lasting benefits to later stages
-[ ] Stage 2: Colonial empire AI that expands into player territory with aggressive cultural competition
-[ ] Stage 2: Cultural suppression and identity maintenance with population loyalty tracking
-[ ] Stage 2: Great People emergence system with historical figures as poets, philosophers, and revolutionaries
-[ ] Stage 2: Colonizer cultural influence centers with population conversion mechanics
-[ ] Stage 3: Armed resistance vs cultural renaissance choice with distinct gameplay paths
-[ ] Stage 3: Guerrilla warfare and fortification mechanics for military resistance path
-[ ] Stage 3: Cultural renaissance soft power mechanics with influence building and reclamation
-[ ] Resource management system with food, morale, and education having cascading effects
-[ ] Event-driven narrative system with procedural generation based on current game state
+[ ] Core turn-based game loop with three-stage progression system (Genesis → Colonial → Liberation)
+[ ] Basic hexagonal/grid map system with territory control and cultural influence visualization
+[ ] Fog of colonization visibility mechanics - limited map visibility with symbolic exploration
+[ ] Stage 1: Village-based internal development with minor technologies and spiritual practices
+[ ] Stage 1: Cultural trait cultivation system with bonuses carrying into later stages
+[ ] Text-based data storage system (YAML/JSON) for events, cultural traits, and game content
+[ ] Basic resource management: food, morale, and education with cascading effects
+[ ] Stage 2: Foreign empire AI expanding from off-map with cultural suppression mechanics
+[ ] Stage 2: Population loyalty and cultural identity maintenance under occupation
+[ ] Great People system with historical figures (poets, philosophers, revolutionaries) from text files
+[ ] Stage 2: Colonizer cultural influence centers competing for population conversion
+[ ] Event-driven narrative system with procedural generation based on game state
+[ ] Stage 3: Binary choice system - armed resistance vs cultural renaissance paths
+[ ] Stage 3: Military resistance mechanics with guerrilla tactics and fortifications
+[ ] Stage 3: Cultural renaissance mechanics with soft power and influence reclamation
 [ ] Victory conditions: survival, cultural rebirth, global recognition, diplomatic autonomy
-[ ] Basic UI: main menu, HUD with resources/turn counter, action menus, event presentation
-[ ] Text-based data storage (YAML/JSON) for all descriptions, events, and game content
-[ ] Save/load system with complete game state persistence
-[ ] Multi-language support with external localization files and language switching
-[ ] Great People theft/protection mechanics with strategic choices for cultural assets
-[ ] Foreign military assistance with dependency tracking and sovereignty consequences
-[ ] Hidden supply line disruption mechanics with civilian reprisal risk/reward balance
+[ ] Basic UI framework: main menu, game HUD, resource displays, action menus, event dialogs
+[ ] Save/load system for complete game state persistence
+[ ] Multi-language support with external localization files and language switching in settings
+[ ] Modding support framework with UUID-based content system and external data files
