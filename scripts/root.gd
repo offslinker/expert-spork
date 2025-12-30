@@ -1,0 +1,45 @@
+extends Node
+
+enum GameState { MENU, PLAYING, PAUSED }
+
+var current_state: GameState = GameState.MENU
+var main_menu_scene = preload("res://scenes/main_menu.tscn")
+var game_scene = preload("res://scenes/main.tscn")
+
+var main_menu
+var game
+
+func _ready():
+	show_main_menu()
+
+func show_main_menu():
+	if game:
+		game.queue_free()
+		game = null
+	
+	main_menu = main_menu_scene.instantiate()
+	add_child(main_menu)
+	main_menu.start_game_pressed.connect(_on_start_game)
+	main_menu.load_game_pressed.connect(_on_load_game)
+	main_menu.quit_game_pressed.connect(_on_quit_game)
+	current_state = GameState.MENU
+
+func start_game():
+	if main_menu:
+		main_menu.queue_free()
+		main_menu = null
+	
+	game = game_scene.instantiate()
+	add_child(game)
+	current_state = GameState.PLAYING
+
+func _on_start_game():
+	print("Starting new game...")
+	start_game()
+
+func _on_load_game():
+	print("Load game not yet implemented")
+
+func _on_quit_game():
+	print("Quitting game...")
+	get_tree().quit()
