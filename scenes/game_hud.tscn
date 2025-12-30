@@ -96,3 +96,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Begin your journey..."
 autowrap_mode = 3
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "End Turn (Space)"

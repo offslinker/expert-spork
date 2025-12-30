@@ -7,9 +7,11 @@ extends CanvasLayer
 @onready var identity_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/IdentityContainer/IdentityLabel
 @onready var secret_practices_label = $MarginContainer/HBoxContainer/LeftPanel/VBoxContainer/IdentityContainer/SecretPracticesLabel
 @onready var objectives_label = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ObjectivesText
+@onready var end_turn_button = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/EndTurnButton
 
 var great_people_emergence
 var cultural_identity
+var game_manager
 
 func _ready():
 	update_turn(1)
@@ -17,9 +19,13 @@ func _ready():
 	update_identity(100, 0)
 	update_objectives("Begin your journey...")
 	
+	if end_turn_button:
+		end_turn_button.pressed.connect(_on_end_turn_pressed)
+	
 	await get_tree().process_frame
 	great_people_emergence = get_node_or_null("../GreatPeopleEmergence")
 	cultural_identity = get_node_or_null("../CulturalIdentity")
+	game_manager = get_node_or_null("../GameManager")
 	
 	if great_people_emergence:
 		great_people_emergence.person_emerged.connect(_on_person_emerged)
@@ -69,3 +75,11 @@ func _on_identity_changed(new_strength: float):
 			cultural_identity.get_identity_percentage(),
 			cultural_identity.get_secret_practices_count()
 		)
+
+func _input(event):
+	if event.is_action_pressed("ui_accept"):
+		_on_end_turn_pressed()
+
+func _on_end_turn_pressed():
+	if game_manager and not game_manager.is_processing_turn:
+		game_manager.end_turn()

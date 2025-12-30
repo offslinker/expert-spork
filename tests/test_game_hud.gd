@@ -18,6 +18,9 @@ func test_hud_has_resource_labels():
 func test_hud_has_objectives_label():
 	assert_not_null(game_hud.objectives_label, "HUD should have objectives label")
 
+func test_hud_has_end_turn_button():
+	assert_not_null(game_hud.end_turn_button, "HUD should have end turn button")
+
 func test_update_turn():
 	game_hud.update_turn(5)
 	assert_eq(game_hud.turn_label.text, "Turn: 5", "Turn label should update correctly")
@@ -32,3 +35,8 @@ func test_update_objectives():
 	var test_text = "Test objective text"
 	game_hud.update_objectives(test_text)
 	assert_eq(game_hud.objectives_label.text, test_text, "Objectives label should update correctly")
+
+func test_end_turn_button_signal():
+	watch_signals(game_hud.end_turn_button)
+	game_hud.end_turn_button.pressed.emit()
+	assert_signal_emitted(game_hud.end_turn_button, "pressed")
