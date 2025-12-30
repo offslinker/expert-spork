@@ -104,6 +104,7 @@ var great_people_system
 var population_conversion
 var colonial_centers
 var cultural_identity
+var event_state_tracker
 
 func _ready():
 	print("Procedural Event Generator initialized")
@@ -116,13 +117,25 @@ func _ready():
 	population_conversion = get_node_or_null("../PopulationConversion")
 	colonial_centers = get_node_or_null("../ColonialCenters")
 	cultural_identity = get_node_or_null("../CulturalIdentity")
+	event_state_tracker = get_node_or_null("../EventStateTracker")
 
 func generate_event(force_type: String = "") -> Dictionary:
 	var game_state = _gather_game_state()
 	var current_stage = game_state.stage
 	
+	# Record state snapshot if tracker available
+	if event_state_tracker:
+		event_state_tracker.record_state_snapshot(game_state)
+	
+	# Get suggestions from state tracker
+	var suggested_type = force_type
+	if suggested_type == "" and event_state_tracker:
+		var recommended = event_state_tracker.get_recommended_event_type()
+		if recommended != "":
+			suggested_type = recommended
+	
 	# Determine what type of event to generate
-	var event_type = force_type
+	var event_type = suggested_type
 	if event_type == "":
 		event_type = _determine_event_type(game_state)
 	
@@ -337,10 +350,18 @@ func _find_suitable_templates(event_type: String, game_state: Dictionary) -> Dic
 	return suitable
 
 func _select_template(templates: Dictionary) -> String:
-	# Avoid recent duplicates
+	# Get avoidance list from state tracker if available
+	var avoid_list = []
+	if event_state_tracker:
+		avoid_list = event_state_tracker.get_template_avoidance_list()
+	else:
+		# Fallback to recent types
+		avoid_list = recent_event_types
+	
+	# Avoid templates on avoidance list
 	var available = []
 	for key in templates:
-		if key not in recent_event_types:
+		if key not in avoid_list:
 			available.append(key)
 	
 	# If all are recent, just pick any
@@ -369,6 +390,13 @@ func _select_random_character(game_state: Dictionary) -> Dictionary:
 func _build_event_from_template(template_key: String, template: Dictionary, game_state: Dictionary) -> Dictionary:
 	var event_id = "proc_%s_%d" % [template_key, Time.get_ticks_msec()]
 	
+	# Determine event type/tags
+	var tags = []
+	for template_type in event_templates:
+		if template_key in event_templates[template_type]:
+			tags.append(template_type)
+			break
+	
 	var event = {
 		"id": event_id,
 		"title": _generate_title(template_key, game_state),
@@ -376,7 +404,8 @@ func _build_event_from_template(template_key: String, template: Dictionary, game
 		"choices": generate_contextual_choices(game_state, template_key, template),
 		"template": template_key,
 		"stage": game_state.stage,
-		"turn_generated": game_state.turn
+		"turn_generated": game_state.turn,
+		"tags": tags
 	}
 	
 	return event
@@ -469,6 +498,26 @@ func track_consequence(event_id: String, choice_index: int, effects: Dictionary)
 		"effects": effects,
 		"turn": game_manager.current_turn if game_manager else 0
 	})
+	
+	# Also track in state tracker if available
+	if event_state_tracker:
+		# Find the event data by ID
+		var event_data = {}
+		for template_type in event_templates:
+			for template_key in event_templates[template_type]:
+				var full_key = "proc_%s" % template_key
+				if event_id.begins_with(full_key):
+					event_data = {
+						"id": event_id,
+						"template": template_key,
+						"stage": stage_manager.get_current_stage() if stage_manager else 0,
+						"turn_generated": game_manager.current_turn if game_manager else 0,
+						"tags": [template_type]
+					}
+					break
+		
+		if not event_data.is_empty():
+			event_state_tracker.record_event(event_data, choice_index, effects)
 
 func get_event_history() -> Array:
 	return event_history.duplicate()

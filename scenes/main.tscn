@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=28 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://d1b1umnwflevd" path="res://scripts/resource_manager.gd" id="9_yza567"]
 [ext_resource type="Script" path="res://scripts/military_resistance.gd" id="9_military"]
 [ext_resource type="Script" path="res://scripts/procedural_events.gd" id="9_procedural"]
+[ext_resource type="Script" path="res://scripts/event_state_tracker.gd" id="9_event_tracker"]
 [ext_resource type="Script" uid="uid://cnhe2527fsxyj" path="res://scripts/event_system.gd" id="10_bcd890"]
 [ext_resource type="Script" uid="uid://crwarr0v0xk5s" path="res://scripts/suppression_system.gd" id="11_efg123"]
 [ext_resource type="Script" path="res://scripts/colonial_centers.gd" id="11_colonial"]
@@ -99,6 +100,9 @@ script = ExtResource("9_military")
 
 [node name="ProceduralEvents" type="Node" parent="."]
 script = ExtResource("9_procedural")
+
+[node name="EventStateTracker" type="Node" parent="."]
+script = ExtResource("9_event_tracker")
 
 [node name="EventSystem" type="Node" parent="."]
 script = ExtResource("10_bcd890")

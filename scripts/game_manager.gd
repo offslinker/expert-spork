@@ -38,6 +38,7 @@ var modding_system
 var mod_loader
 var data_loader
 var content_summary_generator
+var event_state_tracker
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -82,6 +83,7 @@ func _ready():
 	mod_loader = get_node_or_null("../ModLoader")
 	data_loader = get_node_or_null("../DataLoader")
 	content_summary_generator = get_node_or_null("../ContentSummaryGenerator")
+	event_state_tracker = get_node_or_null("../EventStateTracker")
 	
 	# Setup modding system integration
 	if mod_loader and modding_system and data_loader:
@@ -272,6 +274,11 @@ func end_turn():
 	turn_ended.emit()
 	
 	current_turn += 1
+	
+	# Increment turn in event state tracker
+	if event_state_tracker:
+		event_state_tracker.increment_turn()
+	
 	is_processing_turn = false
 	start_turn()
 
@@ -715,6 +722,10 @@ func serialize_game_state() -> Dictionary:
 	if resistance_scaling:
 		state["resistance_scaling"] = resistance_scaling.get_save_data()
 	
+	# Event state tracker
+	if event_state_tracker:
+		state["event_state_tracker"] = event_state_tracker.save_state()
+	
 	return state
 
 # Deserialize and restore game state from save
@@ -819,6 +830,10 @@ func deserialize_game_state(state: Dictionary) -> bool:
 	# Restore resistance scaling
 	if state.has("resistance_scaling") and resistance_scaling:
 		resistance_scaling.load_save_data(state.resistance_scaling)
+	
+	# Restore event state tracker
+	if state.has("event_state_tracker") and event_state_tracker:
+		event_state_tracker.load_state(state.event_state_tracker)
 	
 	# Update UI
 	if hud:
