@@ -92,7 +92,7 @@
 [x] Create historical figure advisor system with contextual guidance
 [x] Add ability to lose
 [x] Make sure the tutorial window can be closed with a button
-[ ] Make stages 10 turns long instead of 20
+[x] Make stages 10 turns long instead of 20
 [ ] Add custom events that pop up each 3 turns (with no effects for beginning)
 [ ] Support mouse tool-tips when navigating the UI
 [ ] Implement comprehensive playtesting and balance iteration process
