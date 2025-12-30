@@ -38,20 +38,20 @@
 
 ## MVP Features (Prioritized - Top 20)
 
-[ ] Implement turn-based game loop with basic input handling and stage transitions
-[ ] Create basic map generation with village territories for Stage 1
-[ ] Implement "fog of colonization" visibility system
-[ ] Design text-based data storage system (YAML/JSON) for all game content
-[ ] Build cultural traits and spiritual practices system for Stage 1
-[ ] Implement internal development mechanics (minor technologies, cultural bonuses)
-[ ] Create foundational bonuses system that carries between stages
-[ ] Build simple stylized visual assets (villages, territories, basic UI elements)
-[ ] Create resource management system (food, morale, education) with cascading effects
-[ ] Build comprehensive UI for resource displays, turn counter, and action menus
-[ ] Implement Great People system with text file storage and emergence mechanics
-[ ] Create progressive image system for Great People (silhouette → detailed)
-[ ] Build foreign empire AI that expands from outside visible map in Stage 2
-[ ] Implement cultural suppression mechanics with trait modification
+[x] Implement turn-based game loop with basic input handling and stage transitions
+[x] Create basic map generation with village territories for Stage 1
+[x] Implement "fog of colonization" visibility system
+[x] Design text-based data storage system (YAML/JSON) for all game content
+[x] Build cultural traits and spiritual practices system for Stage 1
+[x] Implement internal development mechanics (minor technologies, cultural bonuses)
+[x] Create foundational bonuses system that carries between stages
+[x] Build simple stylized visual assets (villages, territories, basic UI elements)
+[x] Create resource management system (food, morale, education) with cascading effects
+[x] Build comprehensive UI for resource displays, turn counter, and action menus
+[x] Implement Great People system with text file storage and emergence mechanics
+[x] Create progressive image system for Great People (silhouette → detailed)
+[x] Build foreign empire AI that expands from outside visible map in Stage 2
+[x] Implement cultural suppression mechanics with trait modification
 [ ] Create cultural influence visualization on map with territorial indicators
 [ ] Build colonizer cultural influence centers with population conversion mechanics
 [ ] Implement event-driven narrative system with choice consequences

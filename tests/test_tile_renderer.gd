@@ -83,3 +83,54 @@ func test_update_single_tile():
 	
 	var visual = tile_renderer.tile_visuals[pos]
 	assert_not_null(visual.village_marker, "Updated tile should have village marker")
+
+func test_influence_overlay_exists():
+	tile_renderer.render_full_map()
+	var pos = Vector2i(5, 5)
+	
+	var visual = tile_renderer.tile_visuals[pos]
+	assert_true(visual.has("influence_overlay"), "Visual should have influence overlay")
+
+func test_influence_overlay_updates():
+	tile_renderer.render_full_map()
+	var pos = Vector2i(5, 5)
+	
+	# Set cultural influence
+	map.set_cultural_influence(pos, 80.0, 0.0)
+	tile_renderer.update_influence_visual(pos)
+	
+	var visual = tile_renderer.tile_visuals[pos]
+	var influence_color = visual.influence_overlay.color
+	
+	# Should have blue-ish tint for player culture
+	assert_gt(influence_color.a, 0.0, "Influence overlay should be visible")
+
+func test_colonial_influence_color():
+	tile_renderer.render_full_map()
+	var pos = Vector2i(5, 5)
+	
+	# Set colonial influence
+	map.set_cultural_influence(pos, 0.0, 80.0)
+	tile_renderer.update_influence_visual(pos)
+	
+	var visual = tile_renderer.tile_visuals[pos]
+	var influence_color = visual.influence_overlay.color
+	
+	# Should have red-ish tint for colonial
+	assert_gt(influence_color.r, influence_color.b, "Colonial influence should be red-ish")
+
+func test_refresh_all_influence():
+	tile_renderer.render_full_map()
+	
+	# Set influence on multiple tiles
+	map.set_cultural_influence(Vector2i(1, 1), 70.0, 0.0)
+	map.set_cultural_influence(Vector2i(2, 2), 0.0, 70.0)
+	
+	tile_renderer.refresh_all_influence()
+	
+	# Both should be updated
+	var visual1 = tile_renderer.tile_visuals[Vector2i(1, 1)]
+	var visual2 = tile_renderer.tile_visuals[Vector2i(2, 2)]
+	
+	assert_gt(visual1.influence_overlay.color.a, 0.0, "First tile should show influence")
+	assert_gt(visual2.influence_overlay.color.a, 0.0, "Second tile should show influence")

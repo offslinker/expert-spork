@@ -15,6 +15,8 @@ const COLORS = {
 	"fog_hidden": Color(0.1, 0.1, 0.1, 0.9),  # Almost black
 	"fog_explored": Color(0.3, 0.3, 0.3, 0.6),  # Dark gray semi-transparent
 	"border": Color(0.3, 0.2, 0.1),  # Dark brown
+	"cultural_influence": Color(0.2, 0.6, 0.8, 0.4),  # Blue tint for player culture
+	"colonial_influence": Color(0.8, 0.2, 0.2, 0.4),  # Red tint for colonial
 }
 
 var map_ref: Node2D
@@ -77,6 +79,13 @@ func _create_tile_visual(pos: Vector2i):
 		village_marker.color = _get_village_color(tile.owner_id)
 		container.add_child(village_marker)
 	
+	# Cultural influence overlay
+	var influence_overlay = ColorRect.new()
+	influence_overlay.size = Vector2(TILE_SIZE, TILE_SIZE)
+	influence_overlay.color = _get_influence_color(tile)
+	influence_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	container.add_child(influence_overlay)
+	
 	# Fog overlay
 	var fog = ColorRect.new()
 	fog.size = Vector2(TILE_SIZE, TILE_SIZE)
@@ -89,6 +98,7 @@ func _create_tile_visual(pos: Vector2i):
 		"base": base,
 		"border": border,
 		"village_marker": village_marker,
+		"influence_overlay": influence_overlay,
 		"fog": fog
 	}
 
@@ -126,6 +136,20 @@ func _get_fog_color(visibility) -> Color:
 		_:
 			return COLORS.fog_hidden
 
+func _get_influence_color(tile) -> Color:
+	var player_influence = tile.cultural_influence if tile.has("cultural_influence") else 0.0
+	var colonial_influence = tile.colonial_influence if tile.has("colonial_influence") else 0.0
+	
+	# Show the dominant influence
+	if player_influence > colonial_influence and player_influence > 20.0:
+		var alpha = (player_influence / 100.0) * 0.4
+		return Color(COLORS.cultural_influence.r, COLORS.cultural_influence.g, COLORS.cultural_influence.b, alpha)
+	elif colonial_influence > player_influence and colonial_influence > 20.0:
+		var alpha = (colonial_influence / 100.0) * 0.4
+		return Color(COLORS.colonial_influence.r, COLORS.colonial_influence.g, COLORS.colonial_influence.b, alpha)
+	
+	return Color.TRANSPARENT
+
 func update_tile_visual(pos: Vector2i):
 	if not tile_visuals.has(pos):
 		_create_tile_visual(pos)
@@ -154,6 +178,10 @@ func update_tile_visual(pos: Vector2i):
 		visual.village_marker.queue_free()
 		visual.village_marker = null
 	
+	# Update influence overlay
+	if visual.has("influence_overlay") and is_instance_valid(visual.influence_overlay):
+		visual.influence_overlay.color = _get_influence_color(tile)
+	
 	# Update fog
 	if visual.has("fog") and is_instance_valid(visual.fog):
 		visual.fog.color = _get_fog_color(tile.visibility)
@@ -181,3 +209,19 @@ func clear_highlight(pos: Vector2i):
 	var visual = tile_visuals[pos]
 	if visual.has("border") and is_instance_valid(visual.border):
 		visual.border.color = Color.TRANSPARENT
+
+func update_influence_visual(pos: Vector2i):
+	if not tile_visuals.has(pos):
+		return
+	
+	var tile = map_ref.get_tile(pos)
+	if not tile:
+		return
+	
+	var visual = tile_visuals[pos]
+	if visual.has("influence_overlay") and is_instance_valid(visual.influence_overlay):
+		visual.influence_overlay.color = _get_influence_color(tile)
+
+func refresh_all_influence():
+	for pos in tile_visuals:
+		update_influence_visual(pos)

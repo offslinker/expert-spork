@@ -20,7 +20,9 @@ enum TileVisibility {
 class Tile:
 	var type: TileType
 	var visibility: TileVisibility
-	var owner_id: int = -1  # -1 = neutral, 0+ = player/faction id
+	var owner_id: int = -1  # -1 = neutral, 0 = player, 1+ = empire id
+	var cultural_influence: float = 0.0  # 0-100, player influence
+	var colonial_influence: float = 0.0  # 0-100, colonial influence
 	
 	func _init(tile_type: TileType = TileType.EMPTY):
 		type = tile_type
@@ -71,6 +73,7 @@ func _place_starting_villages():
 	if tiles.has(center):
 		tiles[center].type = TileType.VILLAGE
 		tiles[center].owner_id = 0  # Player owns it
+		tiles[center].cultural_influence = 100.0  # Strong player influence
 		reveal_around(center, visible_radius)
 	
 	# Place 2-3 additional villages nearby
@@ -80,6 +83,7 @@ func _place_starting_villages():
 		if tiles.has(pos) and tiles[pos].type != TileType.WATER:
 			tiles[pos].type = TileType.VILLAGE
 			tiles[pos].owner_id = 0
+			tiles[pos].cultural_influence = 100.0
 
 func reveal_around(center_pos: Vector2i, radius: int):
 	for x in range(center_pos.x - radius, center_pos.x + radius + 1):
@@ -129,3 +133,37 @@ func get_player_villages() -> Array:
 		if tile.type == TileType.VILLAGE and tile.owner_id == 0:
 			villages.append(pos)
 	return villages
+
+func set_cultural_influence(pos: Vector2i, player_influence: float, colonial_influence: float):
+	if not tiles.has(pos):
+		return
+	
+	var tile = tiles[pos]
+	tile.cultural_influence = clamp(player_influence, 0.0, 100.0)
+	tile.colonial_influence = clamp(colonial_influence, 0.0, 100.0)
+
+func add_cultural_influence(pos: Vector2i, player_delta: float, colonial_delta: float):
+	if not tiles.has(pos):
+		return
+	
+	var tile = tiles[pos]
+	tile.cultural_influence = clamp(tile.cultural_influence + player_delta, 0.0, 100.0)
+	tile.colonial_influence = clamp(tile.colonial_influence + colonial_delta, 0.0, 100.0)
+
+func get_cultural_influence(pos: Vector2i) -> Dictionary:
+	if not tiles.has(pos):
+		return {"player": 0.0, "colonial": 0.0}
+	
+	var tile = tiles[pos]
+	return {"player": tile.cultural_influence, "colonial": tile.colonial_influence}
+
+func spread_cultural_influence(center_pos: Vector2i, radius: int, player_amount: float, colonial_amount: float):
+	for x in range(center_pos.x - radius, center_pos.x + radius + 1):
+		for y in range(center_pos.y - radius, center_pos.y + radius + 1):
+			var pos = Vector2i(x, y)
+			if tiles.has(pos):
+				var dist = pos.distance_to(center_pos)
+				if dist <= radius and dist > 0:
+					# Influence decreases with distance
+					var falloff = 1.0 - (dist / float(radius))
+					add_cultural_influence(pos, player_amount * falloff, colonial_amount * falloff)
