@@ -63,12 +63,12 @@
 [x] Implement population conversion resistance mechanics during cultural competition
 [ ] Build performance optimization for procedural generation and event systems
 [ ] Build final integration testing, bug fixing, and MVP polish phase
-[ ] Implement Stage 1 internal development depth with meaningful choices
-[ ] Build Stage 2 cultural suppression with player agency and resistance options
+[x] Implement Stage 1 internal development depth with meaningful choices
+[x] Build Stage 2 cultural suppression with player agency and resistance options
 [x] Create colonizer cultural influence centers with competitive mechanics
 [x] Implement Great People theft/protection system with strategic consequences
 [x] Build population loyalty system showing cultural alignment shifts
-[ ] Create diplomatic peace treaty mechanics for armed resistance victory path
+[x] Create diplomatic peace treaty mechanics for armed resistance victory path
 [ ] Implement multiple ending variations based on player choices and paths
 [ ] Build resource scarcity and allocation decision mechanics
 [ ] Create morale breakdown triggers with cascading effects on population
