@@ -66,7 +66,7 @@
 [x] Build hidden supply line disruption mechanics with risk/reward balance
 [x] Implement colonial reprisal system triggered by player actions
 [x] Create foreign military assistance system with dependency consequences
-[ ] Build cultural renaissance path mechanics with soft power projection
+[x] Build cultural renaissance path mechanics with soft power projection
 [ ] Implement cultural reclamation mechanics to counter colonizer influence
 [ ] Create cultural dominance competition system between player and colonizer
 [ ] Build great people stealing/protection mechanics
