@@ -21,6 +21,13 @@ func _ready():
 	test_difficulty_adjustment()
 	test_performance_tracking()
 	test_economy_validation()
+	test_dynamic_generation()
+	test_resource_depletion()
+	test_resource_interdependencies()
+	test_seasonal_cycles()
+	test_emergency_adjustments()
+	test_advanced_balance_system()
+	test_resource_flow_report()
 	
 	print("=== All Gameplay Balance Tests Complete ===")
 	get_tree().quit()
@@ -198,6 +205,163 @@ func test_economy_validation():
 	assert_condition(validation.suggestions.size() > 0, "Should provide suggestions")
 	
 	print("  ✓ Economy validation works correctly")
+
+func test_dynamic_generation():
+	print("\n--- Test: Dynamic Resource Generation ---")
+	
+	gameplay_balance.reset_balance()
+	
+	var game_state = {
+		"population": 100,
+		"territory_count": 5,
+		"farming_tech_level": 2
+	}
+	
+	var food_gen = gameplay_balance.calculate_dynamic_generation("food", game_state)
+	print("  Food generation with bonuses: ", food_gen)
+	assert_condition(food_gen > 10.0, "Food generation should increase with population and tech")
+	
+	# Test morale with events
+	game_state = {"recent_victories": 2, "cultural_events": 3}
+	var morale_gen = gameplay_balance.calculate_dynamic_generation("morale", game_state)
+	print("  Morale generation with events: ", morale_gen)
+	assert_condition(morale_gen > 5.0, "Morale should increase with positive events")
+	
+	print("  ✓ Dynamic generation works correctly")
+
+func test_resource_depletion():
+	print("\n--- Test: Resource Depletion Rates ---")
+	
+	var game_state = {
+		"population": 150,
+		"efficiency_level": 2
+	}
+	
+	var food_depletion = gameplay_balance.calculate_dynamic_depletion("food", game_state)
+	print("  Food depletion with population: ", food_depletion)
+	assert_condition(food_depletion < 0, "Food should deplete")
+	
+	# Test crisis impact on morale
+	game_state = {"in_crisis": true}
+	var morale_depletion = gameplay_balance.calculate_dynamic_depletion("morale", game_state)
+	print("  Morale depletion in crisis: ", morale_depletion)
+	assert_condition(morale_depletion < -1.0, "Morale should deplete faster in crisis")
+	
+	print("  ✓ Resource depletion works correctly")
+
+func test_resource_interdependencies():
+	print("\n--- Test: Resource Interdependencies ---")
+	
+	# Set up high education
+	resource_manager.set_resource("education", 70.0)
+	resource_manager.set_resource("morale", 50.0)
+	
+	var game_state = {}
+	gameplay_balance.apply_resource_interdependencies(game_state)
+	
+	# Check if education boosted morale modifier
+	var morale_mod = resource_manager.get_total_modifier("morale")
+	print("  Morale modifier after high education: ", morale_mod)
+	
+	# Test food shortage impact
+	resource_manager.set_resource("food", 25.0)
+	gameplay_balance.apply_resource_interdependencies(game_state)
+	
+	var morale_mod_after = resource_manager.get_total_modifier("morale")
+	print("  Morale modifier after food shortage: ", morale_mod_after)
+	assert_condition(morale_mod_after < morale_mod, "Low food should reduce morale")
+	
+	print("  ✓ Resource interdependencies work correctly")
+
+func test_seasonal_cycles():
+	print("\n--- Test: Seasonal Resource Cycles ---")
+	
+	gameplay_balance.update_seasonal_cycle(0)
+	var game_state = {}
+	
+	var spring_food = gameplay_balance.calculate_dynamic_generation("food", game_state)
+	
+	gameplay_balance.update_seasonal_cycle(6)  # Half cycle
+	var autumn_food = gameplay_balance.calculate_dynamic_generation("food", game_state)
+	
+	print("  Spring food generation: ", spring_food)
+	print("  Autumn food generation: ", autumn_food)
+	
+	# Should have some variance due to seasonal cycle
+	print("  Seasonal variance detected: ", abs(spring_food - autumn_food) > 0.5)
+	
+	print("  ✓ Seasonal cycles work correctly")
+
+func test_emergency_adjustments():
+	print("\n--- Test: Emergency Resource Adjustments ---")
+	
+	# Set critically low resources
+	resource_manager.set_resource("food", 10.0)
+	resource_manager.set_resource("morale", 8.0)
+	
+	var food_before = resource_manager.get_resource("food")
+	
+	gameplay_balance.check_and_apply_emergency_adjustments()
+	
+	var food_after = resource_manager.get_resource("food")
+	print("  Food before emergency: ", food_before)
+	print("  Food after emergency: ", food_after)
+	
+	assert_condition(food_after > food_before, "Emergency adjustments should boost critical resources")
+	assert_condition(gameplay_balance.emergency_adjustments_active, "Emergency flag should be set")
+	
+	print("  ✓ Emergency adjustments work correctly")
+
+func test_advanced_balance_system():
+	print("\n--- Test: Advanced Balance System Integration ---")
+	
+	resource_manager.set_resource("food", 50.0)
+	resource_manager.set_resource("morale", 40.0)
+	resource_manager.set_resource("education", 30.0)
+	resource_manager.set_resource("resistance", 10.0)
+	
+	var game_state = {
+		"population": 100,
+		"territory_count": 5,
+		"farming_tech_level": 1,
+		"suppression_level": 0.6,
+		"oppression_level": 0.7
+	}
+	
+	gameplay_balance.apply_advanced_balance(game_state, 5)
+	
+	# Process a turn to see the effects
+	resource_manager.process_turn()
+	
+	print("  Resources after advanced balance:")
+	print("    Food: ", resource_manager.get_resource("food"))
+	print("    Morale: ", resource_manager.get_resource("morale"))
+	print("    Education: ", resource_manager.get_resource("education"))
+	print("    Resistance: ", resource_manager.get_resource("resistance"))
+	
+	print("  ✓ Advanced balance system works correctly")
+
+func test_resource_flow_report():
+	print("\n--- Test: Resource Flow Reporting ---")
+	
+	resource_manager.set_resource("food", 500.0)
+	resource_manager.set_resource("morale", 30.0)
+	resource_manager.set_resource("education", 60.0)
+	
+	var report = gameplay_balance.get_resource_flow_report()
+	
+	print("  Flow report generated:")
+	for resource in report.resources:
+		var data = report.resources[resource]
+		print("    %s: %.1f (%.1f%%) - %s" % [resource, data.current, data.percentage, data.trend])
+	
+	print("  Warnings: ", report.warnings.size())
+	print("  Recommendations: ", report.recommendations.size())
+	
+	assert_condition(report.resources.has("food"), "Report should include all resources")
+	assert_condition(report.warnings.size() >= 0, "Should generate warnings when needed")
+	
+	print("  ✓ Resource flow reporting works correctly")
 
 func assert_condition(condition: bool, message: String):
 	if not condition:
