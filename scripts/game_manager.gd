@@ -12,6 +12,7 @@ var map
 var tile_renderer
 var stage_manager
 var resource_manager
+var resource_cascading
 var replayability_system
 var culture_system
 var event_system
@@ -40,6 +41,7 @@ func _ready():
 	tile_renderer = get_node_or_null("../Map/TileRenderer")
 	stage_manager = get_node_or_null("../StageManager")
 	resource_manager = get_node_or_null("../ResourceManager")
+	resource_cascading = get_node_or_null("../ResourceCascading")
 	replayability_system = get_node_or_null("../ReplayabilitySystem")
 	culture_system = get_node_or_null("../CultureSystem")
 	event_system = get_node_or_null("../EventSystem")
@@ -56,6 +58,11 @@ func _ready():
 	
 	if resource_manager:
 		resource_manager.resource_changed.connect(_on_resource_changed)
+	
+	# Connect resource cascading system
+	if resource_cascading and resource_manager:
+		resource_cascading.resource_manager = resource_manager
+		resource_cascading.critical_resource_detected.connect(_on_critical_resource_detected)
 	
 	if victory_system:
 		victory_system.victory_achieved.connect(_on_victory_achieved)
@@ -122,6 +129,14 @@ func end_turn():
 	
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.TURN_END)
+	
+	# Process resource manager turn effects
+	if resource_manager:
+		resource_manager.process_turn()
+	
+	# Apply cascading effects (food → morale → education → resistance)
+	if resource_cascading:
+		resource_cascading.apply_cascading_effects()
 	
 	# Check for defeat conditions
 	if victory_system:
@@ -350,3 +365,12 @@ func _trigger_game_over(outcome: String, details: String):
 			final_outcome.score.rank
 		]
 		hud.show_notification(message)
+
+# Handle critical resource detection
+func _on_critical_resource_detected(resource_type: String, value: float):
+	if hud:
+		var message = "WARNING: %s is critically low (%.1f)!" % [resource_type.capitalize(), value]
+		hud.show_notification(message)
+	
+	if audio_manager:
+		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)

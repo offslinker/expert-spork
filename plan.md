@@ -85,7 +85,7 @@
 
 ## Next Priority Features for MVP (20 Features)
 
-[ ] Implement comprehensive resource cascading effects (food→morale→education→culture output)
+[x] Implement comprehensive resource cascading effects (food→morale→education→culture output)
 [ ] Create colonial extermination risk triggers based on cultural flourishing thresholds
 [ ] Build dependency tracking system for foreign military assistance consequences
 [ ] Implement narrative event consequence tracking spanning across game stages
