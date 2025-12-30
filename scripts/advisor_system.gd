@@ -700,4 +700,3 @@ func demonstrate_advisor_system(game_context: Dictionary):
 		print("  %s: '%s'" % ["Thoughtful Sage", message3.message])
 	
 	print("\n=== END DEMONSTRATION ===\n")
-

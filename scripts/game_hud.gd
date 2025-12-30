@@ -53,20 +53,23 @@ func _ready():
 	
 	if action_menu:
 		action_menu.action_selected.connect(_on_action_selected)
-		_refresh_action_menu()
 	
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
+	
+	# Refresh action menu after everything is initialized
+	await get_tree().create_timer(0.5).timeout
+	_refresh_action_menu()
 
 func _scale_ui():
 	var viewport_size = get_viewport().get_visible_rect().size
 	var base_size = Vector2(1920, 1080)
 	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
 	
-	var title_font_size = int(20 * scale_factor)
-	var header_font_size = int(22 * scale_factor)  # Larger for headers
-	var label_font_size = int(16 * scale_factor)
-	var button_font_size = int(18 * scale_factor)
+	var title_font_size = int(28 * scale_factor)  # Increased from 20
+	var header_font_size = int(26 * scale_factor)  # Increased from 22
+	var label_font_size = int(20 * scale_factor)  # Increased from 16
+	var button_font_size = int(22 * scale_factor)  # Increased from 18
 	
 	# Scale main labels
 	turn_label.add_theme_font_size_override("font_size", title_font_size)
@@ -162,6 +165,12 @@ func _refresh_action_menu():
 		var label = Label.new()
 		label.text = "No actions available"
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		# Apply scaling to dynamically created label
+		var viewport_size = get_viewport().get_visible_rect().size
+		var base_size = Vector2(1920, 1080)
+		var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+		var label_font_size = int(20 * scale_factor)
+		label.add_theme_font_size_override("font_size", label_font_size)
 		action_menu_container.add_child(label)
 		return
 	
@@ -172,6 +181,13 @@ func _refresh_action_menu():
 		button.custom_minimum_size = Vector2(200, 40)
 		button.pressed.connect(_on_action_button_pressed.bind(action.id))
 		button.mouse_entered.connect(_on_action_button_hover.bind(action))
+		
+		# Apply scaling to dynamically created buttons
+		var viewport_size = get_viewport().get_visible_rect().size
+		var base_size = Vector2(1920, 1080)
+		var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+		var button_font_size = int(22 * scale_factor)
+		button.add_theme_font_size_override("font_size", button_font_size)
 		
 		# Add tooltip
 		var tooltip = action.description

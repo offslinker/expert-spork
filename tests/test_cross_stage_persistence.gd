@@ -9,13 +9,9 @@ func before_each():
 	persistence_system = load("res://scripts/cross_stage_persistence.gd").new()
 	add_child_autofree(persistence_system)
 	
-	# Create mock narrative consequence system
-	narrative_consequence = Node.new()
+	# Create mock narrative consequence system using the mock script
+	narrative_consequence = load("res://tests/mock_narrative_consequence.gd").new()
 	narrative_consequence.name = "NarrativeConsequence"
-	narrative_consequence.choice_history = []
-	narrative_consequence.pending_consequences = {}
-	narrative_consequence.resolved_consequences = []
-	narrative_consequence.set_script(load("res://scripts/narrative_consequence.gd"))
 	persistence_system.add_child(narrative_consequence)
 
 func after_each():

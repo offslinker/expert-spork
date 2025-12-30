@@ -53,20 +53,15 @@ else
 fi
 echo ""
 
-# echo "Step 3: Running unit tests..."
-# echo "--------------------------------------"
-# if [ -d "$PROJECT_PATH/addons/gut" ]; then
-#     echo "Running GUT tests..."
-#     if $GODOT_BIN --headless --path "$PROJECT_PATH" -d -s addons/gut/gut_cmdln.gd 2>&1 | tee /tmp/godot_tests.log; then
-#         echo -e "${GREEN}✓ Tests completed${NC}"
-#     else
-#         echo -e "${YELLOW}⚠ GUT tests may have issues (check output above)${NC}"
-#     fi
-# else
-#     echo -e "${YELLOW}⚠ GUT addon not found - skipping unit tests${NC}"
-#     echo "Install GUT from: https://github.com/bitwes/Gut"
-# fi
-# echo ""
+echo "Step 3: Running unit tests..."
+echo "--------------------------------------"
+if [ -d "$PROJECT_PATH/addons/gut" ]; then
+  ./run_tests.sh
+else
+    echo -e "${YELLOW}⚠ GUT addon not found - skipping unit tests${NC}"
+    echo "Install GUT from: https://github.com/bitwes/Gut"
+fi
+echo ""
 
 echo "================================================"
 if [ $VALIDATION_FAILED -eq 0 ]; then

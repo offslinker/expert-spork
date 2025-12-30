@@ -292,11 +292,11 @@ func _has_enough_resource(resource: String, amount: int) -> bool:
 	
 	match resource:
 		"food":
-			return resource_manager.get_food() >= amount
+			return resource_manager.get_resource("food") >= amount
 		"morale":
-			return resource_manager.get_morale() >= amount
+			return resource_manager.get_resource("morale") >= amount
 		"education":
-			return resource_manager.get_education() >= amount
+			return resource_manager.get_resource("education") >= amount
 	
 	return true
 

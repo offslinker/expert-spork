@@ -7,12 +7,15 @@ func before_each():
 	visualizer = load("res://scripts/consequence_tree_visualizer.gd").new()
 	add_child_autofree(visualizer)
 	
-	# Create mock consequence tracker
+	# Create mock consequence tracker with proper properties
 	mock_consequence_tracker = Node.new()
-	mock_consequence_tracker.choice_history = []
-	mock_consequence_tracker.pending_consequences = {}
-	mock_consequence_tracker.consequence_chains = {}
+	mock_consequence_tracker.set_meta("choice_history", [])
+	mock_consequence_tracker.set_meta("pending_consequences", {})
+	mock_consequence_tracker.set_meta("consequence_chains", {})
 	add_child_autofree(mock_consequence_tracker)
+	
+	# Add getter methods to mock
+	mock_consequence_tracker.set_script(load("res://tests/mock_consequence_tracker.gd"))
 
 func test_initialization():
 	assert_not_null(visualizer)

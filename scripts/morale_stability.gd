@@ -92,7 +92,7 @@ func calculate_average_territory_happiness() -> float:
 	var player_territories = []
 	for pos in territory_control.territories.keys():
 		var territory = territory_control.territories[pos]
-		if territory.owner == "player":
+		if territory.get_dominant_loyalty() == "native":
 			player_territories.append(territory)
 	
 	if player_territories.is_empty():

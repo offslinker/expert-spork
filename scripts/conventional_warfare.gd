@@ -332,7 +332,7 @@ func get_guerrilla_viability() -> float:
 	
 	# Factors that affect guerrilla viability
 	if resource_manager:
-		var morale = resource_manager.get_morale()
+		var morale = resource_manager.get_resource("morale")
 		base_viability += (morale - 50.0) * 0.3
 	
 	return clampf(base_viability, 0.0, 100.0)

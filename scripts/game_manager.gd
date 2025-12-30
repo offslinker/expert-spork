@@ -587,7 +587,7 @@ func _on_critical_resource_detected(resource_type: String, value: float):
 		hud.show_notification(message)
 	
 	if audio_manager:
-		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+		audio_manager.play_sfx(audio_manager.SFX.RESOURCE_LOSS)
 
 # Handle critical extermination risk
 func _on_extermination_risk_critical(risk_level: float, trigger_type: String):
@@ -599,7 +599,7 @@ func _on_extermination_risk_critical(risk_level: float, trigger_type: String):
 		hud.show_notification(message)
 	
 	if audio_manager:
-		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+		audio_manager.play_sfx(audio_manager.SFX.RESOURCE_LOSS)
 
 # Handle imminent extermination
 func _on_extermination_imminent(severity: String):
@@ -608,7 +608,7 @@ func _on_extermination_imminent(severity: String):
 		hud.show_notification(message)
 	
 	if audio_manager:
-		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+		audio_manager.play_sfx(audio_manager.SFX.RESOURCE_LOSS)
 
 func _on_critical_unhappiness():
 	if hud:
@@ -616,7 +616,7 @@ func _on_critical_unhappiness():
 		hud.show_notification(message)
 	
 	if audio_manager:
-		audio_manager.play_sfx(audio_manager.SFX.NEGATIVE)
+		audio_manager.play_sfx(audio_manager.SFX.RESOURCE_LOSS)
 	
 	# Apply additional effects for critical unhappiness
 	if resource_manager:

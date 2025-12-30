@@ -306,6 +306,13 @@ func get_contested_village_count() -> int:
 func get_total_villages() -> int:
 	return village_conversion_status.size()
 
+func get_unconverted_percentage() -> float:
+	var total = get_total_villages()
+	if total == 0:
+		return 100.0
+	var native = get_native_village_count()
+	return (native / float(total)) * 100.0
+
 func get_conversion_statistics() -> Dictionary:
 	var effects = calculate_conversion_effects()
 	

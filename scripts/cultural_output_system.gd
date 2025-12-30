@@ -96,7 +96,7 @@ func calculate_great_people_multiplier() -> float:
 		return 1.0
 	
 	# Each great person adds 15% to cultural output
-	var count = great_people_system.get_active_great_people().size()
+	var count = great_people_system.get_active_people().size()
 	return 1.0 + (count * 0.15)
 
 func create_cultural_work(turn: int) -> Dictionary:
@@ -176,7 +176,7 @@ func calculate_quality() -> float:
 	
 	# Great people boost quality
 	if great_people_system:
-		var gp_count = great_people_system.get_active_great_people().size()
+		var gp_count = great_people_system.get_active_people().size()
 		base_quality += gp_count * 5.0  # +5 per great person
 	
 	# Random variation ±15
@@ -205,10 +205,11 @@ func generate_work_id() -> String:
 func select_creator() -> String:
 	# Check if a great person created this
 	if great_people_system and randf() < 0.3:  # 30% chance
-		var great_people = great_people_system.get_active_great_people()
-		if great_people.size() > 0:
-			var gp = great_people[randi() % great_people.size()]
-			return gp.name if gp.has("name") else "Unknown Great Person"
+		var great_people_ids = great_people_system.get_active_people()
+		if great_people_ids.size() > 0:
+			var person_id = great_people_ids[randi() % great_people_ids.size()]
+			var person = great_people_system.get_person(person_id)
+			return person.name if person else "Unknown Great Person"
 	
 	# Otherwise anonymous or collective
 	var creators = [
