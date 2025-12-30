@@ -58,7 +58,7 @@
 [ ] Create player choice consequence tree visualization for narrative clarity
 [x] Build Stage 3 armed resistance path with military unit management mechanics
 [x] Implement hidden supply line mechanics with civilian reprisal consequences
-[ ] Build foreign military assistance dependency tracking with sovereignty impacts
+[x] Build foreign military assistance dependency tracking with sovereignty impacts
 [ ] Create Stage 3 cultural renaissance soft power mechanics and influence projection
 [ ] Implement population conversion resistance mechanics during cultural competition
 [ ] Build performance optimization for procedural generation and event systems
