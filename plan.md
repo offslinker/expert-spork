@@ -62,7 +62,7 @@
 ## New Features to Implement (Prioritized for MVP - 20 Features)
 
 [x] Implement guerrilla tactics mechanics for armed resistance path
-[ ] Create fortification system for defensive strategies
+[x] Create fortification system for defensive strategies
 [ ] Build hidden supply line disruption mechanics with risk/reward balance
 [ ] Implement colonial reprisal system triggered by player actions
 [ ] Create foreign military assistance system with dependency consequences
