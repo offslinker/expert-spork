@@ -5,6 +5,9 @@ var mod_loader
 var data_loader
 
 func before_each():
+	# Clean up mods directory
+	_clean_mods_directory()
+	
 	modding_system = load("res://scripts/modding_system.gd").new()
 	add_child(modding_system)
 	
@@ -16,6 +19,33 @@ func before_each():
 	
 	mod_loader.setup(modding_system, data_loader)
 	data_loader.set_modding_system(modding_system)
+
+func _clean_mods_directory():
+	var dir = DirAccess.open("user://mods/")
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			if dir.current_is_dir() and not file_name.begins_with("."):
+				_delete_directory_recursive("user://mods/" + file_name)
+			file_name = dir.get_next()
+		dir.list_dir_end()
+
+func _delete_directory_recursive(path: String):
+	var dir = DirAccess.open(path)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			var full_path = path + "/" + file_name
+			if dir.current_is_dir():
+				if not file_name.begins_with("."):
+					_delete_directory_recursive(full_path)
+			else:
+				dir.remove(file_name)
+			file_name = dir.get_next()
+		dir.list_dir_end()
+	DirAccess.remove_absolute(path)
 
 func after_each():
 	if modding_system:

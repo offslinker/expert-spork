@@ -183,7 +183,7 @@ func calculate_food_to_morale_cascade() -> float:
 	
 	# Extra penalty for critical food levels
 	if food_percentage < THRESHOLDS.critical:
-		effect -= 3.0  # Catastrophic morale loss
+		effect -= 4.0  # Catastrophic morale loss
 	
 	return effect
 
@@ -213,7 +213,7 @@ func calculate_education_to_resistance_cascade() -> float:
 	# Bonus for high education
 	var education_percentage = resource_manager.get_resource_percentage("education")
 	if education_percentage > THRESHOLDS.high:
-		effect += 0.7
+		effect += 1.0  # Significant bonus for high education
 	
 	return effect
 
