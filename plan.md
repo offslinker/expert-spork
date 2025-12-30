@@ -22,7 +22,7 @@
 [x] Build victory condition system (dignified survival, cultural rebirth, global recognition)
 [x] Create procedural cultural asset generation for high replayability
 [x] Implement start screen and main menu UI with "Start Game" and "Load Game" options
-[ ] Design in-game HUD displaying turn number, resources, and current objectives
+[x] Design in-game HUD displaying turn number, resources, and current objectives
 [ ] Create pause menu with options to save, load, and adjust settings
 [ ] Implement basic sound effects for UI interactions and game events
 [ ] Add background music tracks for different game stages

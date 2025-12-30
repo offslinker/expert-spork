@@ -31,6 +31,11 @@ func start_game():
 	
 	game = game_scene.instantiate()
 	add_child(game)
+	
+	var pause_menu = game.get_node_or_null("PauseMenu")
+	if pause_menu:
+		pause_menu.main_menu_pressed.connect(_on_return_to_main_menu)
+	
 	current_state = GameState.PLAYING
 
 func _on_start_game():
@@ -43,3 +48,7 @@ func _on_load_game():
 func _on_quit_game():
 	print("Quitting game...")
 	get_tree().quit()
+
+func _on_return_to_main_menu():
+	print("Returning to main menu...")
+	show_main_menu()
