@@ -317,7 +317,7 @@
 
 [x] Create guerrilla warfare balancing with meaningful risk-reward choices
 [x] Implement cascading resource effects with visible gameplay impact
-[ ] Build cultural reclamation mechanics with strategic depth
+[x] Build cultural reclamation mechanics with strategic depth
 [ ] Build Stage 1 symbolic exploration mechanics (being "discovered" rather than discovering)
 [ ] Create Stage 2 cultural flourishing risk mechanics with extermination triggers
 [ ] Implement Great People inspiration mechanics for internal movements
