@@ -43,6 +43,7 @@ var cultural_asset_visualization
 var end_game_summary
 var narrative_consequence
 var ui_theme_manager
+var cultural_output_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -92,6 +93,7 @@ func _ready():
 	end_game_summary = get_node_or_null("../EndGameSummary")
 	narrative_consequence = get_node_or_null("../NarrativeConsequence")
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
+	cultural_output_system = get_node_or_null("../CulturalOutputSystem")
 	
 	# Setup UI theme manager
 	if ui_theme_manager and stage_manager:
@@ -151,6 +153,11 @@ func _ready():
 		education_impact.resource_manager = resource_manager
 		education_impact.culture_system = culture_system
 		education_impact.development_system = development_system
+	
+	# Connect cultural output system
+	if cultural_output_system and resource_manager and culture_system and education_impact:
+		var great_people = get_node_or_null("../GreatPeopleSystem")
+		cultural_output_system.initialize(resource_manager, culture_system, education_impact, great_people)
 	
 	# Connect resistance scaling system
 	if resistance_scaling and resource_manager:
@@ -250,6 +257,10 @@ func end_turn():
 	# Process education impact system
 	if education_impact:
 		education_impact.process_turn()
+	
+	# Process cultural output system
+	if cultural_output_system:
+		cultural_output_system.process_turn(current_turn)
 	
 	# Process resistance scaling system (only in Colonial and Liberation stages)
 	if resistance_scaling and stage_manager:

@@ -32,6 +32,7 @@
 [ext_resource type="Script" path="res://scripts/international_legitimacy.gd" id="11_legitimacy"]
 [ext_resource type="Script" path="res://scripts/morale_stability.gd" id="11_morale_stability"]
 [ext_resource type="Script" path="res://scripts/education_impact.gd" id="11_education_impact"]
+[ext_resource type="Script" path="res://scripts/cultural_output_system.gd" id="11_cultural_output"]
 [ext_resource type="Script" path="res://scripts/resistance_scaling.gd" id="11_resistance_scaling"]
 [ext_resource type="Script" path="res://scripts/resource_cascading.gd" id="11_cascading"]
 [ext_resource type="Script" path="res://scripts/dependency_system.gd" id="11_dependency"]
@@ -146,6 +147,9 @@ script = ExtResource("11_morale_stability")
 
 [node name="EducationImpact" type="Node" parent="."]
 script = ExtResource("11_education_impact")
+
+[node name="CulturalOutputSystem" type="Node" parent="."]
+script = ExtResource("11_cultural_output")
 
 [node name="ResistanceScaling" type="Node" parent="."]
 script = ExtResource("11_resistance_scaling")
