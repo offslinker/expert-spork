@@ -156,7 +156,7 @@
 
 [x] Create settings menu with game options, audio controls, and language switching
 [x] Build comprehensive action menu system with stage-appropriate contextual options
-[ ] Implement tutorial system explaining core mechanics for each stage transition
+[x] Implement tutorial system explaining core mechanics for each stage transition
 [ ] Build localization file format specification and parser system
 [ ] Build territory control mechanics showing population loyalty and cultural alignment
 [ ] Create peace treaty mechanics for armed resistance victory path
