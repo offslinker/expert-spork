@@ -59,15 +59,15 @@
 [x] Build Stage 3 armed resistance path with military unit management mechanics
 [x] Implement hidden supply line mechanics with civilian reprisal consequences
 [x] Build foreign military assistance dependency tracking with sovereignty impacts
-[ ] Create Stage 3 cultural renaissance soft power mechanics and influence projection
-[ ] Implement population conversion resistance mechanics during cultural competition
+[x] Create Stage 3 cultural renaissance soft power mechanics and influence projection
+[x] Implement population conversion resistance mechanics during cultural competition
 [ ] Build performance optimization for procedural generation and event systems
 [ ] Build final integration testing, bug fixing, and MVP polish phase
 [ ] Implement Stage 1 internal development depth with meaningful choices
 [ ] Build Stage 2 cultural suppression with player agency and resistance options
-[ ] Create colonizer cultural influence centers with competitive mechanics
-[ ] Implement Great People theft/protection system with strategic consequences
-[ ] Build population loyalty system showing cultural alignment shifts
+[x] Create colonizer cultural influence centers with competitive mechanics
+[x] Implement Great People theft/protection system with strategic consequences
+[x] Build population loyalty system showing cultural alignment shifts
 [ ] Create diplomatic peace treaty mechanics for armed resistance victory path
 [ ] Implement multiple ending variations based on player choices and paths
 [ ] Build resource scarcity and allocation decision mechanics
