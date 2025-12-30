@@ -77,7 +77,7 @@
 [x] Create Stage 2 dangerous flourishing mechanics with extermination risk
 [x] Implement Stage 3 sovereignty vs dependency choice visualization
 [x] Build global recognition soft power metrics and milestone system
-[ ] Create narrative consequence persistence across all three stages
+[x] Create narrative consequence persistence across all three stages
 [ ] Implement symbolic "observe, endure, resist, transform" core loop
 [ ] Build replayability through subset randomization of available options
 [ ] Create historical figure advisor system with contextual guidance
