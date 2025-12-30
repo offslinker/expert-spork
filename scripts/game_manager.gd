@@ -44,6 +44,7 @@ var end_game_summary
 var narrative_consequence
 var ui_theme_manager
 var cultural_output_system
+var foundational_bonus_tracker
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -94,6 +95,7 @@ func _ready():
 	narrative_consequence = get_node_or_null("../NarrativeConsequence")
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
 	cultural_output_system = get_node_or_null("../CulturalOutputSystem")
+	foundational_bonus_tracker = get_node_or_null("../FoundationalBonusTracker")
 	
 	# Setup UI theme manager
 	if ui_theme_manager and stage_manager:
@@ -158,6 +160,10 @@ func _ready():
 	if cultural_output_system and resource_manager and culture_system and education_impact:
 		var great_people = get_node_or_null("../GreatPeopleSystem")
 		cultural_output_system.initialize(resource_manager, culture_system, education_impact, great_people)
+	
+	# Connect foundational bonus tracker
+	if foundational_bonus_tracker and development_system and stage_manager and resource_manager:
+		foundational_bonus_tracker.initialize(development_system, stage_manager, resource_manager)
 	
 	# Connect resistance scaling system
 	if resistance_scaling and resource_manager:

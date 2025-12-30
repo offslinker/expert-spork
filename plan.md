@@ -73,7 +73,7 @@
 [x] Build resource scarcity and allocation decision mechanics
 [x] Create morale breakdown triggers with cascading effects on population
 [x] Implement cultural output generation with quality and influence metrics
-[ ] Build Stage 1 foundational bonuses that meaningfully impact later stages
+[x] Build Stage 1 foundational bonuses that meaningfully impact later stages
 [ ] Create Stage 2 dangerous flourishing mechanics with extermination risk
 [ ] Implement Stage 3 sovereignty vs dependency choice visualization
 [ ] Build global recognition soft power metrics and milestone system
