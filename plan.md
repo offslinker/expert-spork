@@ -94,7 +94,7 @@
 [x] Make sure the tutorial window can be closed with a button
 [x] Make stages 10 turns long instead of 20
 [x] Add custom events that pop up each 3 turns (with no effects for beginning)
-[ ] Support mouse tool-tips when navigating the UI
+[x] Support mouse tool-tips when navigating the UI
 [ ] Implement comprehensive playtesting and balance iteration process
 [ ] Build final MVP polish, optimization, and release preparation
 
