@@ -85,23 +85,23 @@
 
 ## Next Priority Features for MVP (20 Features)
 
-[x] Implement comprehensive resource cascading effects (food→morale→education→culture output)
-[x] Create colonial extermination risk triggers based on cultural flourishing thresholds
-[x] Build dependency tracking system for foreign military assistance consequences
 [ ] Implement narrative event consequence tracking spanning across game stages
 [ ] Create AI behavior system for foreign empire expansion and cultural competition
 [ ] Build game balance system for resource generation and depletion rates
 [ ] Implement save/load game system with complete state persistence
 [ ] Create settings menu with game options, audio controls, and language switching
 [ ] Build end game summary screen showing player choices, paths taken, and outcomes
-[ ] Implement modding support infrastructure with UUID-based content identification
-[ ] Create mod loader system for seamless custom content integration
 [ ] Build comprehensive action menu system with stage-appropriate contextual options
 [ ] Implement tutorial system explaining core mechanics for each stage transition
-[ ] Create cultural asset export/summary generation script for mod documentation
 [ ] Build localization file format specification and parser system
 [ ] Implement resistance movement scaling based on suppression levels and morale
-[ ] Create achievement/milestone tracking for significant narrative moments
 [ ] Build territory control mechanics showing population loyalty and cultural alignment
 [ ] Implement diplomatic interaction system with foreign powers during Stage 3
+[ ] Create peace treaty mechanics for armed resistance victory path
+[ ] Build conventional warfare impossibility mechanics with empire military superiority
+[ ] Implement territorial integrity maintenance mechanics for survival victory
+[ ] Create international legitimacy system for diplomatic autonomy victory
+[ ] Build morale stability system with population happiness tracking
+[ ] Implement education impact on cultural output and resistance capability
+[ ] Create narrative-driven historical figure advisor system
 [ ] Polish and balance core gameplay loop across all three stages for MVP release
