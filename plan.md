@@ -247,7 +247,7 @@
 ## MVP Features - Final Priority List (20 Features)
 
 [x] Create mod loader system for seamless custom content integration
-[ ] Build content summary generator script for all game items including mods
+[x] Build content summary generator script for all game items including mods
 [ ] Implement event state tracking for improved procedural generation
 [ ] Create cultural asset visualization system on game map
 [ ] Build dependency consequences visualization for military assistance choices
