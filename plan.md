@@ -39,3 +39,22 @@
 [ ] Create Great People emergence system (poets, philosophers, revolutionaries)
 [ ] Build cultural identity maintenance mechanics during occupation
 [x] Implement balanced replayability system (subset selection from large option pool)
+[ ] Design and implement military resistance mechanics with unit types and supply lines
+[ ] Create fortification building system for defensive gameplay
+[ ] Implement guerrilla tactics mechanics for military resistance path
+[ ] Build foreign military alliance system with long-term consequences
+[ ] Design hidden supply line attack mechanics with civilian population risks
+[ ] Create cultural influence center competition system
+[ ] Implement population conversion mechanics by colonizers
+[ ] Build great people and cultural asset theft/reclamation system
+[ ] Design cultural renaissance path with soft power projection
+[ ] Create map visualization system with cultural influence indicators
+[ ] Implement comprehensive UI for resource displays and action menus
+[ ] Build event narrative presentation system
+[ ] Design clean and minimalistic UI focusing on clarity
+[ ] Implement peace treaty mechanics for military resistance path
+[ ] Create multiple victory condition evaluation system
+[ ] Build AI behavior for foreign empire expansion and warfare
+[ ] Implement hidden inter-empire relations and conflict simulation
+[ ] Design procedural event generation based on dynamic game state
+[ ] Create trait emergence system during gameplay
