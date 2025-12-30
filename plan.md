@@ -69,7 +69,7 @@
 [x] Build cultural renaissance path mechanics with soft power projection
 [x] Implement cultural reclamation mechanics to counter colonizer influence
 [x] Create cultural dominance competition system between player and colonizer
-[ ] Build great people stealing/protection mechanics
+[x] Build great people stealing/protection mechanics
 [ ] Implement population conversion and reconversion systems
 [ ] Build procedural event generation based on current game state
 [ ] Implement dynamic cultural trait emergence during gameplay
