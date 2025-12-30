@@ -38,6 +38,16 @@
 
 ## MVP Features (Prioritized - Top 20)
 
+[ ] Make sure the game scales with different resolutions and aspect ratios
+[ ] Implement turn-based game loop with basic input handling
+[ ] Create basic map with village territories and fog of colonization
+[ ] Build cultural traits and spiritual practices system for Stage 1
+[ ] Implement internal development mechanics (minor technologies, cultural bonuses)
+[ ] Create foundational bonuses system (ancestral wisdom, artisan skills)
+[ ] Design text-based data storage system (YAML/JSON) for descriptions and events
+[ ] Create Great People system with text file storage for historical figures
+[ ] Implement progressive image system for Great People (silhouette → detailed)
+[ ] Build foreign empire AI that expands from outside visible map
 [ ] Implement simple stylized visual assets (villages, territories, basic UI elements)
 [ ] Create Great People emergence system with poets, philosophers, revolutionaries
 [ ] Build cultural identity maintenance mechanics during colonial occupation

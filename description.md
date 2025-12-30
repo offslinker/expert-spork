@@ -23,21 +23,28 @@ Cultural flourishing is possible but dangerous: too much progress may trigger ex
 
 Military liberation is an option, but comes with dependency on external powers and long-term consequences.
 
+The colonizer actively establishes cultural influence centers within player territory, converting portions of the population and attempting to steal great people and cultural assets. Players must actively compete for cultural dominance while maintaining their identity against systematic suppression.
+
 
 ## Stage 3: Postcolonial Liberation
 
 The player chooses between armed resistance or cultural renaissance.
 
-Armed resistance path involves military unit management and potential dependency on foreign military assistance with long-term consequences. The goal is eventually to protect some army and force peace treaties. It is impossible to beat foreign empires militarily. 
-There should be some hidden way to beat their military forces by attacking their supply lines or something like that. But it is very hard to do that and it might backfire badly on civilian population.
-TODO: Design detailed mechanics for military resistance, including unit types, supply lines, and foreign alliances. Building fortifications and guerrilla tactics should be part of the gameplay. 
+Armed resistance path involves military unit management and potential dependency on foreign military assistance with long-term consequences. The goal is eventually to protect some army and force peace treaties. It is impossible to beat foreign empires militarily through conventional warfare.
+
+Guerrilla tactics and fortifications form the core defensive strategy. Hidden supply line disruption mechanics offer a high-risk, high-reward path to weaken colonial forces, though such attacks may trigger severe civilian reprisals. Foreign military assistance provides temporary advantages but creates lasting dependencies that affect postcolonial sovereignty. Players must carefully balance immediate military needs against long-term political autonomy. 
 
 Cultural renaissance path focuses on cultural output, influence building, and soft power projection. The colonizers will build their own cultural influence centers in the player’s territory, so the player must compete for cultural dominance.
-They will convert some population to their culture and steal great people and cultural assets. The player must find ways to reclaim and revitalize their culture.
+They will convert some population to their culture and steal great people and cultural assets. The player must find ways to reclaim and revitalize their culture through strategic cultural investments and narrative choices.
 
-Resource management becomes critical: balancing food, morale, and education while avoiding collapse.
+Resource management becomes critical: balancing food, morale, and education while avoiding collapse. Each resource type has cascading effects on population stability, cultural output, and resistance capabilities.
 
-Victory is not domination, but dignified survival, cultural rebirth, or global recognition. Multiple victory conditions allow for different play styles and narrative outcomes.
+Victory is not domination, but dignified survival, cultural rebirth, or global recognition. Multiple victory conditions allow for different play styles and narrative outcomes:
+* Survival: Maintain national identity and territorial integrity through the occupation period
+* Cultural Rebirth: Achieve cultural dominance and reclaim population from colonizer influence
+* Global Recognition: Gain international support and legitimacy for independence through soft power
+* Diplomatic Autonomy: Successfully navigate postcolonial geopolitics to establish a sovereign nation recognized by former colonial powers
+TODO: add more victory conditions.
 
 ## Stylization & Realism
 
