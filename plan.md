@@ -270,7 +270,7 @@
 ## MVP Priority Features - Current Implementation (20 Features)
 
 [x] Build dependency consequences visualization for military assistance choices
-[ ] Implement diplomatic interaction system with foreign powers in Stage 3
+[x] Implement diplomatic interaction system with foreign powers in Stage 3
 [ ] Create narrative-driven historical figure advisor system
 [ ] Implement end game summary screen showing player journey and outcomes
 [ ] Build comprehensive testing for all victory conditions
