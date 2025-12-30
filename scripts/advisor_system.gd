@@ -594,3 +594,110 @@ func restore_advisor_state(state: Dictionary):
 		message_history = state.message_history
 	if state.has("advisor_opinions"):
 		advisor_opinions = state.advisor_opinions
+
+# Get contextual guidance summary for player
+func get_contextual_guidance_summary() -> String:
+	"""Generate a summary of current advisor guidance for the player"""
+	
+	if active_advisors.size() == 0:
+		return "No advisors are currently available to provide guidance."
+	
+	var summary = "=== ADVISOR GUIDANCE ===\n\n"
+	
+	for advisor_id in active_advisors:
+		var advisor = active_advisors[advisor_id]
+		var archetype = ADVISOR_ARCHETYPES.get(advisor.archetype, {})
+		
+		summary += "%s (%s)\n" % [advisor.name, advisor.archetype.capitalize()]
+		summary += "  Focus: %s\n" % ", ".join(archetype.get("focus_areas", []))
+		
+		# Show recent message if available
+		if message_history.has(advisor_id) and message_history[advisor_id].size() > 0:
+			var recent = message_history[advisor_id][-1]
+			summary += "  Latest: \"%s\"\n" % recent.message
+		
+		# Show opinion if available
+		if advisor_opinions.has(advisor_id):
+			var opinion = advisor_opinions[advisor_id]
+			summary += "  Opinion: %s (%.0f/100)\n" % [
+				_get_sentiment_description(opinion),
+				opinion
+			]
+		
+		summary += "\n"
+	
+	return summary
+
+func _get_sentiment_description(opinion: float) -> String:
+	"""Convert numeric opinion to descriptive text"""
+	if opinion >= 80:
+		return "Strongly supportive"
+	elif opinion >= 60:
+		return "Supportive"
+	elif opinion >= 40:
+		return "Neutral"
+	elif opinion >= 20:
+		return "Critical"
+	else:
+		return "Strongly opposed"
+
+# Demonstrate advisor system capabilities
+func demonstrate_advisor_system(game_context: Dictionary):
+	"""Show how advisors provide contextual guidance"""
+	
+	print("\n=== ADVISOR SYSTEM DEMONSTRATION ===\n")
+	print("Showing how historical figures provide contextual guidance\n")
+	
+	# Register sample advisors
+	register_advisor("elder_poet", {
+		"name": "Eloquent Elder",
+		"archetype": "poet",
+		"personality": PersonalityType.IDEALISTIC
+	})
+	register_advisor("wise_philosopher", {
+		"name": "Thoughtful Sage",
+		"archetype": "philosopher",
+		"personality": PersonalityType.BALANCED
+	})
+	register_advisor("fierce_revolutionary", {
+		"name": "Bold Liberator",
+		"archetype": "revolutionary",
+		"personality": PersonalityType.BOLD
+	})
+	
+	print("Active Advisors:")
+	for advisor_id in active_advisors:
+		var advisor = active_advisors[advisor_id]
+		print("  - %s (%s)" % [advisor.name, advisor.archetype])
+	print()
+	
+	# Simulate different game situations
+	print("Situation 1: Cultural suppression is increasing")
+	var messages1 = get_advisor_messages({
+		"stage": 1,  # Colonial
+		"cultural_suppression": 80,
+		"morale": 40
+	}, 1)
+	if messages1.size() > 0:
+		print("  %s: '%s'" % [messages1[0].figure_name, messages1[0].message])
+	
+	print("\nSituation 2: Considering armed resistance")
+	var message2 = request_specific_advice("fierce_revolutionary", "military_action", {
+		"stage": 2,  # Liberation
+		"military_strength": 60,
+		"foreign_support": 30
+	})
+	if message2:
+		print("  %s: '%s'" % ["Bold Liberator", message2.message])
+	
+	print("\nSituation 3: Moral dilemma about foreign aid")
+	var message3 = request_specific_advice("wise_philosopher", "sovereignty_vs_aid", {
+		"stage": 2,
+		"offered_foreign_aid": true,
+		"sovereignty_risk": 70
+	})
+	if message3:
+		print("  %s: '%s'" % ["Thoughtful Sage", message3.message])
+	
+	print("\n=== END DEMONSTRATION ===\n")
+
