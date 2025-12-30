@@ -29,9 +29,8 @@ func _ready():
 		_load_great_people()
 
 func _load_great_people():
-	var people_data = data_loader.load_great_people()
-	if great_people_system and people_data.has("great_people"):
-		great_people_system.load_great_people_from_data(people_data.great_people)
+	if great_people_system and data_loader.great_people_data.has("great_people"):
+		great_people_system.load_great_people_from_data(data_loader.great_people_data.great_people)
 		print("Great People loaded for emergence system")
 
 func _on_turn_ended():

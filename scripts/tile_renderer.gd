@@ -137,8 +137,8 @@ func _get_fog_color(visibility) -> Color:
 			return COLORS.fog_hidden
 
 func _get_influence_color(tile) -> Color:
-	var player_influence = tile.cultural_influence if tile.has("cultural_influence") else 0.0
-	var colonial_influence = tile.colonial_influence if tile.has("colonial_influence") else 0.0
+	var player_influence = tile.cultural_influence
+	var colonial_influence = tile.colonial_influence
 	
 	# Show the dominant influence
 	if player_influence > colonial_influence and player_influence > 20.0:
