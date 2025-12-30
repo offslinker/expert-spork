@@ -270,7 +270,7 @@
 ## MVP Priority Features - Next Sprint (20 Features)
 
 [x] Implement event state tracking for improved procedural generation
-[ ] Create cultural asset visualization system on game map
+[x] Create cultural asset visualization system on game map
 [ ] Build dependency consequences visualization for military assistance choices
 [ ] Implement diplomatic interaction system with foreign powers in Stage 3
 [ ] Create narrative-driven historical figure advisor system
