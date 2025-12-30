@@ -17,6 +17,8 @@ func _ready():
 func _setup_audio_manager():
 	audio_manager = preload("res://scripts/audio_manager.gd").new()
 	add_child(audio_manager)
+	await get_tree().process_frame
+	audio_manager.play_music(audio_manager.MusicTrack.MENU)
 
 func show_main_menu():
 	if game:
@@ -30,6 +32,7 @@ func show_main_menu():
 	main_menu.load_game_pressed.connect(_on_load_game)
 	main_menu.quit_game_pressed.connect(_on_quit_game)
 	current_state = GameState.MENU
+	audio_manager.play_music(audio_manager.MusicTrack.MENU)
 
 func start_game():
 	if main_menu:
@@ -43,7 +46,21 @@ func start_game():
 	if pause_menu:
 		pause_menu.main_menu_pressed.connect(_on_return_to_main_menu)
 	
+	var stage_manager = game.get_node_or_null("StageManager")
+	if stage_manager:
+		stage_manager.stage_changed.connect(_on_stage_changed)
+		_on_stage_changed(stage_manager.get_current_stage())
+	
 	current_state = GameState.PLAYING
+
+func _on_stage_changed(stage: int):
+	match stage:
+		0:
+			audio_manager.play_music(audio_manager.MusicTrack.GENESIS)
+		1:
+			audio_manager.play_music(audio_manager.MusicTrack.COLONIAL)
+		2:
+			audio_manager.play_music(audio_manager.MusicTrack.LIBERATION)
 
 func _on_start_game():
 	print("Starting new game...")
