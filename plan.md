@@ -65,7 +65,7 @@
 [x] Create fortification system for defensive strategies
 [x] Build hidden supply line disruption mechanics with risk/reward balance
 [x] Implement colonial reprisal system triggered by player actions
-[ ] Create foreign military assistance system with dependency consequences
+[x] Create foreign military assistance system with dependency consequences
 [ ] Build cultural renaissance path mechanics with soft power projection
 [ ] Implement cultural reclamation mechanics to counter colonizer influence
 [ ] Create cultural dominance competition system between player and colonizer
