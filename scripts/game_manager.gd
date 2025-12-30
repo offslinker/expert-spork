@@ -40,6 +40,8 @@ var data_loader
 var content_summary_generator
 var event_state_tracker
 var cultural_asset_visualization
+var end_game_summary
+var narrative_consequence
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -86,6 +88,8 @@ func _ready():
 	content_summary_generator = get_node_or_null("../ContentSummaryGenerator")
 	event_state_tracker = get_node_or_null("../EventStateTracker")
 	cultural_asset_visualization = get_node_or_null("../Map/CulturalAssetVisualization")
+	end_game_summary = get_node_or_null("../EndGameSummary")
+	narrative_consequence = get_node_or_null("../NarrativeConsequence")
 	
 	# Setup modding system integration
 	if mod_loader and modding_system and data_loader:
@@ -148,6 +152,11 @@ func _ready():
 		var resistance_movement_node = get_node_or_null("../ResistanceMovement")
 		if resistance_movement_node:
 			resistance_scaling.resistance_movement = resistance_movement_node
+	
+	# Connect end game summary
+	if end_game_summary:
+		end_game_summary.restart_requested.connect(_on_restart_requested)
+		end_game_summary.main_menu_requested.connect(_on_main_menu_requested)
 	
 	# Generate unique playthrough content for replayability
 	_generate_playthrough_content()
@@ -476,6 +485,9 @@ func _on_victory_achieved(victory_type: String, score: int):
 		var victory_data = victory_system.VICTORY_TYPES.get(victory_type, {})
 		var message = victory_data.get("flavor_text", "Victory!")
 		hud.show_notification(message)
+	
+	# Show end game summary
+	_show_end_game_summary(victory_type, false)
 
 # Handle defeat trigger
 func _on_defeat_triggered(reason: String):
@@ -483,6 +495,9 @@ func _on_defeat_triggered(reason: String):
 	
 	if hud:
 		hud.show_notification("Game Over: " + reason)
+	
+	# Show end game summary
+	_show_end_game_summary("defeat", true, reason)
 
 # Trigger game over sequence
 func _trigger_game_over(outcome: String, details: String):
@@ -906,4 +921,169 @@ func _on_mods_loaded(mod_count: int):
 
 func _on_mod_load_error(mod_id: String, error_message: String):
 	push_error("ModLoader Error for '%s': %s" % [mod_id, error_message])
+
+# Show end game summary screen
+func _show_end_game_summary(victory_type: String, is_defeat: bool, defeat_reason: String = ""):
+	if not end_game_summary:
+		print("End game summary not available")
+		return
+	
+	# Collect game data for summary
+	var game_state = _get_game_state()
+	var final_outcome = victory_system.evaluate_game_outcome(game_state) if victory_system else {}
+	
+	# Build summary data
+	var summary_data = {
+		"victory_type": victory_type,
+		"final_score": final_outcome.get("score", {}).get("total_score", 0),
+		"turns_played": current_turn,
+		"stage_reached": stage_manager.current_stage if stage_manager else 0,
+		"key_choices": _get_key_choices(),
+		"great_people": _get_great_people_summary(),
+		"final_stats": _get_final_stats(),
+		"cultural_traits_preserved": _get_preserved_traits(),
+		"territories_held": _get_territories_held(),
+		"total_territories": _get_total_territories(),
+		"achievements": _get_achievements(final_outcome)
+	}
+	
+	# Add defeat reason if applicable
+	if is_defeat:
+		summary_data["defeat_reason"] = defeat_reason
+	
+	# Display summary
+	end_game_summary.display_summary(summary_data)
+	print("End game summary displayed")
+
+func _get_key_choices() -> Array:
+	"""Get key player choices from narrative consequence system"""
+	if not narrative_consequence:
+		return []
+	
+	var choices = []
+	var history = narrative_consequence.choice_history
+	
+	# Get up to 10 most significant choices
+	var max_choices = min(10, history.size())
+	for i in range(max_choices):
+		var choice = history[i]
+		choices.append({
+			"turn": choice.get("turn", 0),
+			"event": choice.get("event_id", "Unknown Event"),
+			"choice": choice.get("choice_data", {}).get("text", "Unknown Choice")
+		})
+	
+	return choices
+
+func _get_great_people_summary() -> Array:
+	"""Get list of great people that emerged"""
+	if not culture_system:
+		return []
+	
+	var great_people_system = get_node_or_null("../GreatPeopleSystem")
+	if not great_people_system:
+		return []
+	
+	var people = []
+	if great_people_system.has_method("get_emerged_people"):
+		var emerged = great_people_system.get_emerged_people()
+		for person in emerged:
+			people.append({
+				"name": person.get("name", "Unknown"),
+				"type": person.get("type", "unknown")
+			})
+	
+	return people
+
+func _get_final_stats() -> Dictionary:
+	"""Get final game statistics"""
+	var stats = {}
+	
+	if resource_manager:
+		stats["morale"] = int(resource_manager.get_resource("morale"))
+		stats["education_level"] = int(resource_manager.get_resource("education"))
+	
+	if cultural_identity:
+		stats["cultural_preservation"] = int(cultural_identity.get_preservation_level())
+	
+	if population_conversion:
+		stats["population_survival"] = int(population_conversion.get_unconverted_percentage())
+	
+	var territory_control = get_node_or_null("../TerritoryControl")
+	if territory_control:
+		stats["territorial_control"] = int(territory_control.get_control_percentage())
+	
+	if international_legitimacy:
+		stats["international_support"] = int(international_legitimacy.get_legitimacy_level())
+	
+	stats["independence"] = stage_manager.current_stage == 2 if stage_manager else false
+	
+	return stats
+
+func _get_preserved_traits() -> Array:
+	"""Get preserved cultural traits"""
+	if not culture_system:
+		return []
+	
+	var traits = []
+	if culture_system.has_method("get_active_traits"):
+		var active_traits = culture_system.get_active_traits()
+		for trait_item in active_traits:
+			traits.append(trait_item.get("name", "Unknown Trait"))
+	
+	return traits
+
+func _get_territories_held() -> int:
+	"""Get number of territories under player control"""
+	var territory_control = get_node_or_null("../TerritoryControl")
+	if territory_control and territory_control.has_method("get_controlled_territories"):
+		return territory_control.get_controlled_territories().size()
+	return 0
+
+func _get_total_territories() -> int:
+	"""Get total number of territories"""
+	if map and map.has_method("get_total_territories"):
+		return map.get_total_territories()
+	return 12  # Default fallback
+
+func _get_achievements(final_outcome: Dictionary) -> Array:
+	"""Get achievements based on game outcome"""
+	var achievements = []
+	
+	# Add victory-specific achievements
+	if final_outcome.has("victories"):
+		for victory in final_outcome.victories:
+			achievements.append(victory.get("name", "Unknown Achievement"))
+	
+	# Add milestone achievements
+	if current_turn >= LIBERATION_STAGE_TURN:
+		achievements.append("Reached Liberation Era")
+	
+	if _get_territories_held() >= _get_total_territories():
+		achievements.append("Full Territorial Control")
+	
+	if resource_manager and resource_manager.get_resource("morale") >= 80:
+		achievements.append("High Morale Maintained")
+	
+	return achievements
+
+func _on_restart_requested():
+	"""Handle restart request from end game summary"""
+	print("Restarting game...")
+	# Reset game state
+	current_turn = 1
+	is_processing_turn = false
+	
+	# Hide summary
+	if end_game_summary:
+		end_game_summary.hide_summary()
+	
+	# Restart the game
+	get_tree().reload_current_scene()
+
+func _on_main_menu_requested():
+	"""Handle main menu request from end game summary"""
+	print("Returning to main menu...")
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
 
