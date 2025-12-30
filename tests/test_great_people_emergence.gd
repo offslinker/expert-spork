@@ -31,6 +31,13 @@ func before_each():
 	
 	# Wait for ready
 	await wait_frames(2)
+	
+	# Ensure references are set (in case node lookup didn't work in test environment)
+	emergence_system.resource_manager = resource_manager
+	emergence_system.game_manager = game_manager
+	emergence_system.stage_manager = stage_manager
+	emergence_system.great_people_system = great_people_system
+	emergence_system.data_loader = data_loader
 
 func test_initialization():
 	assert_not_null(emergence_system, "Emergence system should be created")

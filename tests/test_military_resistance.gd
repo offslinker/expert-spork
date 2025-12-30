@@ -16,6 +16,10 @@ func before_each():
 	
 	await wait_frames(2)
 	
+	# Manually link systems for test environment
+	military.resource_manager = resource_manager
+	military.map_node = map_node
+	
 	# Set up resources for testing
 	resource_manager.set_resource("food", 1000)
 	resource_manager.set_resource("morale", 100)
