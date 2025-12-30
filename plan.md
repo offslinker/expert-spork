@@ -71,13 +71,14 @@
 [ ] Create cultural dominance competition system between player and colonizer
 [ ] Build great people stealing/protection mechanics
 [ ] Implement population conversion and reconversion systems
-[ ] Create hidden empire map with border visualization and relations tracking
 [ ] Build procedural event generation based on current game state
 [ ] Implement dynamic cultural trait emergence during gameplay
 [ ] Create subset randomization system for high replayability
-[ ] Build modding support infrastructure with UUID-based content system
-[ ] Implement mod loader for custom content integration
+[ ] Create hidden empire map with border visualization and relations tracking
+[ ] Build multiple victory conditions system integration
+[ ] Implement survival victory condition mechanics
 [ ] Create diplomatic autonomy victory condition with sovereignty mechanics
 [ ] Build global recognition victory condition with international support system
-[ ] Implement localization file format specification and parser
-[ ] Create game content summary export tool for modding reference
+[ ] Implement comprehensive resource cascading effects system
+[ ] Polish and balance core gameplay loop for all three stages
+[ ] Build modding support infrastructure with UUID-based content system
