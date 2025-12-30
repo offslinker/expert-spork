@@ -91,6 +91,13 @@ func load_settings():
 	else:
 		print("No accessibility settings found, using defaults")
 
+func reset_to_defaults():
+	"""Reset all accessibility settings to defaults without emitting signals"""
+	current_colorblind_mode = ColorblindMode.NONE
+	text_scale = 1.0
+	high_contrast_enabled = false
+	screen_reader_enabled = false
+
 func save_settings():
 	"""Save accessibility settings to config"""
 	var config = ConfigFile.new()

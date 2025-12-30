@@ -53,6 +53,9 @@ func load_great_people_from_data(people_data: Array):
 	print("Loaded %d great people" % available_people.size())
 
 func check_emergence_conditions(current_turn: int, current_stage: int, stats: Dictionary) -> Array:
+	if not available_people:
+		return []
+	
 	var newly_emerged = []
 	
 	for person_id in available_people:
@@ -60,6 +63,8 @@ func check_emergence_conditions(current_turn: int, current_stage: int, stats: Di
 			continue
 		
 		var person = available_people[person_id]
+		if not person:
+			continue
 		
 		# Check stage availability
 		if person.stage_available > current_stage:

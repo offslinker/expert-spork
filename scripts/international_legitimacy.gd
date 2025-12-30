@@ -94,14 +94,14 @@ func calculate_legitimacy() -> float:
 	
 	var base_legitimacy = 0.0
 	
-	# International support is the primary factor (40% weight)
-	base_legitimacy += diplomatic_system.international_support * 0.4
+	# International support is the primary factor (45% weight)
+	base_legitimacy += diplomatic_system.international_support * 0.45
 	
-	# Global awareness contributes (20% weight)
-	base_legitimacy += diplomatic_system.global_awareness * 0.2
+	# Global awareness contributes (25% weight)
+	base_legitimacy += diplomatic_system.global_awareness * 0.25
 	
-	# Sovereignty level is crucial (25% weight)
-	base_legitimacy += diplomatic_system.sovereignty_level * 0.25
+	# Sovereignty level is crucial (30% weight)
+	base_legitimacy += diplomatic_system.sovereignty_level * 0.30
 	
 	# Number of recognitions (15% weight)
 	var recognition_score = min(diplomatic_system.recognized_by.size() * 10.0, 100.0)

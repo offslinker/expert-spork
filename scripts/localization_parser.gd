@@ -133,7 +133,7 @@ func extract_placeholders(text: String) -> Array[String]:
 	
 	var matches = regex.search_all(text)
 	for match_obj in matches:
-		if match_obj.get_string_count() > 1:
+		if match_obj.get_group_count() > 0:
 			placeholders.append(match_obj.get_string(1))
 	
 	return placeholders

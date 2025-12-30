@@ -69,6 +69,9 @@ func set_resource(resource_type: String, value: float):
 	
 	resources[resource_type] = new_value
 	resource_changed.emit(resource_type, old_value, new_value)
+	
+	if new_value <= limits.min and old_value > limits.min:
+		resource_depleted.emit(resource_type)
 
 func get_resource(resource_type: String) -> float:
 	return resources.get(resource_type, 0.0)

@@ -125,7 +125,7 @@ func can_initiate_treaty() -> bool:
 
 func initiate_treaty_negotiation() -> Treaty:
 	if not can_initiate_treaty():
-		push_warning("Cannot initiate treaty - prerequisites not met")
+		print("Cannot initiate treaty - prerequisites not met")
 		return null
 	
 	if current_treaty and current_treaty.status == TreatyStatus.NEGOTIATING:

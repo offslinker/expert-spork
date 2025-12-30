@@ -5,6 +5,8 @@ var accessibility_manager
 func before_each():
 	accessibility_manager = load("res://scripts/accessibility_manager.gd").new()
 	add_child_autofree(accessibility_manager)
+	await wait_frames(1)
+	accessibility_manager.reset_to_defaults()
 
 func test_initial_settings():
 	assert_eq(accessibility_manager.get_colorblind_mode(), accessibility_manager.ColorblindMode.NONE)

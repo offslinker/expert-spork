@@ -145,7 +145,7 @@ func create_example_mod():
 				"id": "example_trait",
 				"name": "Example Trait",
 				"description": "A custom cultural trait added by mod",
-				"bonus_type": "culture",
+				"bonus_type": "morale",
 				"bonus_value": 15,
 				"stage_available": 1
 			}

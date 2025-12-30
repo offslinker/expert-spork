@@ -58,6 +58,11 @@ func calculate_recruitment_rate() -> float:
 		var morale_penalty = (50.0 - morale) * RECRUITMENT_CONFIG.morale_penalty_multiplier
 		rate -= morale_penalty
 	
+	# Low suppression with high morale reduces recruitment (complacency)
+	if suppression < 50.0 and morale > 60.0:
+		var complacency_penalty = (60.0 - suppression) * 0.01
+		rate -= complacency_penalty
+	
 	# Extreme suppression with very low morale causes despair (reduced recruitment)
 	if suppression > 90.0 and morale < DESPAIR_THRESHOLD:
 		rate *= 0.3  # Despair reduces recruitment by 70%
@@ -112,7 +117,7 @@ func calculate_activity_level() -> String:
 		else:
 			return "moderate"  # Can't be intense without some morale
 	elif suppression >= HIGH_THRESHOLD:
-		if morale >= MODERATE_MORALE_THRESHOLD:
+		if morale >= HIGH_MORALE_THRESHOLD:
 			return "high"
 		else:
 			return "moderate"

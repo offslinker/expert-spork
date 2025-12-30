@@ -44,6 +44,9 @@ func _on_turn_ended():
 	check_emergence_this_turn(current_turn, current_stage)
 
 func check_emergence_this_turn(current_turn: int, current_stage: int):
+	if not great_people_system:
+		return
+	
 	var stats = _gather_current_stats()
 	
 	var newly_emerged = great_people_system.check_emergence_conditions(

@@ -8,9 +8,7 @@ func before_each():
 	suppression_system = load("res://scripts/suppression_system.gd").new()
 	add_child_autofree(suppression_system)
 	
-	mock_culture_system = Node.new()
-	mock_culture_system.acquired_traits = []
-	mock_culture_system.adopted_practices = []
+	mock_culture_system = load("res://tests/mock_culture_system.gd").new()
 	
 	mock_resource_manager = load("res://scripts/resource_manager.gd").new()
 	add_child_autofree(mock_resource_manager)

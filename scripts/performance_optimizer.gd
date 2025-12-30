@@ -134,6 +134,10 @@ func optimize_event_generation(event_templates: Dictionary, game_state: Dictiona
 
 func _evaluate_condition_cached(template_id: String, template: Dictionary, game_state: Dictionary) -> bool:
 	"""Evaluate condition with caching for expensive checks"""
+	# If no condition exists, always return true
+	if not template.has("condition"):
+		return true
+	
 	# Create cache key
 	var state_subset = _extract_relevant_state(template, game_state)
 	var cache_key = str(template_id) + "_" + str(state_subset.hash())
@@ -143,8 +147,8 @@ func _evaluate_condition_cached(template_id: String, template: Dictionary, game_
 		return condition_cache[cache_key]
 	
 	# Evaluate condition
-	var result = false
-	if template.has("condition") and template.condition is Callable:
+	var result = true
+	if template.condition is Callable:
 		result = template.condition.call(game_state)
 	
 	# Cache with size limit

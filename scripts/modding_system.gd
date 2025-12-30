@@ -41,8 +41,8 @@ func _ready():
 func _setup_validators():
 	# Define required fields for each content type
 	content_validators[ContentType.TRAIT] = {
-		"required": ["uuid", "id", "name", "description", "bonus_type", "bonus_value"],
-		"optional": ["stage_available", "prerequisites", "mod_source"]
+		"required": ["uuid", "id", "name", "bonus_type", "bonus_value"],
+		"optional": ["description", "stage_available", "prerequisites", "mod_source"]
 	}
 	
 	content_validators[ContentType.SPIRITUAL_PRACTICE] = {

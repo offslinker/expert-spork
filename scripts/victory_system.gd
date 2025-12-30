@@ -150,7 +150,9 @@ func check_victory_condition(game_state: Dictionary, victory_type: String) -> bo
 		
 		# Handle boolean requirements
 		if typeof(required_value) == TYPE_BOOL:
-			if current_value != required_value:
+			# Convert current_value to bool for comparison
+			var current_bool = bool(current_value) if typeof(current_value) != TYPE_BOOL else current_value
+			if current_bool != required_value:
 				return false
 		# Handle numeric requirements
 		else:
@@ -229,6 +231,7 @@ func check_defeat_condition(game_state: Dictionary) -> bool:
 		
 		if has_method(check_method):
 			if call(check_method, game_state):
+				defeat_triggered.emit(defeat.description)
 				return true
 	
 	return false
@@ -275,7 +278,7 @@ func evaluate_game_outcome(game_state: Dictionary) -> Dictionary:
 		return {
 			"outcome": "victory",
 			"primary_victory": primary_victory,
-			"all_victories": victories,
+			"victories": victories,
 			"score": score
 		}
 	else:
@@ -283,6 +286,7 @@ func evaluate_game_outcome(game_state: Dictionary) -> Dictionary:
 		return {
 			"outcome": "survived",
 			"message": "Your people survived, but at great cost",
+			"victories": victories,
 			"score": score
 		}
 

@@ -46,7 +46,7 @@ func load_game(save_name: String) -> Dictionary:
 	var save_path = _get_save_path(save_name)
 	
 	if not FileAccess.file_exists(save_path):
-		push_error("Save file does not exist: " + save_path)
+		print("Save file does not exist: " + save_path)
 		load_completed.emit(false, save_name)
 		return {}
 	
@@ -76,6 +76,7 @@ func delete_save(save_name: String) -> bool:
 	var save_path = _get_save_path(save_name)
 	
 	if not FileAccess.file_exists(save_path):
+		print("Save file does not exist: " + save_path)
 		return false
 	
 	var dir = DirAccess.open(SAVE_DIR)

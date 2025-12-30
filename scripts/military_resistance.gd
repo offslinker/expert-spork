@@ -101,9 +101,12 @@ func _ready():
 	print("Military Resistance system initialized")
 	await get_tree().process_frame
 	
-	resource_manager = get_node_or_null("../ResourceManager")
-	map_node = get_node_or_null("../Map")
-	resistance_movement = get_node_or_null("../ResistanceMovement")
+	if not resource_manager:
+		resource_manager = get_node_or_null("../ResourceManager")
+	if not map_node:
+		map_node = get_node_or_null("../Map")
+	if not resistance_movement:
+		resistance_movement = get_node_or_null("../ResistanceMovement")
 
 func recruit_unit(unit_type: UnitType, count: int, location: Vector2i) -> bool:
 	var cost = calculate_recruitment_cost(unit_type, count)
@@ -188,9 +191,6 @@ func pay_recruitment_cost(cost: Dictionary):
 			resource_manager.add_resource(resource, -cost[resource])
 
 func establish_supply_line(start: Vector2i, end: Vector2i) -> bool:
-	if not map_node:
-		return false
-	
 	var line = SupplyLine.new(start, end)
 	supply_lines.append(line)
 	
