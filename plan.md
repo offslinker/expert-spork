@@ -312,3 +312,26 @@
 [ ] Create comprehensive playtesting and balance documentation system
 [ ] Polish and refine existing mechanics based on playtesting feedback
 [ ] Build final integration testing and bug fixing phase for MVP release
+
+## MVP Priority Features - Final Implementation (20 Features)
+
+[ ] Create guerrilla warfare balancing with meaningful risk-reward choices
+[ ] Implement cascading resource effects with visible gameplay impact
+[ ] Build cultural reclamation mechanics with strategic depth
+[ ] Build Stage 1 symbolic exploration mechanics (being "discovered" rather than discovering)
+[ ] Create Stage 2 cultural flourishing risk mechanics with extermination triggers
+[ ] Implement Great People inspiration mechanics for internal movements
+[ ] Build AI personality system for different colonizing empires with unique strategies
+[ ] Implement event state tracking for improved procedural generation quality
+[ ] Create cultural asset visualization system on game map with influence indicators
+[ ] Build audio feedback system for critical game events and stage transitions
+[ ] Implement accessibility features (colorblind mode, text scaling, screen reader support)
+[ ] Implement dynamic difficulty scaling based on player performance and choices
+[ ] Create player choice consequence tree visualization for narrative clarity
+[ ] Build Stage 3 armed resistance path with military unit management mechanics
+[ ] Implement hidden supply line mechanics with civilian reprisal consequences
+[ ] Build foreign military assistance dependency tracking with sovereignty impacts
+[ ] Create Stage 3 cultural renaissance soft power mechanics and influence projection
+[ ] Implement population conversion resistance mechanics during cultural competition
+[ ] Build performance optimization for procedural generation and event systems
+[ ] Build final integration testing, bug fixing, and MVP polish phase
