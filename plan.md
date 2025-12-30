@@ -76,9 +76,9 @@
 [x] Create subset randomization system for high replayability
 [x] Create hidden empire map with border visualization and relations tracking
 [x] Build multiple victory conditions system integration
-[ ] Implement survival victory condition mechanics
-[ ] Create diplomatic autonomy victory condition with sovereignty mechanics
-[ ] Build global recognition victory condition with international support system
+[x] Implement survival victory condition mechanics
+[x] Create diplomatic autonomy victory condition with sovereignty mechanics
+[x] Build global recognition victory condition with international support system
 [ ] Implement comprehensive resource cascading effects system
 [ ] Polish and balance core gameplay loop for all three stages
 [ ] Build modding support infrastructure with UUID-based content system
