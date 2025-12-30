@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=18 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cyj13yx6pphq4" path="res://scripts/development_system.gd" id="5_mno345"]
 [ext_resource type="Script" uid="uid://15imjt7w7gs5" path="res://scripts/data_loader.gd" id="6_pqr678"]
 [ext_resource type="Script" uid="uid://dah1j2i2yuc04" path="res://scripts/great_people_system.gd" id="7_stu901"]
+[ext_resource type="Script" path="res://scripts/great_people_emergence.gd" id="7_emergence"]
 [ext_resource type="Script" uid="uid://8w5lqb5jef2n" path="res://scripts/empire_ai.gd" id="8_vwx234"]
 [ext_resource type="Script" uid="uid://d1b1umnwflevd" path="res://scripts/resource_manager.gd" id="9_yza567"]
 [ext_resource type="Script" uid="uid://cnhe2527fsxyj" path="res://scripts/event_system.gd" id="10_bcd890"]
@@ -42,6 +43,9 @@ script = ExtResource("6_pqr678")
 
 [node name="GreatPeopleSystem" type="Node" parent="."]
 script = ExtResource("7_stu901")
+
+[node name="GreatPeopleEmergence" type="Node" parent="."]
+script = ExtResource("7_emergence")
 
 [node name="EmpireAI" type="Node" parent="."]
 script = ExtResource("8_vwx234")
