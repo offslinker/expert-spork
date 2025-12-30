@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=21 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/military_resistance.gd" id="9_military"]
 [ext_resource type="Script" uid="uid://cnhe2527fsxyj" path="res://scripts/event_system.gd" id="10_bcd890"]
 [ext_resource type="Script" uid="uid://crwarr0v0xk5s" path="res://scripts/suppression_system.gd" id="11_efg123"]
+[ext_resource type="Script" path="res://scripts/colonial_centers.gd" id="11_colonial"]
 [ext_resource type="PackedScene" uid="uid://k9l0m1n2o3p4q" path="res://scenes/game_hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" uid="uid://r5s6t7u8v9w0x" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" path="res://scripts/audio_manager.gd" id="14_audio"]
@@ -66,6 +67,9 @@ script = ExtResource("10_bcd890")
 
 [node name="SuppressionSystem" type="Node" parent="."]
 script = ExtResource("11_efg123")
+
+[node name="ColonialCenters" type="Node" parent="."]
+script = ExtResource("11_colonial")
 
 [node name="GameHUD" parent="." instance=ExtResource("12_hud")]
 
