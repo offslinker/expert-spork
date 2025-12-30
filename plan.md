@@ -151,3 +151,26 @@
 [ ] Implement end game summary screen showing player choices and outcomes
 [ ] Polish UI/UX for all three game stages with consistent visual design
 [ ] Create comprehensive playtesting and balance documentation system
+
+## MVP Feature Implementation List (Top 20 Priorities)
+
+[ ] Create settings menu with game options, audio controls, and language switching
+[ ] Build comprehensive action menu system with stage-appropriate contextual options
+[ ] Implement tutorial system explaining core mechanics for each stage transition
+[ ] Build localization file format specification and parser system
+[ ] Build territory control mechanics showing population loyalty and cultural alignment
+[ ] Create peace treaty mechanics for armed resistance victory path
+[ ] Build conventional warfare impossibility mechanics with empire military superiority
+[ ] Implement territorial integrity maintenance mechanics for survival victory
+[ ] Create international legitimacy system for diplomatic autonomy victory
+[ ] Build morale stability system with population happiness tracking
+[ ] Implement education impact on cultural output and resistance capability
+[ ] Create mod loader system for seamless custom content integration
+[ ] Build content summary generator script for all game items including mods
+[ ] Implement event state tracking for procedural generation quality
+[ ] Create cultural asset visualization system on map
+[ ] Build dependency consequences visualization for military assistance choices
+[ ] Implement end game summary screen showing player choices and outcomes
+[ ] Polish UI/UX for all three game stages with consistent visual design
+[ ] Create comprehensive playtesting and balance documentation system
+[ ] Build final integration testing and bug fixing phase for MVP release
