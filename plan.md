@@ -38,33 +38,23 @@
 
 ## MVP Features (Prioritized - Top 20)
 
-[ ] Make sure the game scales with different resolutions and aspect ratios
-[ ] Implement turn-based game loop with basic input handling
-[ ] Create basic map with village territories and fog of colonization
+[ ] Implement turn-based game loop with basic input handling and stage transitions
+[ ] Create basic map generation with village territories for Stage 1
+[ ] Implement "fog of colonization" visibility system
+[ ] Design text-based data storage system (YAML/JSON) for all game content
 [ ] Build cultural traits and spiritual practices system for Stage 1
 [ ] Implement internal development mechanics (minor technologies, cultural bonuses)
-[ ] Create foundational bonuses system (ancestral wisdom, artisan skills)
-[ ] Design text-based data storage system (YAML/JSON) for descriptions and events
-[ ] Create Great People system with text file storage for historical figures
-[ ] Implement progressive image system for Great People (silhouette → detailed)
-[ ] Build foreign empire AI that expands from outside visible map
-[ ] Implement simple stylized visual assets (villages, territories, basic UI elements)
-[ ] Create Great People emergence system with poets, philosophers, revolutionaries
-[ ] Build cultural identity maintenance mechanics during colonial occupation
-[ ] Implement cultural influence visualization on map with indicators
-[ ] Create Stage 2 colonial expansion AI with territory encroachment
-[ ] Build cultural suppression mechanics with trait loss/modification
-[ ] Implement armed resistance path with basic military units
-[ ] Create cultural renaissance path with cultural output mechanics
-[ ] Build foreign colonizer cultural influence centers in player territory
-[ ] Implement population conversion mechanics (player culture ↔ colonizer culture)
-[ ] Create resource balancing system critical to Stage 3 (food, morale, education)
-[ ] Build modding system with UUID-based item definitions in external files
-[ ] Create mod loader for seamless custom content integration
-[ ] Implement localization file format specification and parser
-[ ] Build comprehensive UI for resource displays and action menus
-[ ] Create event narrative presentation UI with choice consequences
-[ ] Implement guerrilla tactics and fortification mechanics for military path
-[ ] Build supply line mechanics with hidden attack options and civilian backlash
-[ ] Create foreign military assistance system with long-term dependency consequences
-[ ] Implement multiple victory conditions (survival, cultural rebirth, global recognition)
+[ ] Create foundational bonuses system that carries between stages
+[ ] Build simple stylized visual assets (villages, territories, basic UI elements)
+[ ] Create resource management system (food, morale, education) with cascading effects
+[ ] Build comprehensive UI for resource displays, turn counter, and action menus
+[ ] Implement Great People system with text file storage and emergence mechanics
+[ ] Create progressive image system for Great People (silhouette → detailed)
+[ ] Build foreign empire AI that expands from outside visible map in Stage 2
+[ ] Implement cultural suppression mechanics with trait modification
+[ ] Create cultural influence visualization on map with territorial indicators
+[ ] Build colonizer cultural influence centers with population conversion mechanics
+[ ] Implement event-driven narrative system with choice consequences
+[ ] Create Stage 3 dual path system (armed resistance vs cultural renaissance)
+[ ] Build at least one victory condition (cultural rebirth or dignified survival)
+[ ] Implement multi-language support with external file localization system
