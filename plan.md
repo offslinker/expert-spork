@@ -101,7 +101,7 @@
 ## MVP Priority Features (Top 20)
 
 [x] Implement Stage 3 resource balancing (food, morale, education) with collapse prevention mechanics
-[ ] Build cascading resource effects on population stability, cultural output, and resistance capabilities
+[x] Build cascading resource effects on population stability, cultural output, and resistance capabilities
 [ ] Create guerrilla tactics and fortifications system for defensive strategy in armed resistance path
 [ ] Implement hidden supply line disruption mechanics with high-risk civilian reprisal consequences
 [ ] Build foreign military assistance dependency system tracking long-term sovereignty impacts
