@@ -9,6 +9,7 @@ signal dependency_increased(new_level)
 signal consequence_triggered(consequence)
 signal debt_incurred(debt)
 signal sovereignty_changed(new_level)
+signal dependency_threshold_warning(threshold_name: String, current_level: int)
 
 # Aid package types and their costs
 const AID_PACKAGES = {
@@ -122,6 +123,20 @@ var dependency_levels = {
 }
 var active_debts = []
 var sovereignty_level = 100
+var dependency_history = []
+var stage_events = []
+var current_turn = 0
+
+# Dependency level thresholds
+const DEPENDENCY_THRESHOLDS = {
+	"low": 30,
+	"moderate": 50,
+	"high": 70,
+	"critical": 85
+}
+
+# Debt interest rate per turn
+const DEBT_INTEREST_RATE = 0.02  # 2% per turn
 
 func _ready():
 	pass
@@ -366,3 +381,313 @@ func attempt_exit_strategy(game_state: Dictionary, strategy: Dictionary) -> Dict
 # Private helper functions
 func _generate_id() -> String:
 	return "dep_" + str(randi())
+
+# Cross-stage tracking
+func get_dependency_state() -> Dictionary:
+	return {
+		"active_agreements": active_agreements.duplicate(true),
+		"dependency_levels": dependency_levels.duplicate(),
+		"active_debts": active_debts.duplicate(true),
+		"sovereignty_level": sovereignty_level,
+		"dependency_history": dependency_history.duplicate(true),
+		"stage_events": stage_events.duplicate(true),
+		"current_turn": current_turn
+	}
+
+func load_dependency_state(state: Dictionary):
+	active_agreements = state.get("active_agreements", [])
+	dependency_levels = state.get("dependency_levels", {"military": 0, "economic": 0, "political": 0})
+	active_debts = state.get("active_debts", [])
+	sovereignty_level = state.get("sovereignty_level", 100)
+	dependency_history = state.get("dependency_history", [])
+	stage_events = state.get("stage_events", [])
+	current_turn = state.get("current_turn", 0)
+
+# Consequence timeline tracking
+func get_consequence_timeline() -> Dictionary:
+	var timeline = {
+		"current_turn": current_turn,
+		"future_consequences": [],
+		"active_consequences": []
+	}
+	
+	var total_dep = get_total_dependency()
+	
+	# Predict future consequences based on current trajectory
+	for consequence_def in CONSEQUENCE_TYPES:
+		if total_dep >= consequence_def.threshold - 10 and total_dep < consequence_def.threshold:
+			timeline.future_consequences.append({
+				"type": consequence_def.type,
+				"turns_until": int((consequence_def.threshold - total_dep) / 2),  # Estimate
+				"severity": consequence_def.severity
+			})
+		elif total_dep >= consequence_def.threshold:
+			timeline.active_consequences.append(consequence_def)
+	
+	return timeline
+
+# Dependency decay over time
+func process_turn_decay():
+	current_turn += 1
+	
+	# Natural decay if no new agreements (small amounts)
+	var decay_rate = 0.5
+	dependency_levels.military = max(0, dependency_levels.military - decay_rate)
+	dependency_levels.economic = max(0, dependency_levels.economic - decay_rate)
+	dependency_levels.political = max(0, dependency_levels.political - decay_rate)
+	
+	# Update debt ages
+	for debt in active_debts:
+		debt.turns_active += 1
+
+# Debt interest accumulation
+func process_debt_interest():
+	for debt in active_debts:
+		var interest = debt.amount * DEBT_INTEREST_RATE
+		debt.amount += interest
+		print("Debt to %s increased by %.1f (interest)" % [debt.provider, interest])
+
+func get_total_debt() -> float:
+	var total = 0.0
+	for debt in active_debts:
+		total += debt.amount
+	return total
+
+# Dependency warnings
+func get_dependency_warnings() -> Dictionary:
+	var total_dep = get_total_dependency()
+	var warnings = {
+		"approaching_threshold": false,
+		"risk_level": "low",
+		"threshold_name": "",
+		"distance_to_next": 0
+	}
+	
+	if total_dep >= DEPENDENCY_THRESHOLDS.critical:
+		warnings.risk_level = "critical"
+		warnings.threshold_name = "critical"
+	elif total_dep >= DEPENDENCY_THRESHOLDS.high:
+		warnings.risk_level = "high"
+		warnings.threshold_name = "high"
+		warnings.approaching_threshold = true
+		warnings.distance_to_next = DEPENDENCY_THRESHOLDS.critical - total_dep
+	elif total_dep >= DEPENDENCY_THRESHOLDS.moderate:
+		warnings.risk_level = "moderate"
+		warnings.threshold_name = "moderate"
+		warnings.approaching_threshold = true
+		warnings.distance_to_next = DEPENDENCY_THRESHOLDS.high - total_dep
+	elif total_dep >= DEPENDENCY_THRESHOLDS.low:
+		warnings.risk_level = "low"
+		warnings.threshold_name = "low"
+		warnings.distance_to_next = DEPENDENCY_THRESHOLDS.moderate - total_dep
+	
+	# Emit warning signal if approaching threshold
+	if warnings.approaching_threshold and warnings.distance_to_next < 10:
+		dependency_threshold_warning.emit(warnings.threshold_name, total_dep)
+	
+	return warnings
+
+# Historical tracking
+func record_historical_snapshot(turn: int):
+	var snapshot = {
+		"turn": turn,
+		"total_dependency": get_total_dependency(),
+		"military_dependency": dependency_levels.military,
+		"economic_dependency": dependency_levels.economic,
+		"political_dependency": dependency_levels.political,
+		"sovereignty": sovereignty_level,
+		"active_agreements_count": active_agreements.size(),
+		"total_debt": get_total_debt()
+	}
+	
+	dependency_history.append(snapshot)
+	
+	# Keep only last 50 snapshots
+	if dependency_history.size() > 50:
+		dependency_history.remove_at(0)
+
+func get_dependency_history() -> Array:
+	return dependency_history.duplicate()
+
+# Sovereignty impact breakdown
+func get_sovereignty_impact_breakdown(game_state: Dictionary) -> Dictionary:
+	var breakdown = {
+		"military_impact": 0,
+		"economic_impact": 0,
+		"political_impact": 0,
+		"debt_impact": 0,
+		"bases_impact": 0,
+		"total_sovereignty_loss": 0
+	}
+	
+	# Military dependency impact
+	var mil_dep = game_state.get("military_dependency", dependency_levels.military)
+	breakdown.military_impact = int(mil_dep * 0.5)
+	
+	# Economic dependency impact
+	var eco_dep = game_state.get("economic_dependency", dependency_levels.economic)
+	breakdown.economic_impact = int(eco_dep * 0.3)
+	
+	# Political dependency impact
+	var pol_dep = game_state.get("political_dependency", dependency_levels.political)
+	breakdown.political_impact = int(pol_dep * 0.4)
+	
+	# Debt impact
+	var total_debt = get_total_debt()
+	breakdown.debt_impact = int(total_debt / 10)
+	
+	# Foreign bases impact
+	var foreign_bases = game_state.get("foreign_bases", 0)
+	breakdown.bases_impact = foreign_bases * 10
+	
+	# Total loss
+	breakdown.total_sovereignty_loss = (breakdown.military_impact + 
+									   breakdown.economic_impact + 
+									   breakdown.political_impact + 
+									   breakdown.debt_impact + 
+									   breakdown.bases_impact)
+	
+	return breakdown
+
+# Conditional consequences
+func calculate_conditional_consequences(game_state: Dictionary) -> Array:
+	var consequences = calculate_consequences(game_state)
+	
+	# Add resource-specific consequences if applicable
+	if game_state.get("has_natural_resources", false):
+		var total_dep = get_total_dependency()
+		if total_dep >= 55:
+			consequences.append({
+				"type": "resource_extraction_rights",
+				"severity": "major",
+				"description": "Foreign power demands extraction rights for natural resources",
+				"effects": {"sovereignty": -15, "economic_independence": -20}
+			})
+	
+	# Add visibility-based consequences
+	if game_state.get("international_visibility", 0) < 40:
+		var total_dep = get_total_dependency()
+		if total_dep >= 60:
+			consequences.append({
+				"type": "hidden_dependency",
+				"severity": "moderate",
+				"description": "Low visibility allows foreign power to exert hidden influence",
+				"effects": {"sovereignty": -10, "autonomy": -15}
+			})
+	
+	return consequences
+
+# Stage event marking
+func mark_stage_event(stage_name: String, turn: int):
+	stage_events.append({
+		"stage": stage_name,
+		"turn": turn,
+		"dependency_at_time": get_total_dependency(),
+		"sovereignty_at_time": sovereignty_level
+	})
+
+func get_post_liberation_consequences() -> Array:
+	var consequences = []
+	var total_dep = get_total_dependency()
+	
+	# Consequences that persist after liberation
+	if total_dep >= 70:
+		consequences.append({
+			"type": "neo_colonial_dependency",
+			"description": "Despite liberation, foreign power maintains significant control",
+			"ongoing_effects": {"sovereignty": -20, "true_independence": false}
+		})
+	
+	if total_dep >= 50:
+		consequences.append({
+			"type": "economic_subordination",
+			"description": "Post-liberation economy remains subordinate to foreign interests",
+			"ongoing_effects": {"economic_independence": -30}
+		})
+	
+	if get_total_debt() > 100:
+		consequences.append({
+			"type": "debt_trap",
+			"description": "Crushing debt burden constrains post-liberation development",
+			"ongoing_effects": {"development_capacity": -40, "policy_autonomy": -25}
+		})
+	
+	return consequences
+
+# Debt repayment
+func repay_debt(debt_id: String, amount: float) -> bool:
+	for i in range(active_debts.size()):
+		if active_debts[i].id == debt_id:
+			active_debts[i].amount -= amount
+			
+			# Remove if fully repaid
+			if active_debts[i].amount <= 0:
+				print("Debt to %s fully repaid!" % active_debts[i].provider)
+				active_debts.remove_at(i)
+			
+			return true
+	
+	return false
+
+# Trend analysis
+func analyze_dependency_trend() -> Dictionary:
+	if dependency_history.size() < 2:
+		return {"direction": "insufficient_data", "rate": 0.0}
+	
+	var recent = dependency_history.slice(-5) if dependency_history.size() >= 5 else dependency_history
+	
+	var trend_sum = 0.0
+	for i in range(1, recent.size()):
+		trend_sum += recent[i].total_dependency - recent[i-1].total_dependency
+	
+	var avg_change = trend_sum / (recent.size() - 1)
+	
+	var direction = "stable"
+	if avg_change > 2:
+		direction = "increasing"
+	elif avg_change < -2:
+		direction = "decreasing"
+	
+	return {
+		"direction": direction,
+		"rate": avg_change,
+		"recent_snapshots": recent.size()
+	}
+
+# Provider influence
+func get_provider_influence_level(provider: String) -> float:
+	var influence = 0.0
+	
+	for agreement in active_agreements:
+		if agreement.provider == provider:
+			influence += agreement.dependency_increase
+	
+	# Factor in active debts to this provider
+	for debt in active_debts:
+		if debt.provider == provider:
+			influence += debt.amount / 10.0
+	
+	return min(100, influence)
+
+# Emergency aid packages
+func create_emergency_aid_package(situation: String, aid_type: String) -> Dictionary:
+	var base_package = create_aid_agreement(situation, aid_type)
+	
+	if base_package.is_empty():
+		return {}
+	
+	# Emergency multiplier increases costs
+	var emergency_multiplier = 1.5
+	
+	base_package.emergency_multiplier = emergency_multiplier
+	base_package.is_emergency = true
+	
+	# Increase dependency costs
+	for cost_type in base_package.costs.keys():
+		if cost_type.ends_with("dependency"):
+			base_package.costs[cost_type] = int(base_package.costs[cost_type] * emergency_multiplier)
+	
+	if base_package.costs.has("debt"):
+		base_package.costs.debt = int(base_package.costs.debt * emergency_multiplier)
+	
+	return base_package

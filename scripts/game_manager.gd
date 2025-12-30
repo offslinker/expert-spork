@@ -311,8 +311,8 @@ func _get_game_state() -> Dictionary:
 	# Update sovereignty based on dependencies
 	if diplomatic_system and dependency_system:
 		var dep_data = {
-			"military_dependency": dependency_system.military_dependency_level,
-			"economic_dependency": dependency_system.economic_dependency_level,
+			"military_dependency": dependency_system.dependency_levels.military,
+			"economic_dependency": dependency_system.dependency_levels.economic,
 			"debt_level": dependency_system.get_total_debt()
 		}
 		diplomatic_system.update_sovereignty(dep_data)
