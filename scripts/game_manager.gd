@@ -39,6 +39,7 @@ var mod_loader
 var data_loader
 var content_summary_generator
 var event_state_tracker
+var cultural_asset_visualization
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -84,6 +85,7 @@ func _ready():
 	data_loader = get_node_or_null("../DataLoader")
 	content_summary_generator = get_node_or_null("../ContentSummaryGenerator")
 	event_state_tracker = get_node_or_null("../EventStateTracker")
+	cultural_asset_visualization = get_node_or_null("../Map/CulturalAssetVisualization")
 	
 	# Setup modding system integration
 	if mod_loader and modding_system and data_loader:
@@ -159,6 +161,10 @@ func _ready():
 		map.generate_map()
 		tile_renderer.initialize(map)
 		tile_renderer.render_full_map()
+		
+		# Initialize cultural visualization
+		if cultural_asset_visualization:
+			cultural_asset_visualization.setup(map, tile_renderer)
 	
 	start_turn()
 
@@ -726,6 +732,10 @@ func serialize_game_state() -> Dictionary:
 	if event_state_tracker:
 		state["event_state_tracker"] = event_state_tracker.save_state()
 	
+	# Cultural asset visualization
+	if cultural_asset_visualization:
+		state["cultural_visualization"] = cultural_asset_visualization.save_state()
+	
 	return state
 
 # Deserialize and restore game state from save
@@ -834,6 +844,10 @@ func deserialize_game_state(state: Dictionary) -> bool:
 	# Restore event state tracker
 	if state.has("event_state_tracker") and event_state_tracker:
 		event_state_tracker.load_state(state.event_state_tracker)
+	
+	# Restore cultural visualization
+	if state.has("cultural_visualization") and cultural_asset_visualization:
+		cultural_asset_visualization.load_state(state.cultural_visualization)
 	
 	# Update UI
 	if hud:
