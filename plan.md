@@ -83,3 +83,26 @@
 [ ] Create historical figure advisor system with contextual guidance
 [ ] Implement comprehensive playtesting and balance iteration process
 [ ] Build final MVP polish, optimization, and release preparation
+
+## MVP Priority Features (Top 20)
+
+[ ] Core turn-based gameplay loop with stage transitions (Genesis → Colonial → Liberation)
+[ ] Basic map system with territory visualization and fog of colonization
+[ ] Resource management system (food, morale, education) with UI displays
+[ ] Cultural traits system with trait emergence and suppression mechanics
+[ ] Great People system with text-based data and progressive image rendering
+[ ] Event-driven narrative system with meaningful player choices and consequences
+[ ] Stage 1: Internal development mechanics (technologies, spiritual practices, cultural bonuses)
+[ ] Stage 2: Colonial occupation mechanics (cultural suppression, resistance movements, identity maintenance)
+[ ] Stage 2: Colonizer cultural influence centers with population conversion competition
+[ ] Stage 3: Armed resistance path (military units, guerrilla tactics, foreign assistance with dependencies)
+[ ] Stage 3: Cultural renaissance path (soft power, cultural output, influence projection)
+[ ] Victory conditions system (survival, cultural rebirth, global recognition, diplomatic autonomy)
+[ ] Foreign empire AI with expansion behavior and cultural competition
+[ ] Save/load game functionality with complete state persistence
+[ ] Multi-language support with external text file storage and language switching
+[ ] Basic modding support framework (external data files, unique IDs, mod loader)
+[ ] Comprehensive UI system (main menu, HUD, resource displays, event presentation, pause menu)
+[ ] Audio system (UI sound effects, background music for different stages)
+[ ] Tutorial system explaining core mechanics for each stage
+[ ] Final gameplay balance, bug fixes, and MVP release polish
