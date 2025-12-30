@@ -20,6 +20,8 @@ var victory_system
 var cultural_identity
 var population_conversion
 var suppression_system
+var diplomatic_system
+var dependency_system
 
 # Playthrough content generated for replayability
 var playthrough_content = {}
@@ -46,6 +48,8 @@ func _ready():
 	cultural_identity = get_node_or_null("../CulturalIdentity")
 	population_conversion = get_node_or_null("../PopulationConversion")
 	suppression_system = get_node_or_null("../SuppressionSystem")
+	diplomatic_system = get_node_or_null("../DiplomaticSystem")
+	dependency_system = get_node_or_null("../DependencySystem")
 	
 	if hud:
 		turn_started.connect(_on_turn_started)
@@ -125,6 +129,10 @@ func end_turn():
 	
 	# Check for stage transitions
 	_check_stage_transition()
+	
+	# Process diplomatic missions
+	if diplomatic_system:
+		diplomatic_system.process_turn()
 	
 	# Check victory conditions (only in Liberation stage)
 	if stage_manager and stage_manager.get_current_stage() == 2:  # LIBERATION
@@ -249,11 +257,26 @@ func _get_game_state() -> Dictionary:
 		state["current_stage"] = stage_manager.get_current_stage()
 	state["current_turn"] = current_turn
 	
-	# International support (placeholder - would integrate with foreign assistance)
-	state["international_support"] = 50
-	state["diplomatic_missions"] = 2
-	state["global_awareness"] = 40
-	state["independence_recognized"] = false
+	# Diplomatic and international support data
+	if diplomatic_system:
+		var diplomatic_state = diplomatic_system.get_diplomatic_state()
+		state.merge(diplomatic_state)
+	else:
+		# Fallback values if system not present
+		state["international_support"] = 50
+		state["diplomatic_missions"] = 2
+		state["global_awareness"] = 40
+		state["independence_recognized"] = false
+		state["sovereignty_level"] = 100
+	
+	# Update sovereignty based on dependencies
+	if diplomatic_system and dependency_system:
+		var dep_data = {
+			"military_dependency": dependency_system.military_dependency_level,
+			"economic_dependency": dependency_system.economic_dependency_level,
+			"debt_level": dependency_system.get_total_debt()
+		}
+		diplomatic_system.update_sovereignty(dep_data)
 	
 	# Penalties and costs
 	state["casualties"] = 0
