@@ -28,7 +28,7 @@ func test_get_text_with_missing_key():
 	assert_eq(text, "default_value", "Should return default value for missing key")
 
 func test_translate_alias():
-	var text = localization_manager.translate("main_menu_start")
+	var text = localization_manager.translate("menu_main_start")
 	assert_eq(text, "Start Game", "translate() should work as alias for get_text()")
 
 func test_language_change():

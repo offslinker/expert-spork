@@ -168,12 +168,12 @@ func test_get_education_effects_description():
 	
 	var description = education_impact.get_effects_description()
 	
-	assert_string_contains(description, "cultural", "Should mention cultural effects")
-	assert_string_contains(description, "resistance", "Should mention resistance effects")
+	assert_string_contains(description, "Cultural", "Should mention cultural effects")
+	assert_string_contains(description, "Resistance", "Should mention resistance effects")
 
 func test_education_synergy_with_culture():
 	resource_manager.set_resource("education", 75)
-	culture_system.acquire_trait("oral_tradition")
+	culture_system.acquire_trait("oral_storytelling")
 	
 	var synergy = education_impact.calculate_culture_synergy()
 	

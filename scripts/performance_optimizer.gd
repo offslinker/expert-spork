@@ -148,8 +148,12 @@ func _evaluate_condition_cached(template_id: String, template: Dictionary, game_
 	
 	# Evaluate condition
 	var result = true
-	if template.condition is Callable:
-		result = template.condition.call(game_state)
+	var condition = template.get("condition")
+	if condition and condition is Callable:
+		result = condition.call(game_state)
+	elif condition:
+		# If condition exists but isn't callable, it might be a boolean or other value
+		result = bool(condition)
 	
 	# Cache with size limit
 	if condition_cache.size() >= MAX_CACHE_SIZE:

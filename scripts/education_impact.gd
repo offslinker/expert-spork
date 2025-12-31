@@ -238,7 +238,7 @@ func calculate_culture_synergy() -> float:
 	# Check for cultural traits that synergize with education
 	var traits = culture_system.get_acquired_traits()
 	for trait_id in traits:
-		if trait_id in ["oral_tradition", "artisan_tradition", "scholarly_tradition"]:
+		if trait_id in ["oral_storytelling", "artisan_tradition", "ancestral_wisdom"]:
 			synergy += 5.0 * education_pct
 	
 	return synergy

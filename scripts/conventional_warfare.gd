@@ -31,9 +31,9 @@ const EMPIRE_TECHNOLOGY_ADVANTAGE = 5.0        # Empire has vastly superior tech
 const EMPIRE_LOGISTICS_ADVANTAGE = 3.0         # Empire has better supply lines
 const EMPIRE_TRAINING_ADVANTAGE = 2.0          # Empire has professional army
 
-const PLAYER_GUERRILLA_BONUS = 4.0            # Player gets bonus in guerrilla warfare
-const PLAYER_TERRAIN_KNOWLEDGE = 2.0          # Player knows the land
-const PLAYER_MORALE_FACTOR = 1.5              # Fighting for freedom
+const PLAYER_GUERRILLA_BONUS = 8.0            # Player gets significant bonus in guerrilla warfare
+const PLAYER_TERRAIN_KNOWLEDGE = 3.0          # Player knows the land intimately
+const PLAYER_MORALE_FACTOR = 2.0              # Fighting for freedom
 
 # Conventional battle is essentially impossible
 const CONVENTIONAL_VICTORY_THRESHOLD = 0.01   # Less than 1% chance

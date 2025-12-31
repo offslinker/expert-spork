@@ -186,10 +186,9 @@ func test_mod_content_validation():
 	_save_json(mod_dir + "/manifest.json", manifest)
 	_save_json(mod_dir + "/content.json", content)
 	
-	# Try to load the mod
+	# Try to load the mod - should handle validation errors gracefully
 	mod_loader.discover_and_load_mods()
 	
-	# Should handle invalid content gracefully
 	var errors = mod_loader.get_load_errors()
 	# The test passes if the system doesn't crash
 

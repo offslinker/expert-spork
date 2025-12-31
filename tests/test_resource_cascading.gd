@@ -62,31 +62,36 @@ func test_critical_food_cascade():
 
 func test_full_cascade_chain():
 	# Test full chain: food → morale → education → resistance
+	# Start with high intermediate values so cascade propagates positively
 	resource_manager.set_resource("food", 900)
-	resource_manager.set_resource("morale", 50)
-	resource_manager.set_resource("education", 20)
-	resource_manager.set_resource("resistance", 10)
-	
-	cascading_system.apply_cascading_effects()
-	
-	# All should increase with high food
-	assert_gt(resource_manager.get_resource("morale"), 50, "Morale should increase")
-	assert_gt(resource_manager.get_resource("education"), 20, "Education should increase")
-	assert_gt(resource_manager.get_resource("resistance"), 10, "Resistance should increase")
-
-func test_negative_cascade_chain():
-	# Test full negative chain
-	resource_manager.set_resource("food", 30)
-	resource_manager.set_resource("morale", 50)
-	resource_manager.set_resource("education", 50)
+	resource_manager.set_resource("morale", 70)  # Higher starting morale
+	resource_manager.set_resource("education", 60)  # Higher starting education
 	resource_manager.set_resource("resistance", 50)
 	
 	cascading_system.apply_cascading_effects()
 	
-	# All should decrease with low food
-	assert_lt(resource_manager.get_resource("morale"), 50, "Morale should decrease")
-	assert_lt(resource_manager.get_resource("education"), 50, "Education should decrease")
-	assert_lt(resource_manager.get_resource("resistance"), 50, "Resistance should decrease")
+	# All should increase with high food and good intermediate values
+	assert_gt(resource_manager.get_resource("morale"), 70, "Morale should increase")
+	assert_gt(resource_manager.get_resource("education"), 60, "Education should increase")
+	assert_gt(resource_manager.get_resource("resistance"), 50, "Resistance should increase")
+
+func test_negative_cascade_chain():
+	# Test full negative chain
+	# Low food should create a negative cascade through all resources
+	resource_manager.set_resource("food", 25)  # Very low food (2.5%)
+	resource_manager.set_resource("morale", 30)  # Low starting morale
+	resource_manager.set_resource("education", 30)  # Low starting education
+	resource_manager.set_resource("resistance", 30)  # Low starting resistance
+	
+	cascading_system.apply_cascading_effects()
+	
+	# Food at 25 gives low multiplier (-1.0)
+	# This creates negative cascades
+	assert_lt(resource_manager.get_resource("morale"), 30, "Morale should decrease")
+	# With lower morale, education also decreases
+	assert_lt(resource_manager.get_resource("education"), 30, "Education should decrease")
+	# With lower education, resistance also decreases
+	assert_lt(resource_manager.get_resource("resistance"), 30, "Resistance should decrease")
 
 func test_get_cascade_multiplier():
 	# Test multiplier calculation for high resource

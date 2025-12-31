@@ -189,12 +189,12 @@ func _apply_cultural_action_to_system(empire: Empire, action: String):
 
 func _update_empire_resources(empire: Empire):
 	var territory_count = empire.controlled_tiles.size()
-	empire.resources.wealth += territory_count * 0.5
-	empire.resources.military += territory_count * 0.3 * empire.ai_personality.get("militaristic", 0.5)
-	empire.resources.culture += territory_count * 0.2 * empire.ai_personality.get("cultural", 0.3)
+	empire.resources["wealth"] = empire.resources.get("wealth", 0) + territory_count * 0.5
+	empire.resources["military"] = empire.resources.get("military", 0) + territory_count * 0.3 * empire.ai_personality.get("militaristic", 0.5)
+	empire.resources["culture"] = empire.resources.get("culture", 0) + territory_count * 0.2 * empire.ai_personality.get("cultural", 0.3)
 	if territory_count > 20:
-		empire.resources.military *= 0.98
-		empire.resources.wealth *= 0.97
+		empire.resources["military"] *= 0.98
+		empire.resources["wealth"] *= 0.97
 
 func adjust_empire_behavior(empire: Empire, game_state: Dictionary):
 	if game_state.has("player_military_strength"):
@@ -219,6 +219,8 @@ func process_cultural_competition(game_state: Dictionary):
 			continue
 		if empire.ai_personality.get("cultural", 0.3) > 0.5:
 			var cultural_power = empire.cultural_influence * 0.1
+			empire.last_cultural_action = "cultural_influence"
+			emit_signal("cultural_action_taken", empire_id, "influence")
 			if game_state.has("player_territories"):
 				var player_territories = game_state.player_territories
 				for territory in player_territories:

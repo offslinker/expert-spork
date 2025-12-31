@@ -114,12 +114,14 @@ func test_ai_expansion_strategy():
 func test_ai_cultural_competition():
 	var empire = empire_ai.create_empire("colonizer", "Colonial Empire", 0.6, 0.4)
 	empire.cultural_influence = 50.0
+	empire.discovered_by_player = true
+	empire.ai_personality["cultural"] = 0.6  # High cultural personality
 	
 	# Process cultural competition behaviors
 	var game_state = {"player_cultural_strength": 60.0}
 	empire_ai.process_cultural_competition(game_state)
 	
-	assert_true(empire.has("last_cultural_action"), "Empire should take cultural actions")
+	assert_true(empire.last_cultural_action != "", "Empire should take cultural actions")
 
 func test_ai_strategic_decisions():
 	var empire = empire_ai.create_empire("strategic", "Strategic Empire", 0.5, 0.4)
@@ -140,7 +142,7 @@ func test_ai_alliance_formation():
 	empire_ai.check_alliance_formation()
 	
 	# Alliances may form between friendly empires
-	if emp1.has("allies"):
+	if emp1.allies.size() > 0:
 		assert_true("emp2" in emp1.allies or emp1.allies.is_empty(), 
 			"Alliance system should function correctly")
 

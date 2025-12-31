@@ -212,9 +212,9 @@ func test_stage_filtering():
 	assert_eq(result[0].id, "stage0_event")
 
 func test_condition_evaluation():
-	var called = false
+	var called = [false]  # Use array to capture by reference
 	var condition_func = func(state): 
-		called = true
+		called[0] = true
 		return state.resources.food > 30
 	
 	var event_templates = {
@@ -229,25 +229,25 @@ func test_condition_evaluation():
 	var state = {"stage": 0, "resources": {"food": 50}}
 	var result = optimizer.optimize_event_generation(event_templates, state)
 	
-	assert_true(called)
-	assert_eq(result.size(), 1)
+	assert_true(called[0], "Condition function should be called")
+	assert_eq(result.size(), 1, "Should return one event")
 
 func test_procedural_generation_caching():
-	var call_count = 0
+	var call_count = [0]  # Use array to capture by reference
 	var generator = func(params):
-		call_count += 1
+		call_count[0] += 1
 		return "result_" + str(params.seed)
 	
 	var params = {"seed": 42}
 	
 	# First call
 	var result1 = optimizer.optimize_procedural_generation(generator, params)
-	assert_eq(call_count, 1)
+	assert_eq(call_count[0], 1, "Generator should be called once")
 	
-	# Second call with same params - should use cache
+	# Second call with same generator and params - should use cache
 	var result2 = optimizer.optimize_procedural_generation(generator, params)
-	assert_eq(call_count, 1)  # Not called again
-	assert_eq(result1, result2)
+	assert_eq(call_count[0], 1, "Generator should not be called again (cached)")
+	assert_eq(result1, result2, "Results should match")
 
 func test_performance_warning_signal():
 	watch_signals(optimizer)

@@ -53,7 +53,7 @@ func test_guerrilla_engagement_better_odds():
 	
 	# Test multiple guerrilla engagements
 	var success_count = 0
-	var total_tests = 10
+	var total_tests = 50  # Increased for better statistical reliability
 	
 	for i in range(total_tests):
 		var result = warfare_system.attempt_guerrilla_engagement(location, player_forces, "ambush")
@@ -65,7 +65,7 @@ func test_guerrilla_engagement_better_odds():
 		# Casualties should be lower than conventional
 		assert_true(result.casualties_percent < 70.0, "Guerrilla should have lower casualties")
 	
-	# Should have some successes with guerrilla tactics
+	# Should have some successes with guerrilla tactics (at least 1 in 50 attempts)
 	assert_true(success_count > 0, "Guerrilla tactics should achieve some successes")
 
 func test_guerrilla_tactics_bonuses():
@@ -158,7 +158,8 @@ func test_guerrilla_victory_signal():
 		warfare_system.attempt_guerrilla_engagement(location, player_forces, "night_raid")
 	
 	# Should eventually emit advantage signal
-	assert_signal_emit_count(warfare_system, "guerrilla_advantage_gained", 0, "Should emit advantage signal on victories")
+	var emit_count = get_signal_emit_count(warfare_system, "guerrilla_advantage_gained")
+	assert_gt(emit_count, 0, "Should emit advantage signal on victories")
 
 func test_battle_result_structure():
 	var location = Vector2i(5, 5)

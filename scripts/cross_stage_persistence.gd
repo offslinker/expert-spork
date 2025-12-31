@@ -416,14 +416,12 @@ func _get_consequence_amplifier(consequence_id: String, stage: int) -> float:
 		return 1.0
 	
 	var amplifiers = STAGE_AMPLIFIERS[stage]
+	var id_lower = consequence_id.to_lower()
 	
-	# Determine type from consequence_id
-	if "cultural" in consequence_id.to_lower():
-		return amplifiers.get("cultural", 1.0)
-	elif "military" in consequence_id.to_lower():
-		return amplifiers.get("military", 1.0)
-	elif "resistance" in consequence_id.to_lower():
-		return amplifiers.get("resistance", 1.0)
+	# Check for exact match first, then partial matches
+	for key in amplifiers.keys():
+		if key in id_lower:
+			return amplifiers[key]
 	
 	return 1.0
 

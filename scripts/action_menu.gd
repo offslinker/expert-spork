@@ -31,15 +31,38 @@ func _ready():
 
 func _connect_systems():
 	stage_manager = get_node_or_null("../StageManager")
-	resource_manager = get_node_or_null("../ResourceManager")
-	culture_system = get_node_or_null("../CultureSystem")
-	development_system = get_node_or_null("../DevelopmentSystem")
-	cultural_identity = get_node_or_null("../CulturalIdentity")
-	military_resistance = get_node_or_null("../MilitaryResistance")
-	diplomatic_system = get_node_or_null("../DiplomaticSystem")
-	stage3_system = get_node_or_null("../Stage3System")
+	if not stage_manager:
+		stage_manager = get_node_or_null("StageManager")
 	
-	if stage_manager:
+	resource_manager = get_node_or_null("../ResourceManager")
+	if not resource_manager:
+		resource_manager = get_node_or_null("ResourceManager")
+	
+	culture_system = get_node_or_null("../CultureSystem")
+	if not culture_system:
+		culture_system = get_node_or_null("CultureSystem")
+	
+	development_system = get_node_or_null("../DevelopmentSystem")
+	if not development_system:
+		development_system = get_node_or_null("DevelopmentSystem")
+	
+	cultural_identity = get_node_or_null("../CulturalIdentity")
+	if not cultural_identity:
+		cultural_identity = get_node_or_null("CulturalIdentity")
+	
+	military_resistance = get_node_or_null("../MilitaryResistance")
+	if not military_resistance:
+		military_resistance = get_node_or_null("MilitaryResistance")
+	
+	diplomatic_system = get_node_or_null("../DiplomaticSystem")
+	if not diplomatic_system:
+		diplomatic_system = get_node_or_null("DiplomaticSystem")
+	
+	stage3_system = get_node_or_null("../Stage3System")
+	if not stage3_system:
+		stage3_system = get_node_or_null("Stage3System")
+	
+	if stage_manager and stage_manager.has_signal("stage_changed"):
 		stage_manager.stage_changed.connect(_on_stage_changed)
 		_refresh_available_actions()
 

@@ -166,8 +166,10 @@ func test_integrity_decline_tracking():
 	for i in range(5):
 		var territory = territory_control.TerritoryData.new(Vector2i(i, 0), 100)
 		territory.cultural_alignment = territory_control.CulturalAlignment.NATIVE
+		territory.native_loyalty = 60.0  # Lower loyalty so we don't max out at 100%
 		territory_control.territories[Vector2i(i, 0)] = territory
 	
+	game_manager.current_turn = 1
 	var integrity_1 = territorial_integrity.calculate_integrity()
 	territorial_integrity.record_integrity_snapshot(integrity_1)
 	
@@ -175,6 +177,7 @@ func test_integrity_decline_tracking():
 	var lost_territory = territory_control.territories[Vector2i(0, 0)]
 	lost_territory.cultural_alignment = territory_control.CulturalAlignment.COLONIAL
 	
+	game_manager.current_turn = 2
 	var integrity_2 = territorial_integrity.calculate_integrity()
 	territorial_integrity.record_integrity_snapshot(integrity_2)
 	

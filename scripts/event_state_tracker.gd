@@ -330,11 +330,19 @@ func _detect_patterns():
 				recent_crisis = false
 				break
 		
-		if recent_crisis and "crisis_streak" not in pattern_cooldown:
-			_emit_pattern("crisis_streak", {"count": consecutive_crisis_count})
-			pattern_cooldown["crisis_streak"] = 5
-			consecutive_crisis_count += 1
-		elif not recent_crisis:
+		if recent_crisis:
+			consecutive_crisis_count = 3  # At least 3 in a row
+			# Count additional consecutive crises beyond the initial 3
+			for i in range(event_records.size() - 4, -1, -1):
+				if "crisis" in event_records[i].tags:
+					consecutive_crisis_count += 1
+				else:
+					break
+			
+			if "crisis_streak" not in pattern_cooldown:
+				_emit_pattern("crisis_streak", {"count": consecutive_crisis_count})
+				pattern_cooldown["crisis_streak"] = 5
+		else:
 			consecutive_crisis_count = 0
 	
 	# Detect opportunity streak

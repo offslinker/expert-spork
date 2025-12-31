@@ -314,9 +314,29 @@ func _calculate_diplomatic_standing(game_state: Dictionary) -> float:
 	var standing = 0.0
 	
 	if diplomatic_system:
-		standing += diplomatic_system.international_support * 0.5
-		standing += diplomatic_system.recognized_by.size() * 5.0
-		standing += diplomatic_system.completed_missions_count * 2.0
+		var intl_support = 0.0
+		var recognized = []
+		var missions = 0
+		
+		# Try to get from metadata first, then from properties
+		if diplomatic_system.has_meta("international_support"):
+			intl_support = diplomatic_system.get_meta("international_support")
+		elif "international_support" in diplomatic_system:
+			intl_support = diplomatic_system.international_support
+			
+		if diplomatic_system.has_meta("recognized_by"):
+			recognized = diplomatic_system.get_meta("recognized_by")
+		elif "recognized_by" in diplomatic_system:
+			recognized = diplomatic_system.recognized_by
+			
+		if diplomatic_system.has_meta("completed_missions_count"):
+			missions = diplomatic_system.get_meta("completed_missions_count")
+		elif "completed_missions_count" in diplomatic_system:
+			missions = diplomatic_system.completed_missions_count
+		
+		standing += float(intl_support) * 0.5
+		standing += float(recognized.size()) * 5.0
+		standing += float(missions) * 2.0
 	
 	# Recognition from established nations carries weight
 	var recognitions = game_state.get("diplomatic_recognitions", 0)
@@ -445,15 +465,21 @@ func _check_diplomatic_milestone_eligibility(milestone_id: String, game_state: D
 	if not diplomatic_system:
 		return false
 	
+	var recognized = []
+	if diplomatic_system.has_meta("recognized_by"):
+		recognized = diplomatic_system.get_meta("recognized_by")
+	elif "recognized_by" in diplomatic_system:
+		recognized = diplomatic_system.recognized_by
+	
 	match milestone_id:
 		"first_embassy":
-			return diplomatic_system.recognized_by.size() >= 1
+			return recognized.size() >= 1
 		"regional_conference_invitation":
 			return diplomatic_standing >= 40
 		"un_observer_status":
-			return diplomatic_standing >= 60 and diplomatic_system.recognized_by.size() >= 3
+			return diplomatic_standing >= 60 and recognized.size() >= 3
 		"un_full_membership":
-			return diplomatic_standing >= 80 and diplomatic_system.recognized_by.size() >= 5
+			return diplomatic_standing >= 80 and recognized.size() >= 5
 	
 	return false
 
@@ -556,8 +582,15 @@ func _check_tier_progression():
 		var old_tier = current_tier
 		current_tier = new_tier
 		
+		var current_turn_val = 0
+		if game_manager:
+			if game_manager.has_meta("current_turn"):
+				current_turn_val = game_manager.get_meta("current_turn")
+			elif "current_turn" in game_manager:
+				current_turn_val = game_manager.current_turn
+		
 		tier_progression.append({
-			"turn": game_manager.current_turn if game_manager else 0,
+			"turn": current_turn_val,
 			"old_tier": get_tier_name(old_tier),
 			"new_tier": get_tier_name(new_tier),
 			"recognition_value": global_recognition
@@ -568,8 +601,15 @@ func _check_tier_progression():
 
 func _on_turn_ended(turn: int):
 	# Record historical snapshot
+	var current_turn_val = turn
+	if game_manager:
+		if game_manager.has_meta("current_turn"):
+			current_turn_val = game_manager.get_meta("current_turn")
+		elif "current_turn" in game_manager:
+			current_turn_val = game_manager.current_turn
+	
 	recognition_history.append({
-		"turn": turn,
+		"turn": current_turn_val,
 		"global_recognition": global_recognition,
 		"soft_power": soft_power,
 		"cultural_influence": cultural_influence,

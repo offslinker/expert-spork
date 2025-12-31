@@ -118,6 +118,7 @@ func test_check_autonomy_victory_eligibility():
 	diplomatic_system.global_awareness = 75.0
 	diplomatic_system.sovereignty_level = 85
 	diplomatic_system.completed_missions_count = 6
+	diplomatic_system.recognized_by = ["Nation1", "Nation2", "Nation3"]  # Need at least 3
 	resource_manager.resources = {"morale": 70, "food": 60, "education": 65}
 	
 	var eligible = international_legitimacy.check_autonomy_victory_eligibility()
@@ -145,11 +146,13 @@ func test_autonomy_victory_requires_sovereignty():
 
 func test_legitimacy_tracking_over_time():
 	# Test tracking legitimacy changes
+	game_manager.current_turn = 1
 	diplomatic_system.international_support = 50.0
 	var legitimacy_1 = international_legitimacy.calculate_legitimacy()
 	international_legitimacy.record_legitimacy_snapshot(legitimacy_1)
 	
-	# Improve support
+	# Improve support on a later turn
+	game_manager.current_turn = 5
 	diplomatic_system.international_support = 70.0
 	var legitimacy_2 = international_legitimacy.calculate_legitimacy()
 	international_legitimacy.record_legitimacy_snapshot(legitimacy_2)
@@ -205,7 +208,9 @@ func test_regional_recognition_vs_global():
 func test_un_membership_eligibility():
 	# Test UN membership threshold
 	diplomatic_system.international_support = 85.0
+	diplomatic_system.global_awareness = 85.0  # Need this too
 	diplomatic_system.sovereignty_level = 90
+	diplomatic_system.recognized_by = ["Nation1", "Nation2", "Nation3", "Nation4", "Nation5"]
 	
 	var eligible = international_legitimacy.check_un_membership_eligibility()
 	assert_true(eligible, "High legitimacy should qualify for UN membership")

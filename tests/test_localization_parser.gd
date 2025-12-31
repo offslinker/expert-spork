@@ -18,7 +18,6 @@ func test_parse_valid_file():
 
 func test_parse_nonexistent_file():
 	var loc_data = parser.parse_file("res://data/localization/nonexistent.json")
-	
 	assert_null(loc_data, "Should return null for nonexistent file")
 
 func test_validate_required_keys():

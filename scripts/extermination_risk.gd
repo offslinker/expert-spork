@@ -184,6 +184,11 @@ func evaluate_risk(game_state: Dictionary):
 	var risk_level = risk_data.risk_level
 	var threshold_name = risk_data.threshold_level
 	
+	# Check if we've crossed into a new threshold BEFORE updating history
+	var previous_threshold = _get_threshold_name(_get_previous_risk())
+	if threshold_name != previous_threshold:
+		risk_threshold_crossed.emit(threshold_name, risk_level)
+	
 	# Update current risk level
 	current_risk_level = risk_level
 	
@@ -191,11 +196,6 @@ func evaluate_risk(game_state: Dictionary):
 	risk_history.append(current_risk_level)
 	if risk_history.size() > 20:
 		risk_history.remove_at(0)
-	
-	# Check if we've crossed into a new threshold
-	var previous_threshold = _get_threshold_name(_get_previous_risk())
-	if threshold_name != previous_threshold:
-		risk_threshold_crossed.emit(threshold_name, risk_level)
 	
 	# Check for critical risk
 	if risk_level >= RISK_THRESHOLDS.critical.max:

@@ -605,11 +605,25 @@ func get_post_liberation_consequences() -> Array:
 			"ongoing_effects": {"economic_independence": -30}
 		})
 	
+	if total_dep >= 30:
+		consequences.append({
+			"type": "lingering_influence",
+			"description": "Foreign power retains notable influence over domestic affairs",
+			"ongoing_effects": {"policy_autonomy": -15}
+		})
+	
 	if get_total_debt() > 100:
 		consequences.append({
 			"type": "debt_trap",
 			"description": "Crushing debt burden constrains post-liberation development",
 			"ongoing_effects": {"development_capacity": -40, "policy_autonomy": -25}
+		})
+	
+	if get_total_debt() > 40:
+		consequences.append({
+			"type": "debt_burden",
+			"description": "Debt obligations limit post-liberation economic choices",
+			"ongoing_effects": {"development_capacity": -20}
 		})
 	
 	return consequences
@@ -618,12 +632,17 @@ func get_post_liberation_consequences() -> Array:
 func repay_debt(debt_id: String, amount: float) -> bool:
 	for i in range(active_debts.size()):
 		if active_debts[i].id == debt_id:
-			active_debts[i].amount -= amount
+			# Duplicate to make it writable
+			var debt = active_debts[i].duplicate(true)
+			debt.amount -= amount
 			
 			# Remove if fully repaid
-			if active_debts[i].amount <= 0:
-				print("Debt to %s fully repaid!" % active_debts[i].provider)
+			if debt.amount <= 0:
+				print("Debt to %s fully repaid!" % debt.provider)
 				active_debts.remove_at(i)
+			else:
+				# Update the debt in the array
+				active_debts[i] = debt
 			
 			return true
 	
@@ -675,6 +694,9 @@ func create_emergency_aid_package(situation: String, aid_type: String) -> Dictio
 	
 	if base_package.is_empty():
 		return {}
+	
+	# Duplicate to make it writable
+	base_package = base_package.duplicate(true)
 	
 	# Emergency multiplier increases costs
 	var emergency_multiplier = 1.5
