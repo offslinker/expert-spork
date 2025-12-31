@@ -319,9 +319,6 @@ func end_turn():
 	if victory_system:
 		_check_defeat_conditions()
 	
-	# Check for stage transitions
-	_check_stage_transition()
-	
 	# Process diplomatic missions
 	if diplomatic_system:
 		diplomatic_system.process_turn()
@@ -342,6 +339,9 @@ func end_turn():
 	turn_ended.emit()
 	
 	current_turn += 1
+	
+	# Check for stage transitions (after turn increment)
+	_check_stage_transition()
 	
 	# Increment turn in event state tracker
 	if event_state_tracker:

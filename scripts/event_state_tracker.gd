@@ -188,10 +188,13 @@ func get_template_avoidance_list() -> Array:
 	var avoid = []
 	var recent_limit = 5
 	
-	if event_records.size() < recent_limit:
+	# Look at recent events (up to recent_limit or all if less)
+	var num_to_check = min(recent_limit, event_records.size())
+	if num_to_check == 0:
 		return []
 	
-	for i in range(event_records.size() - recent_limit, event_records.size()):
+	var start_index = max(0, event_records.size() - num_to_check)
+	for i in range(start_index, event_records.size()):
 		var record = event_records[i]
 		if record.template_key not in avoid:
 			avoid.append(record.template_key)

@@ -9,6 +9,8 @@ var dependency_system
 func before_each():
 	visualizer = load("res://scripts/sovereignty_choice_visualizer.gd").new()
 	add_child_autofree(visualizer)
+	await get_tree().process_frame
+	await get_tree().process_frame  # Wait for _ready to complete
 	
 	# Create mock systems
 	stage3_system = Node.new()
@@ -38,11 +40,11 @@ func test_ui_components_created():
 	assert_not_null(comparison_panel, "Comparison panel should exist")
 
 func test_armed_resistance_display_created():
-	var armed_display = visualizer.get_node_or_null("SovereigntyChoiceContainer/ComparisonPanel/armed_resistance_display")
+	var armed_display = visualizer.get_node_or_null("SovereigntyChoiceContainer/ComparisonPanel/ComparisonHBox/armed_resistance_display")
 	assert_not_null(armed_display, "Armed resistance display should be created")
 
 func test_cultural_renaissance_display_created():
-	var cultural_display = visualizer.get_node_or_null("SovereigntyChoiceContainer/ComparisonPanel/cultural_renaissance_display")
+	var cultural_display = visualizer.get_node_or_null("SovereigntyChoiceContainer/ComparisonPanel/ComparisonHBox/cultural_renaissance_display")
 	assert_not_null(cultural_display, "Cultural renaissance display should be created")
 
 func test_comparison_meters_exist():

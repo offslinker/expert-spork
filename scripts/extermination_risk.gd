@@ -184,6 +184,14 @@ func evaluate_risk(game_state: Dictionary):
 	var risk_level = risk_data.risk_level
 	var threshold_name = risk_data.threshold_level
 	
+	# Update current risk level
+	current_risk_level = risk_level
+	
+	# Update risk history (for tracking escalation)
+	risk_history.append(current_risk_level)
+	if risk_history.size() > 20:
+		risk_history.remove_at(0)
+	
 	# Check if we've crossed into a new threshold
 	var previous_threshold = _get_threshold_name(_get_previous_risk())
 	if threshold_name != previous_threshold:
@@ -270,11 +278,6 @@ func apply_mitigation(mitigation_type: String) -> bool:
 func process_turn(game_state: Dictionary):
 	# Evaluate current risk
 	evaluate_risk(game_state)
-	
-	# Update risk history
-	risk_history.append(current_risk_level)
-	if risk_history.size() > 20:
-		risk_history.remove_at(0)
 	
 	# Update active mitigations
 	for i in range(active_mitigations.size() - 1, -1, -1):

@@ -102,20 +102,20 @@ const CASCADE_MULTIPLIERS = {
 
 # Food → Morale cascade configuration
 const FOOD_TO_MORALE = {
-	"base_effect": 0.7,      # Base points per turn
-	"multiplier_scale": 1.8  # How strongly food level affects morale
+	"base_effect": 1.2,      # Base points per turn
+	"multiplier_scale": 2.5  # How strongly food level affects morale
 }
 
 # Morale → Education cascade configuration
 const MORALE_TO_EDUCATION = {
-	"base_effect": 0.4,
-	"multiplier_scale": 1.4
+	"base_effect": 0.8,
+	"multiplier_scale": 2.0
 }
 
 # Education → Resistance cascade configuration
 const EDUCATION_TO_RESISTANCE = {
-	"base_effect": 0.6,
-	"multiplier_scale": 1.2
+	"base_effect": 1.0,
+	"multiplier_scale": 1.8
 }
 
 # Education → Cultural Output multiplier
@@ -189,14 +189,12 @@ func calculate_food_to_morale_cascade() -> float:
 
 func calculate_morale_to_education_cascade() -> float:
 	var morale = resource_manager.get_resource("morale")
-	var food = resource_manager.get_resource("food")
-	var food_percentage = resource_manager.get_resource_percentage("food")
-	var multiplier = get_cascade_multiplier("food", food)
+	var morale_percentage = resource_manager.get_resource_percentage("morale")
+	var multiplier = get_cascade_multiplier("morale", morale)
 	
 	var effect = MORALE_TO_EDUCATION.base_effect * multiplier * MORALE_TO_EDUCATION.multiplier_scale
 	
 	# Extra penalty for critically low morale
-	var morale_percentage = resource_manager.get_resource_percentage("morale")
 	if morale_percentage < THRESHOLDS.critical:
 		effect -= 1.0
 	
@@ -204,14 +202,12 @@ func calculate_morale_to_education_cascade() -> float:
 
 func calculate_education_to_resistance_cascade() -> float:
 	var education = resource_manager.get_resource("education")
-	var morale = resource_manager.get_resource("morale")
-	var morale_percentage = resource_manager.get_resource_percentage("morale")
-	var multiplier = get_cascade_multiplier("morale", morale)
+	var education_percentage = resource_manager.get_resource_percentage("education")
+	var multiplier = get_cascade_multiplier("education", education)
 	
 	var effect = EDUCATION_TO_RESISTANCE.base_effect * multiplier * EDUCATION_TO_RESISTANCE.multiplier_scale
 	
 	# Bonus for high education
-	var education_percentage = resource_manager.get_resource_percentage("education")
 	if education_percentage > THRESHOLDS.high:
 		effect += 1.0  # Significant bonus for high education
 	

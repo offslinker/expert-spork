@@ -371,14 +371,14 @@ func _calculate_penalties(game_state: Dictionary) -> Dictionary:
 
 func _get_rank(score: int) -> String:
 	if score >= 900:
-		return "Legendary Liberation"
+		return "Legendary"
 	elif score >= 750:
-		return "Triumphant Victory"
+		return "Triumphant"
 	elif score >= 600:
-		return "Hard-Won Freedom"
+		return "Heroic"
 	elif score >= 450:
-		return "Survival Achieved"
+		return "Victory"
 	elif score >= 300:
-		return "Pyrrhic Victory"
+		return "Pyrrhic"
 	else:
-		return "Costly Survival"
+		return "Survival"

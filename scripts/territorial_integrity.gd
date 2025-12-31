@@ -212,8 +212,15 @@ func calculate_border_integrity() -> float:
 
 ## Record current integrity for historical tracking
 func record_integrity_snapshot(integrity_value: float):
+	var current_turn_val = 0
+	if game_manager and "current_turn" in game_manager:
+		current_turn_val = game_manager.current_turn
+	else:
+		# Use size of history as turn counter if game_manager not available
+		current_turn_val = integrity_history.size()
+	
 	var snapshot = {
-		"turn": game_manager.current_turn if game_manager else 0,
+		"turn": current_turn_val,
 		"integrity": integrity_value,
 		"status": get_integrity_status(integrity_value),
 		"native_territories": 0,
@@ -237,11 +244,18 @@ func get_integrity_decline_rate() -> float:
 		return 0.0
 	
 	var recent = integrity_history[integrity_history.size() - 1]
-	var older = integrity_history[max(0, integrity_history.size() - 5)]
+	var older_index = max(0, integrity_history.size() - 5)
+	# Ensure we're comparing different snapshots
+	if older_index >= integrity_history.size() - 1:
+		older_index = 0
+	var older = integrity_history[older_index]
 	
 	var turn_diff = recent.turn - older.turn
 	if turn_diff == 0:
-		return 0.0
+		# If turns are the same, use index difference as turns
+		turn_diff = (integrity_history.size() - 1) - older_index
+		if turn_diff == 0:
+			turn_diff = 1  # Minimum 1 turn difference
 	
 	var integrity_diff = older.integrity - recent.integrity  # Positive = decline
 	return integrity_diff / float(turn_diff)

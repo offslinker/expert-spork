@@ -329,8 +329,15 @@ func get_cultural_diplomacy_bonus() -> float:
 
 ## Record legitimacy snapshot for historical tracking
 func record_legitimacy_snapshot(legitimacy_value: float):
+	var current_turn_val = 0
+	if game_manager and "current_turn" in game_manager:
+		current_turn_val = game_manager.current_turn
+	else:
+		# Use size of history as turn counter if game_manager not available
+		current_turn_val = legitimacy_history.size()
+	
 	var snapshot = {
-		"turn": game_manager.current_turn if game_manager else 0,
+		"turn": current_turn_val,
 		"legitimacy": legitimacy_value,
 		"status": get_legitimacy_status(legitimacy_value),
 		"international_support": diplomatic_system.international_support if diplomatic_system else 0.0,
@@ -390,10 +397,15 @@ func calculate_autonomy_victory_score() -> float:
 	if not diplomatic_system:
 		return 0.0
 	
+	# Ensure current_legitimacy is up to date
+	var legitimacy_to_use = current_legitimacy
+	if legitimacy_to_use == 0.0:
+		legitimacy_to_use = calculate_legitimacy()
+	
 	var score = 0.0
 	
 	# Legitimacy score (40% weight)
-	score += current_legitimacy * 0.4
+	score += legitimacy_to_use * 0.4
 	
 	# Sovereignty score (25% weight)
 	score += diplomatic_system.sovereignty_level * 0.25

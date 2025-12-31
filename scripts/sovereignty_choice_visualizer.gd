@@ -36,6 +36,7 @@ const RISK_LEVEL_COLORS = {
 }
 
 func _ready():
+	await get_tree().process_frame
 	_setup_ui()
 
 func _setup_ui():
@@ -68,6 +69,7 @@ func _setup_ui():
 	main_container.add_child(comparison_panel)
 	
 	var comparison_hbox = HBoxContainer.new()
+	comparison_hbox.name = "ComparisonHBox"  # Give it a name for testing
 	comparison_hbox.anchor_right = 1.0
 	comparison_hbox.anchor_bottom = 1.0
 	comparison_hbox.offset_left = 10
