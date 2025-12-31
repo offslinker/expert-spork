@@ -94,10 +94,10 @@ const THRESHOLDS = {
 # Cascade multipliers based on resource levels
 const CASCADE_MULTIPLIERS = {
 	"critical": -3.0,   # Severe negative impact
-	"low": -1.5,        # Moderate negative impact
-	"medium": 0.0,      # Neutral
-	"high": 1.0,        # Positive impact
-	"abundant": 2.0     # Strong positive impact
+	"low": -1.0,        # Moderate negative impact
+	"medium": 0.2,      # Slight positive impact
+	"high": 1.5,        # Strong positive impact
+	"abundant": 2.5     # Very strong positive impact
 }
 
 # Food → Morale cascade configuration
