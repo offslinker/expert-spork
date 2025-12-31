@@ -211,8 +211,6 @@ func adjust_empire_behavior(empire: Empire, game_state: Dictionary):
 		empire.expansion_rate = max(0.1, empire.expansion_rate - 0.05)
 
 func process_cultural_competition(game_state: Dictionary):
-	if not cultural_dominance_system:
-		return
 	for empire_id in empires:
 		var empire = empires[empire_id]
 		if not empire.discovered_by_player:
@@ -221,7 +219,7 @@ func process_cultural_competition(game_state: Dictionary):
 			var cultural_power = empire.cultural_influence * 0.1
 			empire.last_cultural_action = "cultural_influence"
 			emit_signal("cultural_action_taken", empire_id, "influence")
-			if game_state.has("player_territories"):
+			if cultural_dominance_system and game_state.has("player_territories"):
 				var player_territories = game_state.player_territories
 				for territory in player_territories:
 					if cultural_dominance_system.territories.has(territory):

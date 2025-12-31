@@ -113,7 +113,6 @@ func set_language(language_code: String) -> bool:
 		return true
 	
 	if not language_code in available_languages:
-		push_warning("Language not available: %s" % language_code)
 		return false
 	
 	return load_language(language_code)

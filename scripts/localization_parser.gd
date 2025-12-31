@@ -38,7 +38,6 @@ func parse_file(file_path: String) -> LocalizationData:
 	var result = LocalizationData.new()
 	
 	if not FileAccess.file_exists(file_path):
-		push_error("Localization file not found: %s" % file_path)
 		return null
 	
 	var file = FileAccess.open(file_path, FileAccess.READ)

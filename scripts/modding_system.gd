@@ -91,7 +91,6 @@ func register_content(content: Dictionary, content_type: ContentType) -> bool:
 	
 	# Validate content
 	if not validate_content(content, content_type):
-		push_error("Content validation failed for UUID: " + uuid)
 		return false
 	
 	# Check for conflicts
@@ -117,7 +116,6 @@ func validate_content(content: Dictionary, content_type: ContentType) -> bool:
 	# Check required fields
 	for field in validator.required:
 		if not content.has(field):
-			push_error("Missing required field '%s' for content type %s" % [field, ContentType.keys()[content_type]])
 			return false
 	
 	return true
