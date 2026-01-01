@@ -1,38 +1,13 @@
-extends Node
+extends GutTest
 
 var reprisal_system
-var test_results = []
 
-func _ready():
-	print("\n=== Testing Colonial Reprisal System ===\n")
-	
+func before_each():
 	reprisal_system = load("res://scripts/reprisal_system.gd").new()
-	add_child(reprisal_system)
-	
-	await get_tree().process_frame
-	
-	run_tests()
-	print_results()
-	
-	get_tree().quit()
-
-func run_tests():
-	test_anger_accumulation()
-	test_reprisal_triggering()
-	test_reprisal_type_selection()
-	test_severity_calculation()
-	test_collective_punishment()
-	test_martial_law()
-	test_curfew_system()
-	test_mass_arrest()
-	test_hostage_taking()
-	test_penalty_calculations()
-	test_turn_processing()
-	test_repression_level()
+	add_child_autofree(reprisal_system)
+	await wait_frames(1)
 
 func test_anger_accumulation():
-	var test_name = "Colonial Anger Accumulation"
-	
 	reprisal_system.colonial_anger = 0
 	var initial_anger = reprisal_system.colonial_anger
 	
@@ -42,10 +17,7 @@ func test_anger_accumulation():
 		3
 	)
 	
-	var passed = reprisal_system.colonial_anger > initial_anger
-	
-	test_results.append({"name": test_name, "passed": passed})
-	print("%s: %s (anger: %d)" % [test_name, "PASS" if passed else "FAIL", reprisal_system.colonial_anger])
+	assert_gt(reprisal_system.colonial_anger, initial_anger, "Anger should increase")
 
 func test_reprisal_triggering():
 	var test_name = "Reprisal Triggering"
