@@ -11,11 +11,14 @@ signal help_dismissed
 @onready var close_button = $PanelContainer/VBoxContainer/ButtonsContainer/CloseButton if has_node("PanelContainer/VBoxContainer/ButtonsContainer/CloseButton") else null
 
 var keyboard_shortcuts_manager
+var expandable_help: Node = null
 
 func _ready():
 	# Create UI if nodes don't exist
 	if not panel:
 		_create_ui()
+	else:
+		_setup_expandable_help()
 	
 	if close_button:
 		close_button.pressed.connect(_on_close_pressed)
@@ -28,6 +31,35 @@ func _ready():
 	# Get shortcuts manager
 	await get_tree().process_frame
 	keyboard_shortcuts_manager = get_node_or_null("../KeyboardShortcutsManager")
+
+func _setup_expandable_help():
+	"""Replace scroll container with expandable label"""
+	if not help_text_label:
+		return
+	
+	# Find the scroll container
+	var scroll_container = help_text_label.get_parent()
+	if not scroll_container or not (scroll_container is ScrollContainer):
+		return
+	
+	# Create expandable label
+	var ExpandableLabel = load("res://scripts/expandable_label.gd")
+	expandable_help = ExpandableLabel.new()
+	expandable_help.max_lines_collapsed = 15  # Help can be long
+	expandable_help.show_more_text = "[Show More]"
+	expandable_help.show_less_text = "[Show Less]"
+	
+	# Get parent and index of scroll container
+	var parent = scroll_container.get_parent()
+	var index = scroll_container.get_index()
+	
+	# Remove scroll container and add expandable
+	parent.remove_child(scroll_container)
+	parent.add_child(expandable_help)
+	parent.move_child(expandable_help, index)
+	
+	# Free the scroll container
+	scroll_container.queue_free()
 
 func _create_ui():
 	"""Create UI elements programmatically if scene doesn't have them"""
@@ -71,8 +103,10 @@ func _scale_ui():
 		var title_font_size = int(24 * scale_factor)
 		title_label.add_theme_font_size_override("font_size", title_font_size)
 	
-	if help_text_label:
-		var content_font_size = int(16 * scale_factor)
+	var content_font_size = int(16 * scale_factor)
+	if expandable_help:
+		expandable_help.apply_theme(content_font_size)
+	elif help_text_label:
 		help_text_label.add_theme_font_size_override("font_size", content_font_size)
 	
 	if close_button:
@@ -93,11 +127,16 @@ func show_help():
 	"""Display the help popup with all shortcuts"""
 	if keyboard_shortcuts_manager:
 		var help_text = keyboard_shortcuts_manager.generate_help_text()
-		if help_text_label:
+		if expandable_help:
+			expandable_help.set_text(help_text)
+		elif help_text_label:
 			help_text_label.text = help_text
 	else:
-		if help_text_label:
-			help_text_label.text = "Keyboard shortcuts manager not available."
+		var fallback_text = "Keyboard shortcuts manager not available."
+		if expandable_help:
+			expandable_help.set_text(fallback_text)
+		elif help_text_label:
+			help_text_label.text = fallback_text
 	
 	show()
 
