@@ -19,7 +19,9 @@ var development_system
 var cultural_identity
 var military_resistance
 var diplomatic_system
+var stage3_diplomatic
 var stage3_system
+var international_legitimacy
 
 var available_actions: Array = []
 var action_costs: Dictionary = {}
@@ -58,9 +60,17 @@ func _connect_systems():
 	if not diplomatic_system:
 		diplomatic_system = get_node_or_null("DiplomaticSystem")
 	
+	stage3_diplomatic = get_node_or_null("../Stage3Diplomatic")
+	if not stage3_diplomatic:
+		stage3_diplomatic = get_node_or_null("Stage3Diplomatic")
+	
 	stage3_system = get_node_or_null("../Stage3System")
 	if not stage3_system:
 		stage3_system = get_node_or_null("Stage3System")
+	
+	international_legitimacy = get_node_or_null("../InternationalLegitimacy")
+	if not international_legitimacy:
+		international_legitimacy = get_node_or_null("InternationalLegitimacy")
 	
 	if stage_manager and stage_manager.has_signal("stage_changed"):
 		stage_manager.stage_changed.connect(_on_stage_changed)
@@ -284,6 +294,67 @@ func _add_liberation_actions():
 		"effects": {"autonomy_progress": 15, "international_support": 10, "identity_strength": 10},
 		"cooldown": 12
 	})
+	
+	# Diplomatic autonomy path actions
+	_add_action({
+		"id": "negotiate_ceasefire",
+		"name": "Negotiate Ceasefire",
+		"description": "Attempt to negotiate a temporary halt to hostilities",
+		"category": ActionCategory.DIPLOMATIC,
+		"costs": {"education": 35},
+		"effects": {"international_legitimacy": 10, "diplomatic_capital": 15},
+		"cooldown": 10
+	})
+	
+	_add_action({
+		"id": "request_mediation",
+		"name": "Request International Mediation",
+		"description": "Ask neutral powers to mediate the conflict for peace",
+		"category": ActionCategory.DIPLOMATIC,
+		"costs": {"education": 40},
+		"effects": {"international_legitimacy": 15, "diplomatic_capital": 10},
+		"cooldown": 12
+	})
+	
+	_add_action({
+		"id": "form_alliance",
+		"name": "Form Strategic Alliance",
+		"description": "Establish formal alliance with sympathetic foreign power",
+		"category": ActionCategory.DIPLOMATIC,
+		"costs": {"education": 45, "morale": 25},
+		"effects": {"international_support": 20, "sovereignty_level": 15},
+		"cooldown": 15
+	})
+	
+	_add_action({
+		"id": "request_sanctions",
+		"name": "Request Economic Sanctions",
+		"description": "Lobby international community to sanction colonial power",
+		"category": ActionCategory.DIPLOMATIC,
+		"costs": {"education": 50},
+		"effects": {"international_support": 15, "colonial_strength": -5},
+		"cooldown": 12
+	})
+	
+	_add_action({
+		"id": "build_legitimacy",
+		"name": "Build International Legitimacy",
+		"description": "Systematic diplomacy to gain recognition as legitimate government",
+		"category": ActionCategory.DIPLOMATIC,
+		"costs": {"education": 35, "morale": 15},
+		"effects": {"international_legitimacy": 20, "recognition_count": 1},
+		"cooldown": 8
+	})
+	
+	_add_action({
+		"id": "negotiate_independence",
+		"name": "Negotiate Full Independence",
+		"description": "Enter high-level negotiations for complete independence",
+		"category": ActionCategory.DIPLOMATIC,
+		"costs": {"education": 60, "morale": 50},
+		"effects": {"sovereignty_level": 25, "international_legitimacy": 15},
+		"cooldown": 20
+	})
 
 func _add_action(action_data: Dictionary):
 	available_actions.append(action_data)
@@ -335,18 +406,53 @@ func execute_action(action_id: String) -> bool:
 	if action.has("costs"):
 		_pay_costs(action.costs)
 	
-	# Apply effects
-	if action.has("effects"):
-		_apply_effects(action.effects)
+	# Handle special diplomatic autonomy actions
+	var success = true
+	match action_id:
+		"negotiate_ceasefire":
+			if stage3_diplomatic:
+				var game_state = _get_game_state_for_diplomacy()
+				var result = stage3_diplomatic.start_negotiation("colonial_power", "ceasefire", game_state)
+				success = result.get("success", false)
+		"request_mediation":
+			if stage3_diplomatic:
+				var game_state = _get_game_state_for_diplomacy()
+				var result = stage3_diplomatic.get_mediation(["colonial_power"], game_state)
+				success = result.get("success", false)
+		"form_alliance":
+			if stage3_diplomatic:
+				var game_state = _get_game_state_for_diplomacy()
+				# Try to form alliance with sympathetic power
+				var powers = ["northern_empire", "eastern_alliance", "neutral_bloc"]
+				for power_id in powers:
+					var result = stage3_diplomatic.form_alliance(power_id, game_state)
+					if result.get("success", false):
+						success = true
+						break
+				success = false if not success else true
+		"request_sanctions":
+			if stage3_diplomatic:
+				var game_state = _get_game_state_for_diplomacy()
+				var result = stage3_diplomatic.request_sanctions("colonial_power", "economic", game_state)
+				success = result.get("success", false)
+		"negotiate_independence":
+			if stage3_diplomatic:
+				var game_state = _get_game_state_for_diplomacy()
+				var result = stage3_diplomatic.start_negotiation("colonial_power", "independence", game_state)
+				success = result.get("success", false)
+		_:
+			# Apply standard effects for non-special actions
+			if action.has("effects"):
+				_apply_effects(action.effects)
 	
 	# Set cooldown
 	if action.has("cooldown"):
 		action_cooldowns[action_id] = action.cooldown
 	
 	action_selected.emit(action_id)
-	action_completed.emit(action_id, true)
+	action_completed.emit(action_id, success)
 	
-	return true
+	return success
 
 func _find_action(action_id: String) -> Dictionary:
 	for action in available_actions:
@@ -394,6 +500,26 @@ func _apply_effects(effects: Dictionary):
 			"secret_practices":
 				if cultural_identity:
 					cultural_identity.add_secret_practice("action_generated")
+			"international_support":
+				if diplomatic_system:
+					diplomatic_system.add_international_support(value)
+			"international_legitimacy":
+				if international_legitimacy:
+					international_legitimacy.modify_legitimacy(value)
+			"diplomatic_capital":
+				if diplomatic_system:
+					diplomatic_system.gain_diplomatic_capital(value)
+			"sovereignty_level":
+				if diplomatic_system:
+					diplomatic_system.sovereignty_level = min(100, diplomatic_system.sovereignty_level + value)
+			"recognition_count":
+				if international_legitimacy and value > 0:
+					# Add recognition from a random power
+					var powers = ["Northern Empire", "Eastern Alliance", "Western Coalition", "Non-Aligned Nations"]
+					international_legitimacy.add_bilateral_recognition(powers[randi() % powers.size()])
+			"colonial_strength":
+				# Negative value reduces colonial power
+				pass  # This would be handled by empire AI system
 
 func process_turn():
 	# Reduce cooldowns
@@ -406,3 +532,29 @@ func get_action_details(action_id: String) -> Dictionary:
 
 func get_actions_by_category(category: ActionCategory) -> Array:
 	return available_actions.filter(func(action): return action.category == category)
+
+func _get_game_state_for_diplomacy() -> Dictionary:
+	var state = {}
+	
+	# Current turn
+	state["current_turn"] = 1  # Would be set by game manager
+	
+	# Diplomatic resources
+	if diplomatic_system:
+		state["diplomatic_capital"] = diplomatic_system.diplomatic_capital
+		state["international_support"] = diplomatic_system.international_support
+	else:
+		state["diplomatic_capital"] = 50
+		state["international_support"] = 50
+	
+	# International legitimacy
+	if international_legitimacy:
+		state["international_legitimacy"] = international_legitimacy.current_legitimacy
+	else:
+		state["international_legitimacy"] = 0
+	
+	# Military strength (for leverage in negotiations)
+	state["military_strength"] = 50  # Default, would come from military system
+	state["leverage"] = 50
+	
+	return state

@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=53 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -41,6 +41,7 @@
 [ext_resource type="Script" uid="uid://d4a6iku23mlce" path="res://scripts/replayability_system.gd" id="11_replayability"]
 [ext_resource type="Script" path="res://scripts/resistance_scaling.gd" id="11_resistance_scaling"]
 [ext_resource type="Script" path="res://scripts/save_system.gd" id="11_save"]
+[ext_resource type="Script" path="res://scripts/stage3_diplomatic.gd" id="11_stage3_diplomatic"]
 [ext_resource type="Script" path="res://scripts/content_summary_generator.gd" id="11_summary_gen"]
 [ext_resource type="Script" path="res://scripts/territory_control.gd" id="11_territory"]
 [ext_resource type="Script" uid="uid://8p845us26x44" path="res://scripts/victory_system.gd" id="11_victory"]
@@ -131,6 +132,9 @@ script = ExtResource("11_victory")
 
 [node name="DiplomaticSystem" type="Node" parent="."]
 script = ExtResource("11_diplomatic")
+
+[node name="Stage3Diplomatic" type="Node" parent="."]
+script = ExtResource("11_stage3_diplomatic")
 
 [node name="SaveSystem" type="Node" parent="."]
 script = ExtResource("11_save")

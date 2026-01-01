@@ -22,6 +22,7 @@ var cultural_identity
 var population_conversion
 var suppression_system
 var diplomatic_system
+var stage3_diplomatic
 var dependency_system
 var extermination_risk
 var flourishing_system
@@ -76,6 +77,7 @@ func _ready():
 	population_conversion = get_node_or_null("../PopulationConversion")
 	suppression_system = get_node_or_null("../SuppressionSystem")
 	diplomatic_system = get_node_or_null("../DiplomaticSystem")
+	stage3_diplomatic = get_node_or_null("../Stage3Diplomatic")
 	dependency_system = get_node_or_null("../DependencySystem")
 	extermination_risk = get_node_or_null("../ExterminationRisk")
 	flourishing_system = get_node_or_null("../FlourishingSystem")
@@ -322,6 +324,11 @@ func end_turn():
 	# Process diplomatic missions
 	if diplomatic_system:
 		diplomatic_system.process_turn()
+	
+	# Process Stage 3 diplomatic interactions
+	if stage3_diplomatic and stage_manager and stage_manager.get_current_stage() == 2:
+		var game_state = _get_game_state()
+		stage3_diplomatic.process_turn(current_turn, game_state)
 	
 	# Check victory conditions (only in Liberation stage)
 	if stage_manager and stage_manager.get_current_stage() == 2:  # LIBERATION
