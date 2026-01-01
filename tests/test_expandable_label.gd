@@ -6,6 +6,9 @@ func before_each():
 	var ExpandableLabel = load("res://scripts/expandable_label.gd")
 	expandable_label = ExpandableLabel.new()
 	add_child_autofree(expandable_label)
+	if not expandable_label.is_node_ready():
+		await expandable_label.ready
+	await get_tree().process_frame  # Wait for _ready() to complete
 
 func test_initialization():
 	assert_not_null(expandable_label, "Expandable label should be initialized")
@@ -70,12 +73,9 @@ func test_expand_signal():
 	
 	await get_tree().process_frame  # Wait for UI to be ready
 	
-	var signal_received = false
-	expandable_label.expanded.connect(func(): signal_received = true)
-	
+	watch_signals(expandable_label)
 	expandable_label.set_expanded(true)
-	await get_tree().process_frame  # Wait for signal
-	assert_true(signal_received, "Should emit expanded signal")
+	assert_signal_emitted(expandable_label, "expanded", "Should emit expanded signal")
 
 func test_collapse_signal():
 	var long_text = "Line 1\nLine 2\nLine 3\nLine 4\nLine 5"
@@ -84,12 +84,9 @@ func test_collapse_signal():
 	
 	await get_tree().process_frame  # Wait for UI to be ready
 	
-	var signal_received = false
-	expandable_label.collapsed.connect(func(): signal_received = true)
-	
+	watch_signals(expandable_label)
 	expandable_label.set_expanded(false)
-	await get_tree().process_frame  # Wait for signal
-	assert_true(signal_received, "Should emit collapsed signal")
+	assert_signal_emitted(expandable_label, "collapsed", "Should emit collapsed signal")
 
 func test_button_toggle():
 	var long_text = "Line 1\nLine 2\nLine 3\nLine 4\nLine 5"

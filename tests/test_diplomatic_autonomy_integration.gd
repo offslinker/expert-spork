@@ -60,6 +60,11 @@ func before_each():
 	action_menu.resource_manager = resource_manager
 	action_menu.stage_manager = stage_manager
 	
+	# Initialize resources to make actions available
+	resource_manager.set_resource("food", 100)
+	resource_manager.set_resource("morale", 100)
+	resource_manager.set_resource("education", 100)
+	
 	await get_tree().process_frame
 
 func test_stage3_diplomatic_system_exists():

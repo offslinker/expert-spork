@@ -66,11 +66,11 @@ func _on_header_pressed():
 func toggle_expanded():
 	_set_expanded(not is_expanded, true)
 
-func set_expanded(expanded: bool):
-	_set_expanded(expanded, true)
+func set_expanded(expanded_state: bool):
+	_set_expanded(expanded_state, true)
 
-func _set_expanded(expanded: bool, animate: bool):
-	is_expanded = expanded
+func _set_expanded(expanded_state: bool, animate: bool):
+	is_expanded = expanded_state
 	
 	if is_expanded:
 		expand_icon_label.text = "▼"  # Down arrow

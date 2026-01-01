@@ -159,8 +159,13 @@ func _scale_expandable_objectives():
 	expandable_objectives.apply_theme(label_font_size)
 
 func _unhandled_input(event):
+	# Don't process input if tutorial is visible
+	var tutorial_popup = get_node_or_null("../TutorialPopup")
+	if tutorial_popup and tutorial_popup.visible:
+		return
+	
 	# Handle keyboard shortcuts
-	if event.is_action_pressed("end_turn"):
+	if event.is_action_pressed("end_turn") or event.is_action_pressed("ui_accept"):
 		if end_turn_button and end_turn_button.visible and not end_turn_button.disabled:
 			get_viewport().set_input_as_handled()
 			_on_end_turn_pressed()
@@ -399,15 +404,6 @@ func on_turn_ended():
 	if action_menu:
 		action_menu.process_turn()
 	_refresh_action_menu()
-
-func _unhandled_input(event):
-	# Don't process input if tutorial is visible
-	var tutorial_popup = get_node_or_null("../TutorialPopup")
-	if tutorial_popup and tutorial_popup.visible:
-		return
-	
-	if event.is_action_pressed("ui_accept"):
-		_on_end_turn_pressed()
 
 func _on_end_turn_pressed():
 	if game_manager and not game_manager.is_processing_turn:

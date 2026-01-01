@@ -6,6 +6,9 @@ var game_hud
 func before_each():
 	game_hud = game_hud_scene.instantiate()
 	add_child_autofree(game_hud)
+	if not game_hud.is_node_ready():
+		await game_hud.ready
+	await get_tree().process_frame  # Wait for _ready() to complete
 
 func test_hud_has_turn_label():
 	assert_not_null(game_hud.turn_label, "HUD should have turn label")
