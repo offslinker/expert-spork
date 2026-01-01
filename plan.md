@@ -133,8 +133,8 @@
 [x] Build guerrilla warfare tactical depth with terrain advantages and ambush mechanics
 [x] Create fortification system allowing defensive structures in key territorial positions
 [x] Implement supply line visibility and disruption targeting for strategic warfare choices
-[ ] Build civilian reprisal consequence system showing occupation brutality escalation
-[ ] Create foreign power dependency tracking UI showing sovereignty trade-offs over time
+[x] Build civilian reprisal consequence system showing occupation brutality escalation
+[x] Create foreign power dependency tracking UI showing sovereignty trade-offs over time
 [ ] Implement cultural renaissance investment allocation system with competing priorities
 [ ] Build cultural influence reclamation mechanics to convert population back from colonizer
 [ ] Create morale cascading failure system with triggers based on resource scarcity
