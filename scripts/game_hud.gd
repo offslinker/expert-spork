@@ -23,6 +23,7 @@ var game_manager
 var action_menu
 var ui_theme_manager
 var keyboard_shortcuts_manager
+var tooltip_system
 var expandable_objectives: Node = null  # Will be ExpandableLabel
 var actions_expanded: bool = true  # Track if actions section is expanded
 
@@ -43,6 +44,7 @@ func _ready():
 	action_menu = get_node_or_null("../ActionMenu")
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
 	keyboard_shortcuts_manager = get_node_or_null("../KeyboardShortcutsManager")
+	tooltip_system = get_node_or_null("../TooltipSystem")
 	
 	# Add keyboard shortcuts to buttons
 	if keyboard_shortcuts_manager and end_turn_button:
@@ -330,23 +332,35 @@ func _refresh_action_menu():
 		var button_font_size = int(22 * scale_factor)
 		button.add_theme_font_size_override("font_size", button_font_size)
 		
-		# Add tooltip
-		var tooltip = action.description
-		if action.has("costs"):
-			tooltip += "\n\nCosts: "
-			var cost_parts = []
-			for resource in action.costs:
-				cost_parts.append("%s: %d" % [resource.capitalize(), action.costs[resource]])
-			tooltip += ", ".join(cost_parts)
-		
-		# Add shortcut info to tooltip
-		if action_index < 5 and keyboard_shortcuts_manager:
-			var shortcut_key = "action_%d" % (action_index + 1)
-			var shortcut_desc = keyboard_shortcuts_manager.get_shortcut_description(shortcut_key)
-			if not shortcut_desc.is_empty():
-				tooltip += "\n\nShortcut: " + keyboard_shortcuts_manager.get_shortcut_label(shortcut_key)
-		
-		button.tooltip_text = tooltip
+		# Add tooltip using tooltip system
+		if tooltip_system:
+			var tooltip = tooltip_system.get_tooltip_for_action(action.name, action.description, action.get("costs", {}))
+			button.tooltip_text = tooltip
+			
+			# Add shortcut info to tooltip
+			if action_index < 5 and keyboard_shortcuts_manager:
+				var shortcut_key = "action_%d" % (action_index + 1)
+				var shortcut_label = keyboard_shortcuts_manager.get_shortcut_label(shortcut_key)
+				if not shortcut_label.is_empty():
+					tooltip_system.add_keyboard_shortcut_to_tooltip(button, shortcut_label)
+		else:
+			# Fallback if tooltip system not available
+			var tooltip = action.description
+			if action.has("costs"):
+				tooltip += "\n\nCosts: "
+				var cost_parts = []
+				for resource in action.costs:
+					cost_parts.append("%s: %d" % [resource.capitalize(), action.costs[resource]])
+				tooltip += ", ".join(cost_parts)
+			
+			# Add shortcut info to tooltip
+			if action_index < 5 and keyboard_shortcuts_manager:
+				var shortcut_key = "action_%d" % (action_index + 1)
+				var shortcut_desc = keyboard_shortcuts_manager.get_shortcut_description(shortcut_key)
+				if not shortcut_desc.is_empty():
+					tooltip += "\n\nShortcut: " + keyboard_shortcuts_manager.get_shortcut_label(shortcut_key)
+			
+			button.tooltip_text = tooltip
 		
 		action_menu_container.add_child(button)
 		action_index += 1

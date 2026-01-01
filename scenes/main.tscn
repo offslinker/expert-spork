@@ -210,3 +210,6 @@ script = preload("res://scripts/keyboard_shortcuts_manager.gd")
 
 [node name="KeyboardShortcutsHelp" parent="." instance=preload("res://scenes/keyboard_shortcuts_help.tscn")]
 process_mode = 3
+
+[node name="TooltipSystem" type="Node" parent="."]
+script = preload("res://scripts/tooltip_system.gd")
