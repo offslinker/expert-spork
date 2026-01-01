@@ -125,7 +125,7 @@
 
 [x] Enhance keyboard shortcuts system with visible indicators near all interactive buttons
 [x] Implement multi-line element expansion for better information display without UI clutter
-[ ] Remove all scrolling text areas and ensure all text is fully visible in UI
+[x] Remove all scrolling text areas and ensure all text is fully visible in UI
 [ ] Add comprehensive tooltip system for every clickable button explaining its function
 [ ] Create additional victory conditions beyond current four (as noted in TODO)
 [ ] Implement Stage 3 impossible conventional warfare victory with guerrilla focus
