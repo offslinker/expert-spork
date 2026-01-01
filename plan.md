@@ -149,3 +149,26 @@
 [ ] Create resource allocation critical decision points forcing meaningful trade-offs each turn
 [ ] Implement turn-by-turn procedural event generation balancing historical authenticity and gameplay
 [ ] Build final balance and polish pass ensuring cohesive three-stage narrative experience
+
+## New MVP Features (Top 20 - Prioritized)
+
+[ ] Implement hidden map system with empire borders and inter-empire wars affecting colonial behavior
+[ ] Build population loyalty visualization showing cultural alignment shifts on map interface
+[ ] Create Stage 1 internal development choices with lasting strategic impacts on later stages
+[ ] Implement colonizer cultural influence centers as targetable strategic locations in player territory
+[ ] Build Great People protection and rescue mechanics to prevent colonizer theft
+[ ] Create armed resistance peace treaty negotiation system with sovereignty preservation mechanics
+[ ] Implement cultural renaissance soft power projection affecting international recognition
+[ ] Build cascading food scarcity effects on morale breakdown and population stability
+[ ] Create education investment choices balancing cultural output vs resistance capabilities
+[ ] Implement guerrilla tactics terrain-based advantage system for asymmetric warfare
+[ ] Build supply line disruption risk/reward calculation showing civilian reprisal probability
+[ ] Create foreign military assistance UI showing long-term dependency consequences before acceptance
+[ ] Implement multiple distinct ending cinematics for each victory condition path
+[ ] Build AI colonizer strategic behavior adapting to player's chosen resistance approach
+[ ] Create procedural Great People generation with unique historical figure traits and abilities
+[ ] Implement fog of colonization expansion mechanics as colonial powers encroach on territory
+[ ] Build cultural asset theft prevention through strategic cultural center placement
+[ ] Create morale recovery mechanics tied to cultural achievements and resistance victories
+[ ] Implement diplomatic autonomy milestone tracking showing progress toward independent recognition
+[ ] Build comprehensive end-game statistics screen showing player choices and historical impact
