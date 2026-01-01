@@ -129,23 +129,23 @@
 [x] Add comprehensive tooltip system for every clickable button explaining its function
 ## Current MVP Priorities (Top 20 Features)
 
-[ ] Implement comprehensive playtesting session tracking with feedback documentation system
-[ ] Build stage transition validation ensuring smooth progression from Genesis to Colonial to Liberation
-[ ] Create victory condition validation system verifying all four victory paths are achievable and balanced
-[ ] Implement comprehensive UI polish pass ensuring all elements follow minimalistic design principles
-[ ] Build comprehensive resource balance testing across all three stages
-[ ] Create AI colonizer behavior validation ensuring challenging but fair gameplay
-[ ] Implement Great People system validation ensuring emergence timing and impact are balanced
-[ ] Build cultural influence competition testing between player and colonizer forces
-[ ] Create narrative event flow testing ensuring procedural generation maintains coherence
-[ ] Implement keyboard shortcut comprehensive testing and documentation
-[ ] Build tooltip system completeness validation for all interactive elements
-[ ] Create save/load system stress testing with edge cases and corruption prevention
-[ ] Implement multi-language support testing for all supported languages
-[ ] Build modding system validation with sample mod creation and loading tests
-[ ] Create performance profiling and optimization for all procedural generation systems
-[ ] Implement accessibility feature testing (colorblind mode, text scaling, screen reader)
-[ ] Build audio system integration testing for all game events and stage transitions
-[ ] Create final difficulty curve validation across all three stages and victory paths
-[ ] Implement end-game narrative outcome testing for all major choice combinations
-[ ] Build comprehensive bug fix pass addressing all critical and high-priority issues from playtesting
+[ ] Implement Stage 3 diplomatic autonomy victory path with postcolonial geopolitics navigation
+[ ] Build guerrilla warfare tactical depth with terrain advantages and ambush mechanics
+[ ] Create fortification system allowing defensive structures in key territorial positions
+[ ] Implement supply line visibility and disruption targeting for strategic warfare choices
+[ ] Build civilian reprisal consequence system showing occupation brutality escalation
+[ ] Create foreign power dependency tracking UI showing sovereignty trade-offs over time
+[ ] Implement cultural renaissance investment allocation system with competing priorities
+[ ] Build cultural influence reclamation mechanics to convert population back from colonizer
+[ ] Create morale cascading failure system with triggers based on resource scarcity
+[ ] Implement education system effects on cultural output quality and resistance effectiveness
+[ ] Build Stage 1 symbolic discovery mechanics where player experiences being "found" by colonizers
+[ ] Create ancestral wisdom and artisan skill bonuses that impact Stages 2 and 3 meaningfully
+[ ] Implement Stage 2 cultural flourishing danger threshold with extermination event triggers
+[ ] Build Great People inspiration system generating internal resistance movements and cultural movements
+[ ] Create colonizer AI personality variations with different suppression and conversion strategies
+[ ] Implement historical figure advisor contextual guidance system based on current game state
+[ ] Build comprehensive victory condition endings with narrative variations based on player path
+[ ] Create resource allocation critical decision points forcing meaningful trade-offs each turn
+[ ] Implement turn-by-turn procedural event generation balancing historical authenticity and gameplay
+[ ] Build final balance and polish pass ensuring cohesive three-stage narrative experience
