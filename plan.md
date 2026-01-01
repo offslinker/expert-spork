@@ -130,9 +130,9 @@
 ## Current MVP Priorities (Top 20 Features)
 
 [x] Implement Stage 3 diplomatic autonomy victory path with postcolonial geopolitics navigation
-[ ] Build guerrilla warfare tactical depth with terrain advantages and ambush mechanics
-[ ] Create fortification system allowing defensive structures in key territorial positions
-[ ] Implement supply line visibility and disruption targeting for strategic warfare choices
+[x] Build guerrilla warfare tactical depth with terrain advantages and ambush mechanics
+[x] Create fortification system allowing defensive structures in key territorial positions
+[x] Implement supply line visibility and disruption targeting for strategic warfare choices
 [ ] Build civilian reprisal consequence system showing occupation brutality escalation
 [ ] Create foreign power dependency tracking UI showing sovereignty trade-offs over time
 [ ] Implement cultural renaissance investment allocation system with competing priorities
