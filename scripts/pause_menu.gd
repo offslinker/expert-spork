@@ -18,6 +18,7 @@ var is_paused: bool = false
 var audio_manager
 var settings_menu
 var game_manager
+var keyboard_shortcuts_manager
 
 func _ready():
 	resume_button.pressed.connect(_on_resume_pressed)
@@ -41,6 +42,12 @@ func _ready():
 	await get_tree().process_frame
 	audio_manager = get_node_or_null("../AudioManager")
 	game_manager = get_node_or_null("../GameManager")
+	keyboard_shortcuts_manager = get_node_or_null("../KeyboardShortcutsManager")
+	
+	# Add keyboard shortcuts to buttons
+	if keyboard_shortcuts_manager:
+		keyboard_shortcuts_manager.add_shortcut_to_button(save_button, "quick_save")
+		keyboard_shortcuts_manager.add_shortcut_to_button(load_button, "quick_load")
 	
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
@@ -64,11 +71,19 @@ func set_settings_menu(menu):
 	settings_menu = menu
 
 func _input(event):
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("toggle_pause"):
 		if settings_menu and settings_menu.visible:
 			settings_menu.hide()
 		else:
 			toggle_pause()
+	elif is_paused:
+		# Handle shortcuts when paused
+		if event.is_action_pressed("quick_save"):
+			get_viewport().set_input_as_handled()
+			_on_save_pressed()
+		elif event.is_action_pressed("quick_load"):
+			get_viewport().set_input_as_handled()
+			_on_load_pressed()
 
 func toggle_pause():
 	if is_paused:

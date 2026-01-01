@@ -22,6 +22,7 @@ var cultural_identity
 var game_manager
 var action_menu
 var ui_theme_manager
+var keyboard_shortcuts_manager
 
 func _ready():
 	update_turn(1)
@@ -39,6 +40,11 @@ func _ready():
 	game_manager = get_node_or_null("../GameManager")
 	action_menu = get_node_or_null("../ActionMenu")
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
+	keyboard_shortcuts_manager = get_node_or_null("../KeyboardShortcutsManager")
+	
+	# Add keyboard shortcuts to buttons
+	if keyboard_shortcuts_manager and end_turn_button:
+		keyboard_shortcuts_manager.add_shortcut_to_button(end_turn_button, "end_turn")
 	
 	# Connect to theme manager
 	if ui_theme_manager:
@@ -60,6 +66,35 @@ func _ready():
 	# Refresh action menu after everything is initialized
 	await get_tree().create_timer(0.5).timeout
 	_refresh_action_menu()
+
+func _unhandled_input(event):
+	# Handle keyboard shortcuts
+	if event.is_action_pressed("end_turn"):
+		if end_turn_button and end_turn_button.visible and not end_turn_button.disabled:
+			get_viewport().set_input_as_handled()
+			_on_end_turn_pressed()
+	elif event.is_action_pressed("action_1"):
+		_trigger_action_by_index(0)
+	elif event.is_action_pressed("action_2"):
+		_trigger_action_by_index(1)
+	elif event.is_action_pressed("action_3"):
+		_trigger_action_by_index(2)
+	elif event.is_action_pressed("action_4"):
+		_trigger_action_by_index(3)
+	elif event.is_action_pressed("action_5"):
+		_trigger_action_by_index(4)
+
+func _trigger_action_by_index(index: int):
+	"""Trigger action button by index"""
+	if not action_menu_container:
+		return
+	
+	var buttons = action_menu_container.get_children()
+	if index < buttons.size():
+		var button = buttons[index]
+		if button is Button and button.visible and not button.disabled:
+			get_viewport().set_input_as_handled()
+			button.pressed.emit()
 
 func _scale_ui():
 	var viewport_size = get_viewport().get_visible_rect().size
@@ -175,9 +210,18 @@ func _refresh_action_menu():
 		return
 	
 	# Add buttons for each action
+	var action_index = 0
 	for action in actions:
 		var button = Button.new()
 		button.text = action.name
+		
+		# Add keyboard shortcut indicator for first 5 actions
+		if action_index < 5 and keyboard_shortcuts_manager:
+			var shortcut_key = "action_%d" % (action_index + 1)
+			var shortcut_label = keyboard_shortcuts_manager.get_shortcut_label(shortcut_key)
+			if not shortcut_label.is_empty():
+				button.text += " [" + shortcut_label + "]"
+		
 		button.custom_minimum_size = Vector2(200, 40)
 		button.pressed.connect(_on_action_button_pressed.bind(action.id))
 		button.mouse_entered.connect(_on_action_button_hover.bind(action))
@@ -197,9 +241,18 @@ func _refresh_action_menu():
 			for resource in action.costs:
 				cost_parts.append("%s: %d" % [resource.capitalize(), action.costs[resource]])
 			tooltip += ", ".join(cost_parts)
+		
+		# Add shortcut info to tooltip
+		if action_index < 5 and keyboard_shortcuts_manager:
+			var shortcut_key = "action_%d" % (action_index + 1)
+			var shortcut_desc = keyboard_shortcuts_manager.get_shortcut_description(shortcut_key)
+			if not shortcut_desc.is_empty():
+				tooltip += "\n\nShortcut: " + keyboard_shortcuts_manager.get_shortcut_label(shortcut_key)
+		
 		button.tooltip_text = tooltip
 		
 		action_menu_container.add_child(button)
+		action_index += 1
 
 func _on_action_button_pressed(action_id: String):
 	if action_menu:

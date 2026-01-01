@@ -204,3 +204,9 @@ process_mode = 3
 
 [node name="TutorialPopup" parent="." instance=ExtResource("15_tutorial_popup")]
 process_mode = 3
+
+[node name="KeyboardShortcutsManager" type="Node" parent="."]
+script = preload("res://scripts/keyboard_shortcuts_manager.gd")
+
+[node name="KeyboardShortcutsHelp" parent="." instance=preload("res://scenes/keyboard_shortcuts_help.tscn")]
+process_mode = 3
