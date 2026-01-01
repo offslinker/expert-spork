@@ -23,6 +23,8 @@ var game_manager
 var action_menu
 var ui_theme_manager
 var keyboard_shortcuts_manager
+var expandable_objectives: Node = null  # Will be ExpandableLabel
+var actions_expanded: bool = true  # Track if actions section is expanded
 
 func _ready():
 	update_turn(1)
@@ -66,6 +68,93 @@ func _ready():
 	# Refresh action menu after everything is initialized
 	await get_tree().create_timer(0.5).timeout
 	_refresh_action_menu()
+	
+	# Setup expandable objectives
+	_setup_expandable_objectives()
+	
+	# Add collapse/expand button for actions section
+	_setup_actions_section_toggle()
+
+func _setup_expandable_objectives():
+	"""Replace static objectives label with expandable version"""
+	if not objectives_label:
+		return
+	
+	# Create expandable label
+	var ExpandableLabel = load("res://scripts/expandable_label.gd")
+	expandable_objectives = ExpandableLabel.new()
+	expandable_objectives.max_lines_collapsed = 3
+	expandable_objectives.show_more_text = "[Show More]"
+	expandable_objectives.show_less_text = "[Show Less]"
+	
+	# Get parent and position
+	var parent = objectives_label.get_parent()
+	var index = objectives_label.get_index()
+	
+	# Remove old label and add expandable
+	parent.remove_child(objectives_label)
+	parent.add_child(expandable_objectives)
+	parent.move_child(expandable_objectives, index)
+	
+	# Transfer initial text
+	if objectives_label.text:
+		expandable_objectives.set_text(objectives_label.text)
+	
+	# Apply scaling
+	_scale_expandable_objectives()
+
+func _setup_actions_section_toggle():
+	"""Add collapse/expand button for actions section"""
+	if not actions_title:
+		return
+	
+	# Create toggle button next to title
+	var toggle_button = Button.new()
+	toggle_button.text = "[-]"
+	toggle_button.flat = true
+	toggle_button.custom_minimum_size = Vector2(30, 0)
+	toggle_button.tooltip_text = "Collapse/Expand actions section"
+	toggle_button.pressed.connect(_toggle_actions_section)
+	
+	# Add button next to title
+	var title_parent = actions_title.get_parent()
+	if title_parent is HBoxContainer:
+		title_parent.add_child(toggle_button)
+	else:
+		# Create HBoxContainer if title doesn't have one
+		var hbox = HBoxContainer.new()
+		var index = actions_title.get_index()
+		title_parent.remove_child(actions_title)
+		title_parent.add_child(hbox)
+		title_parent.move_child(hbox, index)
+		hbox.add_child(actions_title)
+		hbox.add_child(toggle_button)
+
+func _toggle_actions_section():
+	"""Toggle visibility of actions section"""
+	actions_expanded = not actions_expanded
+	
+	if action_menu_container:
+		var scroll_container = action_menu_container.get_parent()
+		if scroll_container:
+			scroll_container.visible = actions_expanded
+	
+	# Update button text
+	for child in get_tree().get_nodes_in_group("action_toggle_button"):
+		if child is Button:
+			child.text = "[-]" if actions_expanded else "[+]"
+
+func _scale_expandable_objectives():
+	"""Apply scaling to expandable objectives"""
+	if not expandable_objectives:
+		return
+	
+	var viewport_size = get_viewport().get_visible_rect().size
+	var base_size = Vector2(1920, 1080)
+	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+	var label_font_size = int(20 * scale_factor)
+	
+	expandable_objectives.apply_theme(label_font_size)
 
 func _unhandled_input(event):
 	# Handle keyboard shortcuts
@@ -113,9 +202,14 @@ func _scale_ui():
 	education_label.add_theme_font_size_override("font_size", label_font_size)
 	identity_label.add_theme_font_size_override("font_size", label_font_size)
 	secret_practices_label.add_theme_font_size_override("font_size", label_font_size)
-	objectives_label.add_theme_font_size_override("font_size", label_font_size)
 	action_info_label.add_theme_font_size_override("font_size", label_font_size)
 	end_turn_button.add_theme_font_size_override("font_size", button_font_size)
+	
+	# Scale expandable objectives if it exists
+	if expandable_objectives:
+		_scale_expandable_objectives()
+	else:
+		objectives_label.add_theme_font_size_override("font_size", label_font_size)
 	
 	# Scale header titles - make them stand out
 	var header_color = Color(1.0, 0.95, 0.7)  # Light golden/cream color
@@ -164,7 +258,10 @@ func update_identity(strength_percent: int, secret_practices: int):
 			identity_label.add_theme_color_override("font_color", Color.RED)
 
 func update_objectives(text: String):
-	objectives_label.text = text
+	if expandable_objectives:
+		expandable_objectives.set_text(text)
+	elif objectives_label:
+		objectives_label.text = text
 
 func _on_person_emerged(person_id: String, person_data: Dictionary):
 	var message = "Great Person Emerged!\n%s - %s\n%s" % [
