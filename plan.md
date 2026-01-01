@@ -123,7 +123,7 @@
 
 ## Next MVP Features (Top 20)
 
-[ ] Enhance keyboard shortcuts system with visible indicators near all interactive buttons
+[x] Enhance keyboard shortcuts system with visible indicators near all interactive buttons
 [ ] Implement multi-line element expansion for better information display without UI clutter
 [ ] Remove all scrolling text areas and ensure all text is fully visible in UI
 [ ] Add comprehensive tooltip system for every clickable button explaining its function
