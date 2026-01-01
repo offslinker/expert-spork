@@ -88,3 +88,10 @@ There is a script that allows generating summary of all available items in the g
 ## UI Design
 
 The UI is clean and minimalistic, focusing on clarity and ease of use.
+Requirements:
+
+* Main game screen with resource indicators, action menus, and event notifications
+* All actions can be performed using keyboard shortcuts that are displayed near the corresponding buttons.
+* If possible the elements are expanded to multiple lines to show more information without cluttering the UI.
+* There are no scrolling text areas. All text is fully visible.
+* Every button is clickable and has a tooltip explaining its function.
