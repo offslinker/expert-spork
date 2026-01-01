@@ -127,19 +127,25 @@
 [x] Implement multi-line element expansion for better information display without UI clutter
 [x] Remove all scrolling text areas and ensure all text is fully visible in UI
 [x] Add comprehensive tooltip system for every clickable button explaining its function
-[ ] Create additional victory conditions beyond current four (as noted in TODO)
-[ ] Implement Stage 3 impossible conventional warfare victory with guerrilla focus
-[ ] Build cultural renaissance cultural output and influence building mechanics expansion
-[ ] Create cultural asset reclamation and revitalization strategic investment system
-[ ] Implement territorial integrity maintenance mechanics for Survival victory path
-[ ] Build diplomatic autonomy navigation system for postcolonial geopolitics
-[ ] Create international legitimacy and recognition soft power projection mechanics
-[ ] Implement colonizer peace treaty negotiation with sovereignty preservation mechanics
-[ ] Build Stage 1 symbolic exploration "being discovered" narrative mechanics
-[ ] Create Stage 2 colonial cultural center placement strategy and player counter-tactics
-[ ] Implement Great People conversion prevention and reclamation tactical options
-[ ] Build resource interdependency visualization showing cascading effects clearly
-[ ] Create morale system with population stability effects and recovery mechanics
-[ ] Implement education system impact on both cultural output and resistance capability
-[ ] Build foreign power dependency visualization showing long-term sovereignty costs
-[ ] Create end-game narrative outcomes reflecting player choices across all three stages
+## Current MVP Priorities (Top 20 Features)
+
+[ ] Implement comprehensive playtesting session tracking with feedback documentation system
+[ ] Build stage transition validation ensuring smooth progression from Genesis to Colonial to Liberation
+[ ] Create victory condition validation system verifying all four victory paths are achievable and balanced
+[ ] Implement comprehensive UI polish pass ensuring all elements follow minimalistic design principles
+[ ] Build comprehensive resource balance testing across all three stages
+[ ] Create AI colonizer behavior validation ensuring challenging but fair gameplay
+[ ] Implement Great People system validation ensuring emergence timing and impact are balanced
+[ ] Build cultural influence competition testing between player and colonizer forces
+[ ] Create narrative event flow testing ensuring procedural generation maintains coherence
+[ ] Implement keyboard shortcut comprehensive testing and documentation
+[ ] Build tooltip system completeness validation for all interactive elements
+[ ] Create save/load system stress testing with edge cases and corruption prevention
+[ ] Implement multi-language support testing for all supported languages
+[ ] Build modding system validation with sample mod creation and loading tests
+[ ] Create performance profiling and optimization for all procedural generation systems
+[ ] Implement accessibility feature testing (colorblind mode, text scaling, screen reader)
+[ ] Build audio system integration testing for all game events and stage transitions
+[ ] Create final difficulty curve validation across all three stages and victory paths
+[ ] Implement end-game narrative outcome testing for all major choice combinations
+[ ] Build comprehensive bug fix pass addressing all critical and high-priority issues from playtesting
