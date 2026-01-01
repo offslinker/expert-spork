@@ -120,3 +120,26 @@
 [x] Create localization file format specification and parser for consistent translation management
 [x] Implement procedural event generation engine that adapts based on game state and player choices
 [x] Build final balance pass ensuring all three stages flow cohesively with meaningful player agency
+
+## Next MVP Features (Top 20)
+
+[ ] Enhance keyboard shortcuts system with visible indicators near all interactive buttons
+[ ] Implement multi-line element expansion for better information display without UI clutter
+[ ] Remove all scrolling text areas and ensure all text is fully visible in UI
+[ ] Add comprehensive tooltip system for every clickable button explaining its function
+[ ] Create additional victory conditions beyond current four (as noted in TODO)
+[ ] Implement Stage 3 impossible conventional warfare victory with guerrilla focus
+[ ] Build cultural renaissance cultural output and influence building mechanics expansion
+[ ] Create cultural asset reclamation and revitalization strategic investment system
+[ ] Implement territorial integrity maintenance mechanics for Survival victory path
+[ ] Build diplomatic autonomy navigation system for postcolonial geopolitics
+[ ] Create international legitimacy and recognition soft power projection mechanics
+[ ] Implement colonizer peace treaty negotiation with sovereignty preservation mechanics
+[ ] Build Stage 1 symbolic exploration "being discovered" narrative mechanics
+[ ] Create Stage 2 colonial cultural center placement strategy and player counter-tactics
+[ ] Implement Great People conversion prevention and reclamation tactical options
+[ ] Build resource interdependency visualization showing cascading effects clearly
+[ ] Create morale system with population stability effects and recovery mechanics
+[ ] Implement education system impact on both cultural output and resistance capability
+[ ] Build foreign power dependency visualization showing long-term sovereignty costs
+[ ] Create end-game narrative outcomes reflecting player choices across all three stages
