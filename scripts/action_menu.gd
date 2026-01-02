@@ -468,11 +468,11 @@ func _pay_costs(costs: Dictionary):
 		var amount = costs[resource]
 		match resource:
 			"food":
-				resource_manager.modify_resource("food", -amount)
+				resource_manager.add_resource("food", -amount)
 			"morale":
-				resource_manager.modify_resource("morale", -amount)
+				resource_manager.add_resource("morale", -amount)
 			"education":
-				resource_manager.modify_resource("education", -amount)
+				resource_manager.add_resource("education", -amount)
 
 func _apply_effects(effects: Dictionary):
 	for effect in effects:
@@ -490,10 +490,10 @@ func _apply_effects(effects: Dictionary):
 					cultural_identity.modify_identity_strength(value)
 			"morale":
 				if resource_manager:
-					resource_manager.modify_resource("morale", value)
+					resource_manager.add_resource("morale", value)
 			"food":
 				if resource_manager:
-					resource_manager.modify_resource("food", value)
+					resource_manager.add_resource("food", value)
 			"education":
 				if resource_manager:
 					resource_manager.modify_resource("education", value)

@@ -14,9 +14,6 @@ var current_tutorial_id: String = ""
 var expandable_content: Node = null
 
 func _ready():
-	got_it_button.pressed.connect(_on_got_it_pressed)
-	dont_show_button.pressed.connect(_on_dont_show_pressed)
-	close_button.pressed.connect(_on_close_pressed)
 	hide()
 	
 	_setup_expandable_content()

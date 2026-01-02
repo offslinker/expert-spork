@@ -14,23 +14,7 @@ signal quit_game_pressed
 var audio_manager
 var settings_menu
 
-func _ready():
-	start_button.pressed.connect(_on_start_pressed)
-	load_button.pressed.connect(_on_load_pressed)
-	settings_button.pressed.connect(_on_settings_pressed)
-	quit_button.pressed.connect(_on_quit_pressed)
-	
-	start_button.mouse_entered.connect(_on_button_hover)
-	load_button.mouse_entered.connect(_on_button_hover)
-	settings_button.mouse_entered.connect(_on_button_hover)
-	quit_button.mouse_entered.connect(_on_button_hover)
-	
-	# Add tooltips
-	start_button.tooltip_text = "Begin a new game from the Genesis stage"
-	load_button.tooltip_text = "Load a previously saved game"
-	settings_button.tooltip_text = "Adjust game settings and preferences"
-	quit_button.tooltip_text = "Exit the game"
-	
+func _ready():	
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
 

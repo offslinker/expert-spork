@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c7k8nan0p1q2r"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_main_menu"]
+[ext_resource type="Script" uid="uid://dxvnvuq7jhr6o" path="res://scripts/main_menu.gd" id="1_main_menu"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -48,19 +48,33 @@ layout_mode = 2
 [node name="StartButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+tooltip_text = "Begin a new game from the Genesis stage"
 text = "Start Game"
 
 [node name="LoadButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+tooltip_text = "Load a previously saved game"
 text = "Load Game"
 
 [node name="SettingsButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+tooltip_text = "Adjust game settings and preferences"
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+tooltip_text = "Exit the game"
+tooltip_auto_translate_mode = 1
 text = "Quit"
+
+[connection signal="mouse_entered" from="VBoxContainer/StartButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/LoadButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/LoadButton" to="." method="_on_load_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/SettingsButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/QuitButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_pressed"]
