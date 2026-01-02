@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 
 signal tutorial_dismissed
 
@@ -51,9 +51,9 @@ func _setup_expandable_content():
 	scroll_container.queue_free()
 
 func _scale_ui():
-	var viewport_size = get_viewport_rect().size
+
 	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
+	var scale_factor =  3 # min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
 	
 	var title_font_size = int(24 * scale_factor)
 	var content_font_size = int(18 * scale_factor)
