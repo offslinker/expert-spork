@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://djsagwtkkoyl7"]
 
-[ext_resource type="Script" path="res://scripts/game_hud.gd" id="1_game_hud"]
+[ext_resource type="Script" uid="uid://cpv3l63cup8x" path="res://scripts/game_hud.gd" id="1_game_hud"]
 
 [node name="GameHUD" type="CanvasLayer"]
 script = ExtResource("1_game_hud")
@@ -21,10 +21,12 @@ layout_mode = 2
 
 [node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="LeftPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopBar"]
-custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TopBar/LeftPanel"]
 layout_mode = 2
@@ -82,10 +84,12 @@ text = "Secret Practices: 0"
 [node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
 
 [node name="RightPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/TopBar"]
-custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TopBar/RightPanel"]
 layout_mode = 2
@@ -114,8 +118,8 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Hover over an action to see details"
-autowrap_mode = 3
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2

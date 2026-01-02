@@ -80,8 +80,6 @@ func _unhandled_input(event):
 
 func set_tutorial_system(system):
 	tutorial_system = system
-	if tutorial_system:
-		tutorial_system.tutorial_shown.connect(_on_tutorial_shown)
 
 func _on_tutorial_shown(tutorial_id: String):
 	if not tutorial_system:
