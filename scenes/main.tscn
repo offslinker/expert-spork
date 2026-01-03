@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://bg7xrqjwmmroo"]
+[gd_scene load_steps=58 format=3 uid="uid://bg7xrqjwmmroo"]
 
 [ext_resource type="Script" uid="uid://t84jm3ae23ga" path="res://scripts/game_manager.gd" id="1_abc123"]
 [ext_resource type="Script" uid="uid://bx4y6xmpxp52q" path="res://scripts/stage_manager.gd" id="2_def456"]
@@ -45,7 +45,8 @@
 [ext_resource type="Script" path="res://scripts/content_summary_generator.gd" id="11_summary_gen"]
 [ext_resource type="Script" path="res://scripts/territory_control.gd" id="11_territory"]
 [ext_resource type="Script" uid="uid://8p845us26x44" path="res://scripts/victory_system.gd" id="11_victory"]
-[ext_resource type="PackedScene" uid="uid://djsagwtkkoyl7" path="res://scenes/game_hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" uid="uid://bqw8xv2j5n7hk" path="res://scenes/left_hud.tscn" id="12_left_hud"]
+[ext_resource type="PackedScene" uid="uid://c5m9kp3x8vhtn" path="res://scenes/right_hud.tscn" id="12_right_hud"]
 [ext_resource type="PackedScene" uid="uid://co6phy68nhfyv" path="res://scenes/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" uid="uid://djyswstsxrs6y" path="res://scripts/action_menu.gd" id="14_action"]
 [ext_resource type="Script" uid="uid://cxlpu5x0bov23" path="res://scripts/audio_manager.gd" id="14_audio"]
@@ -193,7 +194,9 @@ script = ExtResource("11_mod_loader")
 [node name="ContentSummaryGenerator" type="Node" parent="."]
 script = ExtResource("11_summary_gen")
 
-[node name="GameHUD" parent="." instance=ExtResource("12_hud")]
+[node name="LeftHUD" parent="." instance=ExtResource("12_left_hud")]
+
+[node name="RightHUD" parent="." instance=ExtResource("12_right_hud")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
 

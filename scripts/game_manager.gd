@@ -61,7 +61,9 @@ const LIBERATION_STAGE_TURN = 21
 func _ready():
 	print("Game Manager initialized")
 	await get_tree().process_frame
-	hud = get_node_or_null("../GameHUD")
+	var left_hud = get_node_or_null("../LeftHUD")
+	var right_hud = get_node_or_null("../RightHUD")
+	hud = right_hud if right_hud else left_hud  # Use right_hud as main reference
 	audio_manager = get_node_or_null("../AudioManager")
 	map = get_node_or_null("../Map")
 	tile_renderer = get_node_or_null("../Map/TileRenderer")

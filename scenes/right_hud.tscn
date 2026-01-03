@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5nakp3x8vhtn"]
+
+[ext_resource type="Script" path="res://scripts/right_hud.gd" id="1_right_hud"]
+
+[node name="RightHUD" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_right_hud")
+
+[node name="RightPanel" type="PanelContainer" parent="."]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ActionsTitle" type="Label" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "Available Actions"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ActionsScrollContainer" type="ScrollContainer" parent="RightPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionsVBox" type="VBoxContainer" parent="RightPanel/VBoxContainer/ActionsScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator2" type="HSeparator" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ActionInfoLabel" type="Label" parent="RightPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Hover over an action to see details"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ObjectivesTitle" type="Label" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "Current Objectives"
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ObjectivesText" type="Label" parent="RightPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Begin your journey..."
+autowrap_mode = 3
+
+[node name="HSeparator5" type="HSeparator" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="BottomSpacer" type="Control" parent="RightPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="EndTurnButton" type="Button" parent="RightPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "End Turn (Space)"
+
+[connection signal="pressed" from="RightPanel/VBoxContainer/EndTurnButton" to="." method="_on_end_turn_pressed"]
