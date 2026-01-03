@@ -58,6 +58,7 @@ var playthrough_seed = 0
 # Stage transition thresholds
 const COLONIAL_STAGE_TURN = 11
 const LIBERATION_STAGE_TURN = 21
+const MAX_TURNS = 50
 
 func _ready():
 	print("Game Manager initialized")
@@ -338,6 +339,10 @@ func end_turn():
 		if victory_system:
 			_check_victory_conditions()
 	
+	# Check if we've reached the maximum turn limit
+	if current_turn >= MAX_TURNS:
+		_trigger_turn_limit_end()
+	
 	# Track player performance for dynamic balance
 	if gameplay_balance:
 		gameplay_balance.track_player_performance(current_turn)
@@ -539,6 +544,81 @@ func _check_victory_conditions():
 				best_victory = victory
 		
 		_trigger_game_over("victory", best_victory.type)
+
+# Handle reaching maximum turn limit
+func _trigger_turn_limit_end():
+	print("Turn limit reached (Turn %d). Evaluating final outcome..." % current_turn)
+	
+	# Get final game state
+	var game_state = _get_game_state()
+	
+	# Check if any victory conditions were met
+	if victory_system:
+		var victories = victory_system.get_achieved_victories(game_state)
+		if victories.size() > 0:
+			# Player achieved victory by turn 30
+			var best_victory = victories[0]
+			for victory in victories:
+				if victory.score_weight > best_victory.score_weight:
+					best_victory = victory
+			_trigger_game_over("victory", best_victory.type)
+			return
+	
+	# No victory achieved - evaluate based on performance
+	var outcome = _evaluate_final_outcome(game_state)
+	_trigger_game_over(outcome.result, outcome.reason)
+
+func _evaluate_final_outcome(game_state: Dictionary) -> Dictionary:
+	"""Evaluate final outcome when turn limit is reached without clear victory/defeat"""
+	var score = 0
+	var reasons = []
+	
+	# Evaluate cultural identity
+	if game_state.has("cultural_identity") and game_state.cultural_identity > 70:
+		score += 30
+		reasons.append("Strong cultural preservation")
+	elif game_state.has("cultural_identity") and game_state.cultural_identity < 30:
+		score -= 30
+		reasons.append("Weak cultural identity")
+	
+	# Evaluate resources
+	if game_state.has("morale") and game_state.morale > 60:
+		score += 20
+		reasons.append("Good morale")
+	elif game_state.has("morale") and game_state.morale < 30:
+		score -= 20
+		reasons.append("Low morale")
+	
+	# Evaluate territorial control
+	if game_state.has("territories_controlled"):
+		var control_percent = (game_state.territories_controlled * 100.0) / game_state.get("total_territories", 1)
+		if control_percent > 50:
+			score += 25
+			reasons.append("Majority territorial control")
+		elif control_percent < 25:
+			score -= 25
+			reasons.append("Limited territorial control")
+	
+	# Evaluate diplomatic standing
+	if game_state.has("international_support") and game_state.international_support > 50:
+		score += 15
+		reasons.append("Strong international support")
+	
+	# Determine outcome based on score
+	var result = "defeat"
+	var reason = "Time ran out. "
+	
+	if score >= 50:
+		result = "victory"
+		reason = "Successful resistance. " + ", ".join(reasons)
+	elif score >= 0:
+		result = "defeat"
+		reason = "Incomplete liberation. " + ", ".join(reasons)
+	else:
+		result = "defeat"
+		reason = "Failed resistance. " + ", ".join(reasons)
+	
+	return {"result": result, "reason": reason}
 
 # Handle victory achievement
 func _on_victory_achieved(victory_type: String, score: int):

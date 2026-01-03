@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var turn_label = $LeftPanel/VBoxContainer/TurnLabel
+@onready var era_label = $LeftPanel/VBoxContainer/EraLabel
 @onready var food_label = $LeftPanel/VBoxContainer/ResourcesContainer/FoodLabel
 @onready var morale_label = $LeftPanel/VBoxContainer/ResourcesContainer/MoraleLabel
 @onready var education_label = $LeftPanel/VBoxContainer/ResourcesContainer/EducationLabel
@@ -13,17 +14,24 @@ extends CanvasLayer
 
 var cultural_identity
 var ui_theme_manager
+var stage_manager
 var expandable_objectives: Node = null
 
 func _ready():
 	update_turn(1)
+	update_era("Genesis")
 	update_resources(100, 100, 100)
 	update_identity(100, 0)
 	update_objectives("Begin your journey...")
 	
 	await get_tree().process_frame
 	cultural_identity = get_node_or_null("../CulturalIdentity")
+	stage_manager = get_node_or_null("../StageManager")
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
+	
+	if stage_manager:
+		stage_manager.stage_changed.connect(_on_stage_changed)
+		_update_era_from_stage()
 	
 	if ui_theme_manager:
 		ui_theme_manager.theme_changed.connect(_on_theme_changed)
@@ -67,6 +75,17 @@ func update_turn(turn: int):
 	if turn_label:
 		turn_label.text = "Turn: %d" % turn
 
+func update_era(era_name: String):
+	if era_label:
+		era_label.text = "Era: %s" % era_name
+
+func _update_era_from_stage():
+	if stage_manager:
+		update_era(stage_manager.get_stage_name())
+
+func _on_stage_changed(_new_stage):
+	_update_era_from_stage()
+
 func update_resources(food: int, morale: int, education: int):
 	if food_label:
 		food_label.text = "Food: %d" % food
@@ -97,6 +116,8 @@ func _scale_ui():
 		# Apply to labels
 		if turn_label:
 			turn_label.add_theme_font_size_override("font_size", label_font_size)
+		if era_label:
+			era_label.add_theme_font_size_override("font_size", label_font_size)
 		if food_label:
 			food_label.add_theme_font_size_override("font_size", label_font_size)
 		if morale_label:

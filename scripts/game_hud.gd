@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var turn_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/TurnLabel
+@onready var era_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/EraLabel
 @onready var food_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/FoodLabel
 @onready var morale_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/MoraleLabel
 @onready var education_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/EducationLabel
@@ -24,11 +25,13 @@ var action_menu
 var ui_theme_manager
 var keyboard_shortcuts_manager
 var tooltip_system
+var stage_manager
 var expandable_objectives: Node = null  # Will be ExpandableLabel
 var actions_expanded: bool = true  # Track if actions section is expanded
 
 func _ready():
 	update_turn(1)
+	update_era("Genesis")
 	update_resources(100, 100, 100)
 	update_identity(100, 0)
 	update_objectives("Begin your journey...")
@@ -42,9 +45,14 @@ func _ready():
 	cultural_identity = get_node_or_null("../CulturalIdentity")
 	game_manager = get_node_or_null("../GameManager")
 	action_menu = get_node_or_null("../ActionMenu")
+	stage_manager = get_node_or_null("../StageManager")
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
 	keyboard_shortcuts_manager = get_node_or_null("../KeyboardShortcutsManager")
 	tooltip_system = get_node_or_null("../TooltipSystem")
+	
+	if stage_manager:
+		stage_manager.stage_changed.connect(_on_stage_changed)
+		_update_era_from_stage()
 	
 	# Add keyboard shortcuts to buttons
 	if keyboard_shortcuts_manager and end_turn_button:
@@ -204,6 +212,8 @@ func _scale_ui():
 		
 		# Scale main labels
 		turn_label.add_theme_font_size_override("font_size", title_font_size)
+		if era_label:
+			era_label.add_theme_font_size_override("font_size", label_font_size)
 		food_label.add_theme_font_size_override("font_size", label_font_size)
 		morale_label.add_theme_font_size_override("font_size", label_font_size)
 		education_label.add_theme_font_size_override("font_size", label_font_size)
@@ -232,6 +242,23 @@ func _scale_ui():
 func update_turn(turn: int):
 	turn_label.text = "Turn: %d" % turn
 	turn_label.tooltip_text = "Current game turn. Stages change at specific turns."
+
+func update_era(era_name: String):
+	if era_label:
+		era_label.text = "Era: %s" % era_name
+		var tooltip_map = {
+			"GENESIS": "Genesis Era (Turns 1-10): Establishing your foundation",
+			"COLONIAL": "Colonial Era (Turns 11-20): Resisting oppression",
+			"LIBERATION": "Liberation Era (Turns 21-30): Fighting for freedom"
+		}
+		era_label.tooltip_text = tooltip_map.get(era_name, "Current game era")
+
+func _update_era_from_stage():
+	if stage_manager:
+		update_era(stage_manager.get_stage_name())
+
+func _on_stage_changed(_new_stage):
+	_update_era_from_stage()
 
 func update_resources(food: int, morale: int, education: int):
 	food_label.text = "Food: %d" % food
