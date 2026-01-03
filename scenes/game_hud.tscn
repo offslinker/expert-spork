@@ -124,8 +124,9 @@ autowrap_mode = 3
 layout_mode = 2
 
 [node name="ActionsScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
-custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
 
 [node name="ActionsVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionsScrollContainer"]
 layout_mode = 2
@@ -134,20 +135,20 @@ size_flags_horizontal = 3
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2
 
-[node name="ActionInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
-custom_minimum_size = Vector2(0, 60)
+[node name="ActionInfoScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="ActionInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionInfoScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Hover over an action to see details"
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2
-
-[node name="BottomSpacer" type="Control" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
 
 [node name="EndTurnButton" type="Button" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 40)

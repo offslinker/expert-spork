@@ -481,13 +481,30 @@ func _apply_effects(effects: Dictionary):
 		match effect:
 			"food_generation":
 				if resource_manager:
-					resource_manager.modify_generation_rate("food", value)
+					# Create a modifier using the nested class
+					var modifier = resource_manager.ResourceModifier.new(
+						"action_food_gen_%d" % Time.get_ticks_msec(),
+						value,
+						false,
+						"action"
+					)
+					resource_manager.add_modifier("food", modifier)
 			"education_generation":
 				if resource_manager:
-					resource_manager.modify_generation_rate("education", value)
+					# Create a modifier using the nested class
+					var modifier = resource_manager.ResourceModifier.new(
+						"action_edu_gen_%d" % Time.get_ticks_msec(),
+						value,
+						false,
+						"action"
+					)
+					resource_manager.add_modifier("education", modifier)
 			"identity_strength":
 				if cultural_identity:
-					cultural_identity.modify_identity_strength(value)
+					if value > 0:
+						cultural_identity.restore_identity(value)
+					else:
+						cultural_identity.erode_identity(-value)
 			"morale":
 				if resource_manager:
 					resource_manager.add_resource("morale", value)
@@ -496,16 +513,18 @@ func _apply_effects(effects: Dictionary):
 					resource_manager.add_resource("food", value)
 			"education":
 				if resource_manager:
-					resource_manager.modify_resource("education", value)
+					resource_manager.add_resource("education", value)
 			"secret_practices":
-				if cultural_identity:
-					cultural_identity.add_secret_practice("action_generated")
+				if cultural_identity and value > 0:
+					# Adopt a secret practice (value indicates count)
+					for i in range(int(value)):
+						cultural_identity.adopt_secret_practice("action_generated_%d" % i)
 			"international_support":
 				if diplomatic_system:
 					diplomatic_system.add_international_support(value)
 			"international_legitimacy":
 				if international_legitimacy:
-					international_legitimacy.modify_legitimacy(value)
+					international_legitimacy.update_legitimacy()
 			"diplomatic_capital":
 				if diplomatic_system:
 					diplomatic_system.gain_diplomatic_capital(value)
@@ -513,10 +532,10 @@ func _apply_effects(effects: Dictionary):
 				if diplomatic_system:
 					diplomatic_system.sovereignty_level = min(100, diplomatic_system.sovereignty_level + value)
 			"recognition_count":
-				if international_legitimacy and value > 0:
+				if diplomatic_system and value > 0:
 					# Add recognition from a random power
 					var powers = ["Northern Empire", "Eastern Alliance", "Western Coalition", "Non-Aligned Nations"]
-					international_legitimacy.add_bilateral_recognition(powers[randi() % powers.size()])
+					diplomatic_system.add_recognition(powers[randi() % powers.size()])
 			"colonial_strength":
 				# Negative value reduces colonial power
 				pass  # This would be handled by empire AI system

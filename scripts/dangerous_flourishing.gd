@@ -221,7 +221,7 @@ func _trigger_milestone(milestone_id: String, milestone: Dictionary):
 	
 	# Apply morale bonus
 	if resource_manager:
-		resource_manager.modify_resource("morale", milestone.morale_bonus)
+		resource_manager.add_resource("morale", milestone.morale_bonus)
 	
 	flourishing_milestone_reached.emit(milestone.name)
 	
@@ -261,7 +261,7 @@ func _apply_choice_effects(effects: Dictionary):
 		
 		# Apply to resources where applicable
 		if effect_type in ["morale", "food", "education"]:
-			resource_manager.modify_resource(effect_type, value)
+			resource_manager.add_resource(effect_type, value)
 		elif effect_type == "extermination_risk":
 			current_risk_level += value
 		
@@ -328,7 +328,7 @@ func _apply_strategy_effects():
 		FlourishingStrategy.VISIBLE:
 			# High morale but high risk
 			if resource_manager:
-				resource_manager.modify_resource("morale", 2)
+				resource_manager.add_resource("morale", 2)
 			risk_accumulation_rate = 1.5
 		
 		FlourishingStrategy.BALANCED:
@@ -338,7 +338,7 @@ func _apply_strategy_effects():
 		FlourishingStrategy.UNDERGROUND:
 			# Lower morale but much safer
 			if resource_manager:
-				resource_manager.modify_resource("morale", -1)
+				resource_manager.add_resource("morale", -1)
 			risk_accumulation_rate = 0.5
 
 func set_flourishing_strategy(strategy: FlourishingStrategy):

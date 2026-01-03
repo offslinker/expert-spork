@@ -147,7 +147,7 @@ func upgrade_protection(person_id: String, upgrade_type: String) -> bool:
 	
 	# Deduct cost
 	if resource_manager:
-		resource_manager.modify_resource("education", -upgrade.cost)
+		resource_manager.add_resource("education", -upgrade.cost)
 	
 	# Apply upgrade
 	invest_protection(person_id, upgrade.bonus)

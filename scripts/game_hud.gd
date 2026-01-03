@@ -6,16 +6,16 @@ extends CanvasLayer
 @onready var education_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/EducationLabel
 @onready var identity_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/IdentityContainer/IdentityLabel
 @onready var secret_practices_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/IdentityContainer/SecretPracticesLabel
-@onready var objectives_label = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ObjectivesText
+@onready var objectives_label = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ObjectivesText
 @onready var end_turn_button = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/EndTurnButton
 @onready var action_menu_container = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionsScrollContainer/ActionsVBox
-@onready var action_info_label = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionInfoLabel
+@onready var action_info_label = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionInfoScrollContainer/ActionInfoLabel
 
 # Header labels
 @onready var resources_title = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ResourcesContainer/ResourcesTitle
 @onready var identity_title = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/IdentityContainer/IdentityTitle
 @onready var actions_title = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ActionsTitle
-@onready var objectives_title = $MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer/ObjectivesTitle
+@onready var objectives_title = $MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer/ObjectivesTitle
 
 var great_people_emergence
 var cultural_identity

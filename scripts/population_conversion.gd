@@ -201,7 +201,7 @@ func run_reconversion_campaign(pos: Vector2i, strength: float, cost: Dictionary 
 		
 		# Deduct costs
 		for resource in cost:
-			resource_manager.modify_resource(resource, -cost[resource])
+			resource_manager.add_resource(resource, -cost[resource])
 	
 	# Run the campaign
 	reconvert_population(pos, strength)
@@ -232,11 +232,11 @@ func _apply_conversion_effects():
 	if resource_manager:
 		# Apply morale penalty from conversion
 		if effects.morale_penalty > 0:
-			resource_manager.modify_resource("morale", -effects.morale_penalty)
+			resource_manager.add_resource("morale", -effects.morale_penalty)
 		
 		# Apply resource loss from converted villages not contributing
 		if effects.resource_loss > 0:
-			resource_manager.modify_resource("food", -effects.resource_loss * 0.5)
+			resource_manager.add_resource("food", -effects.resource_loss * 0.5)
 
 func calculate_conversion_effects() -> Dictionary:
 	var total_colonial_pop = 0

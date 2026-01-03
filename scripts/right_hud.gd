@@ -2,7 +2,7 @@ extends CanvasLayer
 
 @onready var end_turn_button = $RightPanel/VBoxContainer/EndTurnButton
 @onready var action_menu_container = $RightPanel/VBoxContainer/ActionsScrollContainer/ActionsVBox
-@onready var action_info_label = $RightPanel/VBoxContainer/ActionInfoLabel
+@onready var action_info_label = $RightPanel/VBoxContainer/ActionInfoScrollContainer/ActionInfoLabel
 @onready var actions_title = $RightPanel/VBoxContainer/ActionsTitle
 
 var game_manager
