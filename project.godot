@@ -17,9 +17,18 @@ boot_splash/show_image=false
 boot_splash/fullsize=false
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[gui]
+
+theme/custom="res://default_theme.tres"
 
 [input]
 

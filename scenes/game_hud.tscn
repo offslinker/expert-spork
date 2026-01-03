@@ -97,8 +97,10 @@ theme_override_constants/separation = 5
 
 [node name="ActionsTitle" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"GraphNodeTitleLabel"
 text = "Available Actions"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2

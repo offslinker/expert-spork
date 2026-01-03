@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+default_font_size = 48
+Label/font_sizes/font_size = 48
+Button/font_sizes/font_size = 48
+LineEdit/font_sizes/font_size = 48
+CheckBox/font_sizes/font_size = 48
+OptionButton/font_sizes/font_size = 48

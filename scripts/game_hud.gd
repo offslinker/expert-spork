@@ -64,6 +64,8 @@ func _ready():
 	if action_menu:
 		action_menu.action_selected.connect(_on_action_selected)
 	
+	# Ensure scaling is applied after all nodes are ready
+	await get_tree().process_frame
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
 	
@@ -303,11 +305,9 @@ func _refresh_action_menu():
 		label.text = "No actions available"
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		# Apply scaling to dynamically created label
-		var viewport_size = get_viewport().get_visible_rect().size
-		var base_size = Vector2(1920, 1080)
-		var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-		var label_font_size = int(20 * scale_factor)
-		label.add_theme_font_size_override("font_size", label_font_size)
+		if ui_theme_manager:
+			var label_font_size = ui_theme_manager.get_scaled_font_size(20)
+			label.add_theme_font_size_override("font_size", label_font_size)
 		action_menu_container.add_child(label)
 		return
 	
@@ -324,16 +324,19 @@ func _refresh_action_menu():
 			if not shortcut_label.is_empty():
 				button.text += " [" + shortcut_label + "]"
 		
-		button.custom_minimum_size = Vector2(200, 40)
+		# Scale button minimum size
+		var min_width = 200
+		var min_height = 40
+		if ui_theme_manager:
+			min_width = ui_theme_manager.get_scaled_font_size(200)
+			min_height = ui_theme_manager.get_scaled_font_size(40)
+		button.custom_minimum_size = Vector2(min_width, min_height)
 		button.pressed.connect(_on_action_button_pressed.bind(action.id))
 		button.mouse_entered.connect(_on_action_button_hover.bind(action))
 		
-		# Apply scaling to dynamically created buttons
-		var viewport_size = get_viewport().get_visible_rect().size
-		var base_size = Vector2(1920, 1080)
-		var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-		var button_font_size = int(22 * scale_factor)
-		button.add_theme_font_size_override("font_size", button_font_size)
+		# Apply button style which includes font size
+		if ui_theme_manager:
+			ui_theme_manager.apply_button_style(button, "action")
 		
 		# Add tooltip using tooltip system
 		if tooltip_system:

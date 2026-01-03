@@ -28,6 +28,8 @@ func _ready():
 	if cultural_identity:
 		cultural_identity.identity_changed.connect(_on_identity_changed)
 	
+	# Ensure scaling is applied after all nodes are ready
+	await get_tree().process_frame
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
 
@@ -79,6 +81,7 @@ func _scale_ui():
 			resources_title.add_theme_font_size_override("font_size", title_font_size)
 		if identity_title:
 			identity_title.add_theme_font_size_override("font_size", title_font_size)
+	# If no theme manager, the global theme (48px) will be used instead
 
 func _on_theme_changed():
 	_apply_current_theme()

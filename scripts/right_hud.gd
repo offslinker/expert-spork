@@ -34,6 +34,8 @@ func _ready():
 	if action_menu:
 		action_menu.action_selected.connect(_on_action_selected)
 	
+	# Ensure scaling is applied after all nodes are ready
+	await get_tree().process_frame
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
 	
@@ -80,9 +82,13 @@ func _refresh_action_menu():
 	for action in actions:
 		var button = Button.new()
 		button.text = action.name
-		button.custom_minimum_size = Vector2(0, 36)
+		# Scale button minimum size
+		var min_height = 36
+		if ui_theme_manager:
+			min_height = ui_theme_manager.get_scaled_font_size(36)
+		button.custom_minimum_size = Vector2(0, min_height)
 		button.tooltip_text = action.description
-		button.pressed.connect(func(): action_menu.select_action(action.id))
+		button.pressed.connect(func(): action_menu.execute_action(action.id))
 		button.mouse_entered.connect(func(): _on_action_hovered(action))
 		
 		if tooltip_system:

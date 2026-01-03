@@ -186,12 +186,6 @@ func get_scaled_font_size(base_size: int) -> int:
 		return accessibility_manager.get_scaled_font_size(scaled_size)
 	
 	return scaled_size
-	
-	# Apply accessibility text scaling
-	if accessibility_manager:
-		return accessibility_manager.get_scaled_font_size(scaled_size)
-	
-	return scaled_size
 
 func get_spacing(spacing_name: String) -> int:
 	"""Get spacing value by name"""
@@ -295,6 +289,10 @@ func apply_button_style(button: Button, style_name: String = "primary"):
 	button.add_theme_stylebox_override("hover", hover_stylebox)
 	button.add_theme_stylebox_override("pressed", pressed_stylebox)
 	button.add_theme_color_override("font_color", style.font_color)
+	
+	# Apply scaled font size
+	var button_font_size = get_font_size("normal")  # Use "normal" size for buttons
+	button.add_theme_font_size_override("font_size", button_font_size)
 
 func apply_label_font_size(label: Label, size_name: String = "normal"):
 	"""Apply font size to a Label node"""

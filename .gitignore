@@ -5,3 +5,4 @@ new_features.md
 /builds/
 .DS_Store
 *.log
+tmp
