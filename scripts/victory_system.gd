@@ -310,11 +310,11 @@ func check_total_assimilation(game_state: Dictionary) -> bool:
 		return false
 	var cultural_preservation = game_state.get("cultural_preservation", 0)
 	var language_preservation = game_state.get("language_preservation", 0)
-	var identity_strength = game_state.get("identity_strength", 100)
+	var identity_strength = game_state.get("identity_strength", 1.0)  # 0.0-1.0 scale
 	
-	return (cultural_preservation < 5 and 
-			language_preservation < 5 and 
-			identity_strength < 10)
+	return (cultural_preservation < 0.05 and 
+			language_preservation < 0.05 and 
+			identity_strength < 0.1)  # Less than 10% identity remaining
 
 func check_morale_collapse(game_state: Dictionary) -> bool:
 	var current_stage = game_state.get("current_stage", 0)

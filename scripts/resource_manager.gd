@@ -17,10 +17,10 @@ class ResourceModifier:
 		source = p_source
 
 var resources: Dictionary = {
-	"food": 100.0,
-	"morale": 50.0,
-	"education": 10.0,
-	"resistance": 0.0
+	"food": 150.0,
+	"morale": 70.0,
+	"education": 30.0,
+	"resistance": 30.0
 }
 
 var resource_modifiers: Dictionary = {

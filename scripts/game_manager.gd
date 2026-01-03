@@ -1162,11 +1162,21 @@ func _get_great_people_summary() -> Array:
 	var people = []
 	if great_people_system.has_method("get_emerged_people"):
 		var emerged = great_people_system.get_emerged_people()
-		for person in emerged:
-			people.append({
-				"name": person.get("name", "Unknown"),
-				"type": person.get("type", "unknown")
-			})
+		for person_id in emerged:
+			# person_id is a String, need to get the actual person object
+			if great_people_system.has_method("get_person"):
+				var person = great_people_system.get_person(person_id)
+				if person:
+					people.append({
+						"name": person.name if "name" in person else "Unknown",
+						"type": person.type if "type" in person else "unknown"
+					})
+			else:
+				# Fallback: just use the ID
+				people.append({
+					"name": person_id,
+					"type": "unknown"
+				})
 	
 	return people
 
