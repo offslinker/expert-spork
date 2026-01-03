@@ -148,14 +148,10 @@ func _toggle_actions_section():
 
 func _scale_expandable_objectives():
 	"""Apply scaling to expandable objectives"""
-	if not expandable_objectives:
+	if not expandable_objectives or not ui_theme_manager:
 		return
 	
-	var viewport_size = get_viewport().get_visible_rect().size
-	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-	var label_font_size = int(20 * scale_factor)
-	
+	var label_font_size = ui_theme_manager.get_scaled_font_size(20)
 	expandable_objectives.apply_theme(label_font_size)
 
 func _unhandled_input(event):
@@ -193,41 +189,43 @@ func _trigger_action_by_index(index: int):
 			button.pressed.emit()
 
 func _scale_ui():
-	var viewport_size = get_viewport().get_visible_rect().size
-	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-	
-	var title_font_size = int(28 * scale_factor)  # Increased from 20
-	var header_font_size = int(26 * scale_factor)  # Increased from 22
-	var label_font_size = int(20 * scale_factor)  # Increased from 16
-	var button_font_size = int(22 * scale_factor)  # Increased from 18
-	
-	# Scale main labels
-	turn_label.add_theme_font_size_override("font_size", title_font_size)
-	food_label.add_theme_font_size_override("font_size", label_font_size)
-	morale_label.add_theme_font_size_override("font_size", label_font_size)
-	education_label.add_theme_font_size_override("font_size", label_font_size)
-	identity_label.add_theme_font_size_override("font_size", label_font_size)
-	secret_practices_label.add_theme_font_size_override("font_size", label_font_size)
-	action_info_label.add_theme_font_size_override("font_size", label_font_size)
-	end_turn_button.add_theme_font_size_override("font_size", button_font_size)
-	
-	# Scale expandable objectives if it exists
-	if expandable_objectives:
-		_scale_expandable_objectives()
-	else:
-		objectives_label.add_theme_font_size_override("font_size", label_font_size)
-	
-	# Scale header titles - make them stand out
-	var header_color = Color(1.0, 0.95, 0.7)  # Light golden/cream color
-	resources_title.add_theme_font_size_override("font_size", header_font_size)
-	resources_title.add_theme_color_override("font_color", header_color)
-	identity_title.add_theme_font_size_override("font_size", header_font_size)
-	identity_title.add_theme_color_override("font_color", header_color)
-	actions_title.add_theme_font_size_override("font_size", header_font_size)
-	actions_title.add_theme_color_override("font_color", header_color)
-	objectives_title.add_theme_font_size_override("font_size", header_font_size)
-	objectives_title.add_theme_color_override("font_color", header_color)
+	if ui_theme_manager:
+		# Update viewport scale in theme manager
+		var viewport_size = get_viewport().get_visible_rect().size
+		ui_theme_manager.update_viewport_scale(viewport_size)
+		
+		# Get scaled font sizes from theme manager
+		var title_font_size = ui_theme_manager.get_scaled_font_size(28)
+		var header_font_size = ui_theme_manager.get_scaled_font_size(26)
+		var label_font_size = ui_theme_manager.get_scaled_font_size(20)
+		var button_font_size = ui_theme_manager.get_scaled_font_size(22)
+		
+		# Scale main labels
+		turn_label.add_theme_font_size_override("font_size", title_font_size)
+		food_label.add_theme_font_size_override("font_size", label_font_size)
+		morale_label.add_theme_font_size_override("font_size", label_font_size)
+		education_label.add_theme_font_size_override("font_size", label_font_size)
+		identity_label.add_theme_font_size_override("font_size", label_font_size)
+		secret_practices_label.add_theme_font_size_override("font_size", label_font_size)
+		action_info_label.add_theme_font_size_override("font_size", label_font_size)
+		end_turn_button.add_theme_font_size_override("font_size", button_font_size)
+		
+		# Scale expandable objectives if it exists
+		if expandable_objectives:
+			_scale_expandable_objectives()
+		else:
+			objectives_label.add_theme_font_size_override("font_size", label_font_size)
+		
+		# Scale header titles - make them stand out
+		var header_color = Color(1.0, 0.95, 0.7)  # Light golden/cream color
+		resources_title.add_theme_font_size_override("font_size", header_font_size)
+		resources_title.add_theme_color_override("font_color", header_color)
+		identity_title.add_theme_font_size_override("font_size", header_font_size)
+		identity_title.add_theme_color_override("font_color", header_color)
+		actions_title.add_theme_font_size_override("font_size", header_font_size)
+		actions_title.add_theme_color_override("font_color", header_color)
+		objectives_title.add_theme_font_size_override("font_size", header_font_size)
+		objectives_title.add_theme_color_override("font_color", header_color)
 
 func update_turn(turn: int):
 	turn_label.text = "Turn: %d" % turn
@@ -412,6 +410,7 @@ func _on_end_turn_pressed():
 func _on_theme_changed(stage: int):
 	"""Handle theme change when stage transitions"""
 	_apply_current_theme()
+	_scale_ui()  # Re-apply scaling when theme changes
 	print("HUD theme updated for stage %d" % stage)
 
 func _apply_current_theme():

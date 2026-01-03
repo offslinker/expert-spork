@@ -13,24 +13,34 @@ signal quit_game_pressed
 
 var audio_manager
 var settings_menu
+var ui_theme_manager
 
-func _ready():	
+func _ready():
+	# Get ui_theme_manager from parent (root)
+	await get_tree().process_frame
+	if get_parent():
+		ui_theme_manager = get_parent().get_node_or_null("UIThemeManager")
+		if not ui_theme_manager:
+			# Create one if it doesn't exist
+			ui_theme_manager = load("res://scripts/ui_theme_manager.gd").new()
+			get_parent().add_child(ui_theme_manager)
+	
 	_scale_ui()
 	get_viewport().size_changed.connect(_scale_ui)
 
 func _scale_ui():
-	var viewport_size = get_viewport_rect().size
-	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-	
-	var title_font_size = int(48 * scale_factor)
-	var button_font_size = int(24 * scale_factor)
-	
-	title_label.add_theme_font_size_override("font_size", title_font_size)
-	start_button.add_theme_font_size_override("font_size", button_font_size)
-	load_button.add_theme_font_size_override("font_size", button_font_size)
-	settings_button.add_theme_font_size_override("font_size", button_font_size)
-	quit_button.add_theme_font_size_override("font_size", button_font_size)
+	if ui_theme_manager:
+		var viewport_size = get_viewport_rect().size
+		ui_theme_manager.update_viewport_scale(viewport_size)
+		
+		var title_font_size = ui_theme_manager.get_scaled_font_size(48)
+		var button_font_size = ui_theme_manager.get_scaled_font_size(24)
+		
+		title_label.add_theme_font_size_override("font_size", title_font_size)
+		start_button.add_theme_font_size_override("font_size", button_font_size)
+		load_button.add_theme_font_size_override("font_size", button_font_size)
+		settings_button.add_theme_font_size_override("font_size", button_font_size)
+		quit_button.add_theme_font_size_override("font_size", button_font_size)
 
 func set_audio_manager(manager):
 	audio_manager = manager

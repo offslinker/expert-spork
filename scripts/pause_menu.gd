@@ -19,6 +19,7 @@ var audio_manager
 var settings_menu
 var game_manager
 var keyboard_shortcuts_manager
+var ui_theme_manager
 
 func _ready():
 	resume_button.pressed.connect(_on_resume_pressed)
@@ -43,6 +44,7 @@ func _ready():
 	audio_manager = get_node_or_null("../AudioManager")
 	game_manager = get_node_or_null("../GameManager")
 	keyboard_shortcuts_manager = get_node_or_null("../KeyboardShortcutsManager")
+	ui_theme_manager = get_node_or_null("../UIThemeManager")
 	
 	# Add keyboard shortcuts to buttons
 	if keyboard_shortcuts_manager:
@@ -53,19 +55,19 @@ func _ready():
 	get_viewport().size_changed.connect(_scale_ui)
 
 func _scale_ui():
-	var viewport_size = get_viewport().get_visible_rect().size
-	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-	
-	var title_font_size = int(32 * scale_factor)
-	var button_font_size = int(20 * scale_factor)
-	
-	title_label.add_theme_font_size_override("font_size", title_font_size)
-	resume_button.add_theme_font_size_override("font_size", button_font_size)
-	save_button.add_theme_font_size_override("font_size", button_font_size)
-	load_button.add_theme_font_size_override("font_size", button_font_size)
-	settings_button.add_theme_font_size_override("font_size", button_font_size)
-	main_menu_button.add_theme_font_size_override("font_size", button_font_size)
+	if ui_theme_manager:
+		var viewport_size = get_viewport().get_visible_rect().size
+		ui_theme_manager.update_viewport_scale(viewport_size)
+		
+		var title_font_size = ui_theme_manager.get_scaled_font_size(32)
+		var button_font_size = ui_theme_manager.get_scaled_font_size(20)
+		
+		title_label.add_theme_font_size_override("font_size", title_font_size)
+		resume_button.add_theme_font_size_override("font_size", button_font_size)
+		save_button.add_theme_font_size_override("font_size", button_font_size)
+		load_button.add_theme_font_size_override("font_size", button_font_size)
+		settings_button.add_theme_font_size_override("font_size", button_font_size)
+		main_menu_button.add_theme_font_size_override("font_size", button_font_size)
 
 func set_settings_menu(menu):
 	settings_menu = menu

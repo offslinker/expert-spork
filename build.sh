@@ -56,7 +56,9 @@ echo ""
 echo "Step 3: Running unit tests..."
 echo "--------------------------------------"
 if [ -d "$PROJECT_PATH/addons/gut" ]; then
-  ./run_tests.sh
+  if ! ./run_tests.sh; then
+    VALIDATION_FAILED=1
+  fi
 else
     echo -e "${YELLOW}⚠ GUT addon not found - skipping unit tests${NC}"
     echo "Install GUT from: https://github.com/bitwes/Gut"

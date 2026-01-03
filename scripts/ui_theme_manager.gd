@@ -7,6 +7,13 @@ signal theme_changed(stage: int)
 
 var current_stage: int = 0
 var accessibility_manager = null
+var viewport_scale_factor: float = 1.0
+
+# Global UI scale multiplier - increase this to make everything bigger
+const UI_SCALE_MULTIPLIER: float = 3.0
+
+# Base viewport size for scaling calculations
+const BASE_VIEWPORT_SIZE = Vector2(1920, 1080)
 
 # Stage-specific color schemes
 const STAGE_COLORS = {
@@ -129,6 +136,17 @@ const PANEL_STYLES = {
 func _ready():
 	print("UI Theme Manager initialized")
 
+func calculate_viewport_scale(viewport_size: Vector2) -> float:
+	"""Calculate scale factor based on viewport size"""
+	return min(viewport_size.x / BASE_VIEWPORT_SIZE.x, viewport_size.y / BASE_VIEWPORT_SIZE.y)
+
+func update_viewport_scale(viewport_size: Vector2):
+	"""Update the viewport scale factor"""
+	var new_scale = calculate_viewport_scale(viewport_size)
+	if abs(new_scale - viewport_scale_factor) > 0.01:  # Only update if significantly different
+		viewport_scale_factor = new_scale
+		theme_changed.emit(current_stage)
+
 func set_accessibility_manager(manager):
 	"""Set reference to accessibility manager"""
 	accessibility_manager = manager
@@ -150,11 +168,30 @@ func get_font_size(size_name: String) -> int:
 	"""Get font size by name"""
 	var base_size = FONT_SIZES.get(size_name, FONT_SIZES.normal)
 	
+	# Apply viewport scaling and UI scale multiplier
+	var scaled_size = int(base_size * viewport_scale_factor * UI_SCALE_MULTIPLIER)
+	
 	# Apply accessibility text scaling
 	if accessibility_manager:
-		return accessibility_manager.get_scaled_font_size(base_size)
+		return accessibility_manager.get_scaled_font_size(scaled_size)
 	
-	return base_size
+	return scaled_size
+
+func get_scaled_font_size(base_size: int) -> int:
+	"""Get a scaled font size from a custom base size"""
+	var scaled_size = int(base_size * viewport_scale_factor * UI_SCALE_MULTIPLIER)
+	
+	# Apply accessibility text scaling
+	if accessibility_manager:
+		return accessibility_manager.get_scaled_font_size(scaled_size)
+	
+	return scaled_size
+	
+	# Apply accessibility text scaling
+	if accessibility_manager:
+		return accessibility_manager.get_scaled_font_size(scaled_size)
+	
+	return scaled_size
 
 func get_spacing(spacing_name: String) -> int:
 	"""Get spacing value by name"""

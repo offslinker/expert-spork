@@ -1,6 +1,6 @@
 extends Node2D
 
-const TILE_SIZE = 32
+const TILE_SIZE = 96  # Increased from 32 to 96 (3x larger)
 const TILE_SPACING = 2
 
 # Color palette for simple stylized visuals

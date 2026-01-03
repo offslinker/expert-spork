@@ -7,6 +7,7 @@ signal stage_transition_check(turn_number: int)
 var current_turn: int = 1
 var is_processing_turn: bool = false
 var hud
+var left_hud
 var audio_manager
 var map
 var tile_renderer
@@ -61,7 +62,7 @@ const LIBERATION_STAGE_TURN = 21
 func _ready():
 	print("Game Manager initialized")
 	await get_tree().process_frame
-	var left_hud = get_node_or_null("../LeftHUD")
+	left_hud = get_node_or_null("../LeftHUD")
 	var right_hud = get_node_or_null("../RightHUD")
 	hud = right_hud if right_hud else left_hud  # Use right_hud as main reference
 	audio_manager = get_node_or_null("../AudioManager")
@@ -223,8 +224,8 @@ func _ready():
 	start_turn()
 
 func _on_turn_started(turn: int):
-	if hud:
-		hud.update_turn(turn)
+	if left_hud:
+		left_hud.update_turn(turn)
 	if audio_manager:
 		audio_manager.play_sfx(audio_manager.SFX.TURN_START)
 	
@@ -249,8 +250,8 @@ func _update_objectives_for_stage():
 	hud.update_objectives(objectives)
 
 func _on_resource_changed(resource_type: String, old_value: float, new_value: float):
-	if hud and resource_manager:
-		hud.update_resources(
+	if left_hud and resource_manager:
+		left_hud.update_resources(
 			int(resource_manager.get_resource("food")),
 			int(resource_manager.get_resource("morale")),
 			int(resource_manager.get_resource("education"))
@@ -935,14 +936,15 @@ func deserialize_game_state(state: Dictionary) -> bool:
 		cultural_asset_visualization.load_state(state.cultural_visualization)
 	
 	# Update UI
-	if hud:
-		hud.update_turn(current_turn)
+	if left_hud:
+		left_hud.update_turn(current_turn)
 		if resource_manager:
-			hud.update_resources(
+			left_hud.update_resources(
 				int(resource_manager.get_resource("food")),
 				int(resource_manager.get_resource("morale")),
 				int(resource_manager.get_resource("education"))
 			)
+	if hud:
 		_update_objectives_for_stage()
 	
 	print("Game state restored successfully")

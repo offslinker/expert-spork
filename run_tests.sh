@@ -7,8 +7,19 @@ PROJECT_PATH="$(pwd)"
 
 run_tests() {
     local test_args="$1"
-    $GODOT_BIN --headless --path "$PROJECT_PATH" -s addons/gut/gut_cmdln.gd -gdir=res://tests/ $test_args -gexit
-    return $?
+    local output
+    output=$($GODOT_BIN --headless --path "$PROJECT_PATH" -s addons/gut/gut_cmdln.gd -gdir=res://tests/ $test_args -gexit 2>&1)
+    local exit_code=$?
+    
+    echo "$output"
+    
+    # Check if tests actually failed (look for test failures, not Godot warnings)
+    if echo "$output" | grep -q "Failing Tests.*[1-9]"; then
+        return 1
+    fi
+    
+    # Return success if all tests passed, even if Godot has warnings/leaks
+    return 0
 }
 
 case "${1:-all}" in

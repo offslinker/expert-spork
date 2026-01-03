@@ -53,32 +53,36 @@ func _on_identity_changed(strength: float):
 	update_identity(strength, 0)
 
 func _scale_ui():
-	var viewport_size = get_viewport_rect().size
-	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-	
-	var label_font_size = int(16 * scale_factor)
-	var title_font_size = int(18 * scale_factor)
-	
-	if turn_label:
-		turn_label.add_theme_font_size_override("font_size", label_font_size)
-	if food_label:
-		food_label.add_theme_font_size_override("font_size", label_font_size)
-	if morale_label:
-		morale_label.add_theme_font_size_override("font_size", label_font_size)
-	if education_label:
-		education_label.add_theme_font_size_override("font_size", label_font_size)
-	if identity_label:
-		identity_label.add_theme_font_size_override("font_size", label_font_size)
-	if secret_practices_label:
-		secret_practices_label.add_theme_font_size_override("font_size", label_font_size)
-	if resources_title:
-		resources_title.add_theme_font_size_override("font_size", title_font_size)
-	if identity_title:
-		identity_title.add_theme_font_size_override("font_size", title_font_size)
+	if ui_theme_manager:
+		# Update viewport scale in theme manager
+		var viewport_size = get_viewport().get_visible_rect().size
+		ui_theme_manager.update_viewport_scale(viewport_size)
+		
+		# Get scaled font sizes from theme manager
+		var label_font_size = ui_theme_manager.get_scaled_font_size(16)
+		var title_font_size = ui_theme_manager.get_scaled_font_size(18)
+		
+		# Apply to labels
+		if turn_label:
+			turn_label.add_theme_font_size_override("font_size", label_font_size)
+		if food_label:
+			food_label.add_theme_font_size_override("font_size", label_font_size)
+		if morale_label:
+			morale_label.add_theme_font_size_override("font_size", label_font_size)
+		if education_label:
+			education_label.add_theme_font_size_override("font_size", label_font_size)
+		if identity_label:
+			identity_label.add_theme_font_size_override("font_size", label_font_size)
+		if secret_practices_label:
+			secret_practices_label.add_theme_font_size_override("font_size", label_font_size)
+		if resources_title:
+			resources_title.add_theme_font_size_override("font_size", title_font_size)
+		if identity_title:
+			identity_title.add_theme_font_size_override("font_size", title_font_size)
 
 func _on_theme_changed():
 	_apply_current_theme()
+	_scale_ui()  # Re-apply scaling when theme changes
 
 func _apply_current_theme():
 	pass  # Theme will be applied by UIThemeManager

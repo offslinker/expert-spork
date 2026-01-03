@@ -64,6 +64,11 @@ func update_objectives(text: String):
 	elif objectives_label:
 		objectives_label.text = text
 
+func show_notification(message: String):
+	print("NOTIFICATION: ", message)
+	# Update objectives with the notification message
+	update_objectives(message)
+
 func _refresh_action_menu():
 	if not action_menu or not action_menu_container:
 		return
@@ -81,7 +86,7 @@ func _refresh_action_menu():
 		button.mouse_entered.connect(func(): _on_action_hovered(action))
 		
 		if tooltip_system:
-			tooltip_system.register_tooltip(button, action.description)
+			tooltip_system.ensure_tooltip(button, action.description)
 		
 		action_menu_container.add_child(button)
 		
@@ -153,34 +158,38 @@ func _trigger_action_by_index(index: int):
 			button.pressed.emit()
 
 func _scale_ui():
-	var viewport_size = get_viewport_rect().size
-	var base_size = Vector2(1920, 1080)
-	var scale_factor = min(viewport_size.x / base_size.x, viewport_size.y / base_size.y)
-	
-	var header_font_size = int(26 * scale_factor)
-	var label_font_size = int(20 * scale_factor)
-	var button_font_size = int(22 * scale_factor)
-	
-	if action_info_label:
-		action_info_label.add_theme_font_size_override("font_size", label_font_size)
-	if end_turn_button:
-		end_turn_button.add_theme_font_size_override("font_size", button_font_size)
-	
-	if expandable_objectives:
-		expandable_objectives.apply_theme(label_font_size)
-	elif objectives_label:
-		objectives_label.add_theme_font_size_override("font_size", label_font_size)
-	
-	var header_color = Color(1.0, 0.95, 0.7)
-	if actions_title:
-		actions_title.add_theme_font_size_override("font_size", header_font_size)
-		actions_title.add_theme_color_override("font_color", header_color)
-	if objectives_title:
-		objectives_title.add_theme_font_size_override("font_size", header_font_size)
-		objectives_title.add_theme_color_override("font_color", header_color)
+	if ui_theme_manager:
+		# Update viewport scale in theme manager
+		var viewport_size = get_viewport().get_visible_rect().size
+		ui_theme_manager.update_viewport_scale(viewport_size)
+		
+		# Get scaled font sizes from theme manager
+		var header_font_size = ui_theme_manager.get_scaled_font_size(26)
+		var label_font_size = ui_theme_manager.get_scaled_font_size(20)
+		var button_font_size = ui_theme_manager.get_scaled_font_size(22)
+		
+		# Apply to labels and buttons
+		if action_info_label:
+			action_info_label.add_theme_font_size_override("font_size", label_font_size)
+		if end_turn_button:
+			end_turn_button.add_theme_font_size_override("font_size", button_font_size)
+		
+		if expandable_objectives:
+			expandable_objectives.apply_theme(label_font_size)
+		elif objectives_label:
+			objectives_label.add_theme_font_size_override("font_size", label_font_size)
+		
+		var header_color = Color(1.0, 0.95, 0.7)
+		if actions_title:
+			actions_title.add_theme_font_size_override("font_size", header_font_size)
+			actions_title.add_theme_color_override("font_color", header_color)
+		if objectives_title:
+			objectives_title.add_theme_font_size_override("font_size", header_font_size)
+			objectives_title.add_theme_color_override("font_color", header_color)
 
 func _on_theme_changed():
 	_apply_current_theme()
+	_scale_ui()  # Re-apply scaling when theme changes
 
 func _apply_current_theme():
 	if not ui_theme_manager:
