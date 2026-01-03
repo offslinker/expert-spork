@@ -81,6 +81,24 @@ text = "Strength: 100%"
 layout_mode = 2
 text = "Secret Practices: 0"
 
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ObjectivesTitle" type="Label" parent="MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer"]
+layout_mode = 2
+text = "Current Objectives"
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ObjectivesText" type="Label" parent="MarginContainer/VBoxContainer/TopBar/LeftPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Begin your journey..."
+autowrap_mode = 3
+
 [node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -126,22 +144,10 @@ autowrap_mode = 3
 [node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2
 
-[node name="ObjectivesTitle" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
+[node name="BottomSpacer" type="Control" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 layout_mode = 2
-text = "Current Objectives"
-horizontal_alignment = 1
-
-[node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
-layout_mode = 2
-
-[node name="ObjectivesText" type="Label" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Begin your journey..."
-autowrap_mode = 3
-
-[node name="HSeparator5" type="HSeparator" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
-layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="EndTurnButton" type="Button" parent="MarginContainer/VBoxContainer/TopBar/RightPanel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 40)

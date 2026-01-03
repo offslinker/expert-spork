@@ -1,22 +1,17 @@
 extends CanvasLayer
 
-@onready var objectives_label = $RightPanel/VBoxContainer/ObjectivesText
 @onready var end_turn_button = $RightPanel/VBoxContainer/EndTurnButton
 @onready var action_menu_container = $RightPanel/VBoxContainer/ActionsScrollContainer/ActionsVBox
 @onready var action_info_label = $RightPanel/VBoxContainer/ActionInfoLabel
 @onready var actions_title = $RightPanel/VBoxContainer/ActionsTitle
-@onready var objectives_title = $RightPanel/VBoxContainer/ObjectivesTitle
 
 var game_manager
 var action_menu
 var ui_theme_manager
 var keyboard_shortcuts_manager
 var tooltip_system
-var expandable_objectives: Node = null
 
 func _ready():
-	update_objectives("Begin your journey...")
-	
 	await get_tree().process_frame
 	game_manager = get_node_or_null("../GameManager")
 	action_menu = get_node_or_null("../ActionMenu")
@@ -41,30 +36,11 @@ func _ready():
 	
 	await get_tree().create_timer(0.5).timeout
 	_refresh_action_menu()
-	_setup_expandable_objectives()
-
-func _setup_expandable_objectives():
-	if not objectives_label:
-		return
-	
-	var ExpandableLabel = load("res://scripts/expandable_label.gd")
-	expandable_objectives = ExpandableLabel.new()
-	expandable_objectives.max_lines_collapsed = 3
-	
-	var parent = objectives_label.get_parent()
-	var index = objectives_label.get_index()
-	
-	parent.remove_child(objectives_label)
-	parent.add_child(expandable_objectives)
-	parent.move_child(expandable_objectives, index)
-	
-	objectives_label.queue_free()
 
 func update_objectives(text: String):
-	if expandable_objectives:
-		expandable_objectives.set_text(text)
-	elif objectives_label:
-		objectives_label.text = text
+	var left_hud = get_node_or_null("../LeftHUD")
+	if left_hud and left_hud.has_method("update_objectives"):
+		left_hud.update_objectives(text)
 
 func show_notification(message: String):
 	print("NOTIFICATION: ", message)
@@ -180,18 +156,10 @@ func _scale_ui():
 		if end_turn_button:
 			end_turn_button.add_theme_font_size_override("font_size", button_font_size)
 		
-		if expandable_objectives:
-			expandable_objectives.apply_theme(label_font_size)
-		elif objectives_label:
-			objectives_label.add_theme_font_size_override("font_size", label_font_size)
-		
 		var header_color = Color(1.0, 0.95, 0.7)
 		if actions_title:
 			actions_title.add_theme_font_size_override("font_size", header_font_size)
 			actions_title.add_theme_color_override("font_color", header_color)
-		if objectives_title:
-			objectives_title.add_theme_font_size_override("font_size", header_font_size)
-			objectives_title.add_theme_color_override("font_color", header_color)
 
 func _on_theme_changed():
 	_apply_current_theme()
@@ -200,11 +168,6 @@ func _on_theme_changed():
 func _apply_current_theme():
 	if not ui_theme_manager:
 		return
-	
-	var colors = ui_theme_manager.get_stage_colors(ui_theme_manager.current_stage)
-	
-	if objectives_label:
-		objectives_label.add_theme_color_override("font_color", colors.text)
 	
 	if end_turn_button:
 		ui_theme_manager.apply_button_style(end_turn_button, "primary")

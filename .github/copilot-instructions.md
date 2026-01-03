@@ -6,6 +6,9 @@ When generating code for UI elements, always ensure that the UI is responsive an
 
 The should be no horizontal scroll bars in the UI at any resolution. Vertical scroll bars are acceptable when there is a lot of content to show.
 
+## Issues tracking
+
+When asked to fix an issue, add the text as a comment to the bottom of the ISSUES file. If the issue had several occurrences in the file, you have to add test for the issue that would fail before the fix and pass after the fix.
 
 ## Additional Testing Requirements for AI-Generated Code:
 
