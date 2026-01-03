@@ -305,6 +305,9 @@ func check_population_collapse(game_state: Dictionary) -> bool:
 	return population_survival < 20
 
 func check_total_assimilation(game_state: Dictionary) -> bool:
+	var current_stage = game_state.get("current_stage", 0)
+	if (current_stage < 1):
+		return false
 	var cultural_preservation = game_state.get("cultural_preservation", 0)
 	var language_preservation = game_state.get("language_preservation", 0)
 	var identity_strength = game_state.get("identity_strength", 100)
@@ -314,6 +317,9 @@ func check_total_assimilation(game_state: Dictionary) -> bool:
 			identity_strength < 10)
 
 func check_morale_collapse(game_state: Dictionary) -> bool:
+	var current_stage = game_state.get("current_stage", 0)
+	if (current_stage < 1):
+		return false
 	var morale = game_state.get("morale", 100)
 	return morale < 5
 

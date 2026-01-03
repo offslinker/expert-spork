@@ -55,10 +55,13 @@ var periodic_event_system
 var playthrough_content = {}
 var playthrough_seed = 0
 
+# Game end state tracking
+var is_showing_end_summary = false
+
 # Stage transition thresholds
 const COLONIAL_STAGE_TURN = 11
 const LIBERATION_STAGE_TURN = 21
-const MAX_TURNS = 50
+const MAX_TURNS = 30
 
 func _ready():
 	print("Game Manager initialized")
@@ -339,10 +342,6 @@ func end_turn():
 		if victory_system:
 			_check_victory_conditions()
 	
-	# Check if we've reached the maximum turn limit
-	if current_turn >= MAX_TURNS:
-		_trigger_turn_limit_end()
-	
 	# Track player performance for dynamic balance
 	if gameplay_balance:
 		gameplay_balance.track_player_performance(current_turn)
@@ -354,6 +353,14 @@ func end_turn():
 	turn_ended.emit()
 	
 	current_turn += 1
+	
+	print("Turn ended. New turn: %d (MAX_TURNS: %d)" % [current_turn, MAX_TURNS])
+	
+	# Check if we've exceeded the maximum turn limit (AFTER incrementing)
+	if current_turn > MAX_TURNS:
+		print("Turn limit exceeded! Triggering game end...")
+		_trigger_turn_limit_end()
+		return  # Don't continue to next turn
 	
 	# Check for stage transitions (after turn increment)
 	_check_stage_transition()
@@ -529,7 +536,11 @@ func _check_defeat_conditions():
 	
 	if victory_system.check_defeat_condition(game_state):
 		var reason = victory_system.get_defeat_reason(game_state)
-		_trigger_game_over("defeat", reason)
+		# Don't call _trigger_game_over here - the signal handler will do it
+		# Just emit the signal or let victory_system emit it
+		# Actually, check_defeat_condition already emits the signal in victory_system
+		# So we don't need to do anything here!
+		pass
 
 # Check for victory conditions (only in Liberation stage)
 func _check_victory_conditions():
@@ -547,25 +558,34 @@ func _check_victory_conditions():
 
 # Handle reaching maximum turn limit
 func _trigger_turn_limit_end():
+	print("=== TURN LIMIT REACHED ===")
 	print("Turn limit reached (Turn %d). Evaluating final outcome..." % current_turn)
+	print("end_game_summary available: %s" % ("YES" if end_game_summary else "NO"))
 	
 	# Get final game state
 	var game_state = _get_game_state()
+	print("Game state collected: ", game_state.keys())
 	
 	# Check if any victory conditions were met
 	if victory_system:
+		print("Checking victory system...")
 		var victories = victory_system.get_achieved_victories(game_state)
+		print("Victories found: ", victories.size())
 		if victories.size() > 0:
 			# Player achieved victory by turn 30
 			var best_victory = victories[0]
 			for victory in victories:
 				if victory.score_weight > best_victory.score_weight:
 					best_victory = victory
+			print("Triggering victory: ", best_victory.type)
 			_trigger_game_over("victory", best_victory.type)
 			return
 	
 	# No victory achieved - evaluate based on performance
+	print("No victory found, evaluating performance...")
 	var outcome = _evaluate_final_outcome(game_state)
+	print("Outcome: ", outcome)
+	print("Calling _trigger_game_over...")
 	_trigger_game_over(outcome.result, outcome.reason)
 
 func _evaluate_final_outcome(game_state: Dictionary) -> Dictionary:
@@ -629,8 +649,8 @@ func _on_victory_achieved(victory_type: String, score: int):
 		var message = victory_data.get("flavor_text", "Victory!")
 		hud.show_notification(message)
 	
-	# Show end game summary
-	_show_end_game_summary(victory_type, false)
+	# Trigger game over through unified path
+	_trigger_game_over("victory", victory_type)
 
 # Handle defeat trigger
 func _on_defeat_triggered(reason: String):
@@ -639,36 +659,27 @@ func _on_defeat_triggered(reason: String):
 	if hud:
 		hud.show_notification("Game Over: " + reason)
 	
-	# Show end game summary
-	_show_end_game_summary("defeat", true, reason)
+	# Trigger game over through unified path
+	_trigger_game_over("defeat", reason)
 
 # Trigger game over sequence
 func _trigger_game_over(outcome: String, details: String):
-	is_processing_turn = true  # Stop turn processing
+	# Prevent multiple game over triggers
+	if is_showing_end_summary:
+		print("Game over already triggered, ignoring additional call")
+		return
 	
-	var game_state = _get_game_state()
-	var final_outcome = victory_system.evaluate_game_outcome(game_state)
+	is_processing_turn = true  # Stop turn processing
 	
 	print("=== GAME OVER ===")
 	print("Outcome: ", outcome)
 	print("Details: ", details)
-	print("Final Score: ", final_outcome.score.total_score)
-	print("Rank: ", final_outcome.score.rank)
 	
-	# Would show game over screen here
-	if hud:
-		var message = ""
-		if outcome == "victory":
-			var victory_data = victory_system.VICTORY_TYPES.get(details, {})
-			message = victory_data.get("flavor_text", "Victory!")
-		else:
-			message = "Defeat: " + details
-		
-		message += "\n\nFinal Score: %d\nRank: %s" % [
-			final_outcome.score.total_score,
-			final_outcome.score.rank
-		]
-		hud.show_notification(message)
+	# Show end game summary with appropriate data
+	if outcome == "victory":
+		_show_end_game_summary(details, false)
+	else:
+		_show_end_game_summary("", true, details)
 
 # Handle critical resource detection
 func _on_critical_resource_detected(resource_type: String, value: float):
@@ -1076,18 +1087,30 @@ func _on_mod_load_error(mod_id: String, error_message: String):
 
 # Show end game summary screen
 func _show_end_game_summary(victory_type: String, is_defeat: bool, defeat_reason: String = ""):
+	# Prevent recursive calls
+	if is_showing_end_summary:
+		print("Already showing end game summary, ignoring recursive call")
+		return
+	
 	if not end_game_summary:
 		print("End game summary not available")
 		return
 	
+	is_showing_end_summary = true
+	
 	# Collect game data for summary
 	var game_state = _get_game_state()
-	var final_outcome = victory_system.evaluate_game_outcome(game_state) if victory_system else {}
+	# Calculate score directly without triggering game condition checks
+	# (we're already in a game-over state, don't re-evaluate)
+	var final_score = 0
+	if victory_system and victory_system.has_method("calculate_victory_score"):
+		var score_data = victory_system.calculate_victory_score(game_state)
+		final_score = score_data.get("total_score", 0) if typeof(score_data) == TYPE_DICTIONARY else 0
 	
 	# Build summary data
 	var summary_data = {
 		"victory_type": victory_type,
-		"final_score": final_outcome.get("score", {}).get("total_score", 0),
+		"final_score": final_score,
 		"turns_played": current_turn,
 		"stage_reached": stage_manager.current_stage if stage_manager else 0,
 		"key_choices": _get_key_choices(),
@@ -1096,7 +1119,7 @@ func _show_end_game_summary(victory_type: String, is_defeat: bool, defeat_reason
 		"cultural_traits_preserved": _get_preserved_traits(),
 		"territories_held": _get_territories_held(),
 		"total_territories": _get_total_territories(),
-		"achievements": _get_achievements(final_outcome)
+		"achievements": _get_achievements({})  # Pass empty dict since we're not using final_outcome
 	}
 	
 	# Add defeat reason if applicable
@@ -1156,17 +1179,19 @@ func _get_final_stats() -> Dictionary:
 		stats["education_level"] = int(resource_manager.get_resource("education"))
 	
 	if cultural_identity:
-		stats["cultural_preservation"] = int(cultural_identity.get_preservation_level())
+		stats["cultural_preservation"] = cultural_identity.get_identity_percentage()
 	
 	if population_conversion:
 		stats["population_survival"] = int(population_conversion.get_unconverted_percentage())
 	
 	var territory_control = get_node_or_null("../TerritoryControl")
 	if territory_control:
-		stats["territorial_control"] = int(territory_control.get_control_percentage())
+		var total = _get_total_territories()
+		var held = _get_territories_held()
+		stats["territorial_control"] = int((float(held) / float(total)) * 100.0) if total > 0 else 0
 	
 	if international_legitimacy:
-		stats["international_support"] = int(international_legitimacy.get_legitimacy_level())
+		stats["international_support"] = int(international_legitimacy.current_legitimacy)
 	
 	stats["independence"] = stage_manager.current_stage == 2 if stage_manager else false
 	
@@ -1225,6 +1250,7 @@ func _on_restart_requested():
 	# Reset game state
 	current_turn = 1
 	is_processing_turn = false
+	is_showing_end_summary = false
 	
 	# Hide summary
 	if end_game_summary:
@@ -1236,6 +1262,7 @@ func _on_restart_requested():
 func _on_main_menu_requested():
 	"""Handle main menu request from end game summary"""
 	print("Returning to main menu...")
+	is_showing_end_summary = false
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func _on_stage_changed_theme(new_stage: int):

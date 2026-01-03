@@ -35,7 +35,6 @@ func _ready():
 	is_displayed = false
 	
 	# Get theme manager
-	await get_tree().process_frame
 	ui_theme_manager = get_node_or_null("../UIThemeManager")
 	
 	# Apply theme to panels and buttons
@@ -68,11 +67,18 @@ func display_summary(data: Dictionary):
 	# Update UI
 	_update_ui()
 	
+	# Set process mode to work when paused
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	# Pause the game
+	get_tree().paused = true
+	
 	# Show the summary
 	visible = true
 	is_displayed = true
 	
 	print("Displaying end game summary - Victory: %s, Score: %d" % [victory_type, final_score])
+	print("Game paused, showing end game screen")
 
 func _update_ui():
 	"""Update all UI elements with summary data"""
@@ -282,17 +288,23 @@ func _update_achievements_display():
 func request_restart():
 	"""Request game restart"""
 	print("Restart requested from end game summary")
+	# Unpause the game before restarting
+	get_tree().paused = false
 	restart_requested.emit()
 
 func request_main_menu():
 	"""Request return to main menu"""
 	print("Main menu requested from end game summary")
+	# Unpause the game before going to main menu
+	get_tree().paused = false
 	main_menu_requested.emit()
 
 func hide_summary():
 	"""Hide the summary screen"""
 	visible = false
 	is_displayed = false
+	# Unpause if hiding
+	get_tree().paused = false
 	summary_closed.emit()
 
 # Button handlers (to be connected in scene)
